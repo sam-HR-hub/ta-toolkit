@@ -38,6 +38,21 @@ If the toolkit is in a shared Git repository:
 
 Menu names change from time to time. If they have moved, search Claude's help center for "skills".
 
+## Where rubrics and role briefs are stored
+
+Each role gets its own folder of plain-text files, so a rubric is agreed once and reused by every step:
+
+```
+roles/
+└── senior-data-engineer-req123/
+    ├── role-brief.md     # saved by Job Requirement Analysis
+    └── icp-rubric.md     # saved by ICP Builder
+```
+
+- **Claude Code or Cowork:** the skills save these files in your working folder and load them automatically. For example, the Candidate Screener finds the role's `icp-rubric.md` and scores everyone against the same saved version. If a file already exists, Claude shows what changed and asks before replacing it.
+- **Claude.ai chat (no file access):** Claude offers the brief or rubric as a download, or as text to copy. Keep it somewhere shared (a team drive or a Claude Project's files) and upload or paste it when you use the next skill.
+- Keep the `roles/` folder somewhere the team can reach, such as a shared drive. It holds no candidate data, but it does hold your organization's role details, so do not put it in the public toolkit.
+
 ## Adding your company context
 
 The six skills are generic. To make them follow one organization's standards, fill in the **company-context** template:

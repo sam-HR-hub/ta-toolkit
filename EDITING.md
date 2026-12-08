@@ -26,6 +26,7 @@ description: One or two sentences on what the skill does and when to use it.
 | Change the follow-up cadence | Edit the "Follow-up sequence" table in `skills/outreach-writer/SKILL.md`. |
 | Add a sourcing channel | Add a line to the "Channel checklist" in `skills/sourcing-strategy/SKILL.md`. |
 | Add your own organization's details | Fill in a private copy of `skills/company-context/SKILL.md` (see the README). Keep the shared toolkit generic. |
+| Change where role files are saved, or their names | Edit the "Role files (saving and loading)" section in each skill, and keep the folder and file names the same in all of them. |
 | Add a new skill | Copy any skill folder, rename the folder and the `name:` field, rewrite the description and instructions. |
 
 ## Keep the skills connected

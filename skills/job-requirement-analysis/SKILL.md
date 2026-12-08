@@ -79,6 +79,17 @@ Version: <date> | Status: Draft / Agreed with hiring manager
 
 Finish by offering the next step: "Want me to turn this into a scoring rubric with the ICP Builder?"
 
+## Role files (saving and loading)
+
+**Where role files live.** Every role gets its own folder, `roles/<job-slug>/`, in the user's working folder. The job slug is the job title in lowercase with hyphens, plus the requisition ID if there is one (for example `roles/senior-data-engineer-req123/`). Inside it:
+- `role-brief.md`: from Job Requirement Analysis
+- `icp-rubric.md`: from ICP Builder
+
+**Saving.** When the Role Brief is done and the user is happy with it, save it as `roles/<job-slug>/role-brief.md`.
+- If the file already exists, show what changed and ask before replacing it. Update the Version date at the top.
+- If you cannot write files in this environment, offer the Role Brief as a downloadable file named `role-brief.md`, or as a block the user can copy into a document. Tell them to keep it with the role, and to paste or upload it next time.
+- Never put candidate names or personal data in this file.
+
 ## Company context and ATS
 
 **Company context.** If the company-context skill is installed and filled in, apply the leveling framework (to set level and scope), compensation bands, interview standards, and approved values. Where it is blank or not installed, use the generic defaults in this skill and ask for what you need.

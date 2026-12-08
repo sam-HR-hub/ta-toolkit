@@ -66,6 +66,17 @@ These feed the Outreach Writer skill.
 4. The outreach hooks.
 5. Anything to confirm with the hiring manager.
 
+## Role files (saving and loading)
+
+**Where role files live.** Every role gets its own folder, `roles/<job-slug>/`, in the user's working folder. The job slug is the job title in lowercase with hyphens, plus the requisition ID if there is one (for example `roles/senior-data-engineer-req123/`). Inside it:
+- `role-brief.md`: from Job Requirement Analysis
+- `icp-rubric.md`: from ICP Builder
+
+**Finding a role's files.** At the start, check for the role's `role-brief.md` (its selling points feed this skill): look for `roles/` in the user's working folder.
+- If the user names a role, open the matching folder. If several folders could match, list them and ask which one.
+- If there is no `roles/` folder, or you cannot read files in this environment (for example a chat without file access), ask the user to paste or upload the file, or continue from what they give you.
+- Say which file you used (for example, "Using roles/senior-data-engineer/icp-rubric.md, version 2026-03-04").
+
 ## Company context and ATS
 
 **Company context.** If the company-context skill is installed and filled in, apply the employer value proposition, tone of voice, words to avoid, publishable pay ranges, and approved equal opportunity and accommodation wording. Where it is blank or not installed, use the generic defaults in this skill and ask for what you need.
