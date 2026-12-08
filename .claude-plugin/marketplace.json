@@ -1,0 +1,11 @@
+{
+  "name": "ta-toolkit-marketplace",
+  "owner": { "name": "TA Toolkit maintainers" },
+  "plugins": [
+    {
+      "name": "ta-toolkit",
+      "source": "./",
+      "description": "Six skills covering each step of the talent acquisition process, from role intake to outreach."
+    }
+  ]
+}

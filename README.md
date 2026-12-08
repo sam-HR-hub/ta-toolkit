@@ -1,2 +1,92 @@
-# ta-toolkit
-Talent Acquisition Tools
+# TA Toolkit
+
+A free, generic set of Claude skills for each step of the talent acquisition process. Nothing in here is specific to one employer, so it can be reused at any organization.
+
+## The six skills
+
+Use them in order, or jump in at any step. Each one produces an output the next one can use.
+
+| Step | Skill | What it does | Output it hands on |
+|------|-------|--------------|--------------------|
+| 1 | **Job Requirement Analysis** | Walks through an 18-dimension analysis of a role before sourcing starts | Role Brief |
+| 2 | **ICP Builder** | Turns a job description or Role Brief into a weighted scoring rubric (must-have / important / nice-to-have) | ICP Rubric |
+| 3 | **Job Seller** | Finds what is exciting about the role, rewrites dull job ads, writes outreach hooks | Job ad and hooks |
+| 4 | **Sourcing Strategy** | Writes Boolean strings, Google X-ray searches, target companies, and a channel checklist | Sourcing plan |
+| 5 | **Candidate Screener** | Scores candidates against the rubric with evidence, ranks a batch, writes hiring manager briefings | Shortlist and briefing |
+| 6 | **Outreach Writer** | Writes personalized LinkedIn, email, and X messages with A/B variants and follow-up sequences | Outreach sequence |
+
+Plus a seventh, optional skill: **Company Context**, a blank template for one organization's standards (see below).
+
+You do not need to name a skill. Describe what you want ("Help me prep for an intake meeting for a Senior Data Engineer") and Claude picks the right one.
+
+## How to install
+
+**Claude Code or Cowork (whole toolkit at once)**
+
+If the toolkit is in a shared Git repository:
+
+```
+/plugin marketplace add <your-org>/<repo-name>
+/plugin install ta-toolkit@ta-toolkit-marketplace
+```
+
+**Claude.ai (one skill at a time)**
+
+1. Zip a single skill folder, for example `skills/icp-builder/` (the zip should contain the folder with `SKILL.md` inside).
+2. In Claude, go to Settings, then Capabilities (or Skills), and upload the zip.
+3. Repeat for each skill you want. Organization admins can also provision skills for the whole team.
+
+Menu names change from time to time. If they have moved, search Claude's help center for "skills".
+
+## Adding your company context
+
+The six skills are generic. To make them follow one organization's standards, fill in the **company-context** template:
+
+1. Copy `skills/company-context/` into a **private** location (a private repo, a private plugin, or just a folder on your computer). Do not put your organization's details in the shared toolkit.
+2. Replace each `[FILL IN]` with your leveling framework, values, comp bands, interview standards, employer value proposition, tone of voice, sourcing preferences, and ATS details. Delete sections you do not use.
+3. Install or upload your filled-in copy alongside the toolkit.
+
+When it is present, every skill applies it (for example, the ICP Builder uses your scorecard scale and the Job Seller uses your tone of voice). When it is missing or blank, the skills fall back to generic defaults. Anything the user says in the conversation overrides it for that task.
+
+When you move to a new organization, start from the blank template again.
+
+## Working with your ATS
+
+The skills do not depend on any particular applicant tracking system.
+
+- **Without a connector:** paste or upload job descriptions, resumes, or ATS exports (CSV or PDF) into the conversation.
+- **With a connector:** if your Claude workspace has a connector for your ATS (connectors exist for several ATS vendors), the skills can read jobs, candidates, and feedback from it directly. Add connectors in Claude's settings under Connectors.
+- **Writing back** (notes, tags, stage changes, rejections, messages) always needs your go-ahead first. The skills show exactly what they will change and wait.
+- Record your ATS, stage names, and what Claude is allowed to do there in the company-context template.
+
+## Built-in guardrails
+
+Every skill:
+- Keeps criteria job-related and never scores or targets people on protected characteristics or their proxies.
+- Marks guesses as assumptions instead of inventing facts.
+- Treats screening output as support for a recruiter's judgment, never as an automated decision.
+
+These are good practice, not legal advice. Check local hiring law and your organization's policies.
+
+## Folder layout
+
+```
+ta-toolkit/
+├── .claude-plugin/
+│   ├── plugin.json          # plugin name, version, description
+│   └── marketplace.json     # lets a Git repo act as an install source
+├── skills/
+│   ├── job-requirement-analysis/SKILL.md
+│   ├── icp-builder/SKILL.md
+│   ├── job-seller/SKILL.md
+│   ├── sourcing-strategy/SKILL.md
+│   ├── candidate-screener/SKILL.md
+│   ├── outreach-writer/SKILL.md
+│   └── company-context/SKILL.md   # blank template, fill in a private copy
+├── README.md                # this file
+└── EDITING.md               # how to change or add a skill
+```
+
+## Maintaining it
+
+See [EDITING.md](EDITING.md). Short version: each skill is one plain-text file, and you can change it like any document.
