@@ -80,7 +80,7 @@ Finish by offering the next steps: sourcing strings (Sourcing Strategy) or scree
 
 ## Company context and ATS
 
-**Company context.** If the company-context skill is installed and filled in, apply values and the evidence to look for, the leveling framework, and the scorecard scale (map the rubric to it if it differs from 0 to 3). Where it is blank or not installed, use the generic defaults in this skill and ask for what you need.
+**Company context.** If a filled-in company context is available (an organization's own company context skill or plugin, or a filled-in copy of the company-context template), apply values and the evidence to look for, the leveling framework, and the scorecard scale (map the rubric to it if it differs from 0 to 3). Where it is blank or not installed, use the generic defaults in this skill and ask for what you need.
 
 **Applicant tracking system (ATS).** This skill works with any ATS, or none:
 - **No connector:** work from what the user pastes or uploads (job descriptions, exports, resumes, notes).

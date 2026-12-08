@@ -79,7 +79,7 @@ These feed the Outreach Writer skill.
 
 ## Company context and ATS
 
-**Company context.** If the company-context skill is installed and filled in, apply the employer value proposition, tone of voice, words to avoid, publishable pay ranges, and approved equal opportunity and accommodation wording. Where it is blank or not installed, use the generic defaults in this skill and ask for what you need.
+**Company context.** If a filled-in company context is available (an organization's own company context skill or plugin, or a filled-in copy of the company-context template), apply the employer value proposition, tone of voice, words to avoid, publishable pay ranges, and approved equal opportunity and accommodation wording. Where it is blank or not installed, use the generic defaults in this skill and ask for what you need.
 
 **Applicant tracking system (ATS).** This skill works with any ATS, or none:
 - **No connector:** work from what the user pastes or uploads (job descriptions, exports, resumes, notes).

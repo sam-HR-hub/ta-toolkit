@@ -75,7 +75,7 @@ For each candidate or template:
 
 ## Company context and ATS
 
-**Company context.** If the company-context skill is installed and filled in, use it to make messages specific to the organization:
+**Company context.** If a filled-in company context is available (an organization's own company context skill or plugin, or a filled-in copy of the company-context template), use it to make messages specific to the organization:
 - Pick the employer value proposition point, value, or mission detail that best matches this candidate's interests and work, and lead with it instead of a generic pitch.
 - Describe the organization using the approved overview and mission wording.
 - Follow the tone of voice and words to avoid, and include pay ranges only where marked OK to publish.

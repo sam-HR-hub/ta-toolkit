@@ -12,6 +12,8 @@ To use it at an organization:
 2. Replace every `[FILL IN]` below with your organization's information. Delete any section you do not need.
 3. Install or upload your copy alongside the other skills. See the README, "Adding your company context".
 
+You can also keep your organization's context in its own private plugin or skill with a different name (for example `<org>-company-context`). If one is installed, it takes priority over this blank template.
+
 ## How the other skills use this
 
 When any TA Toolkit skill runs:

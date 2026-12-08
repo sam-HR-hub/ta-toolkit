@@ -61,6 +61,8 @@ The six skills are generic. To make them follow one organization's standards, fi
 2. Replace each `[FILL IN]` with your leveling framework, values, comp bands, interview standards, employer value proposition, tone of voice, sourcing preferences, and ATS details. Delete sections you do not use.
 3. Install or upload your filled-in copy alongside the toolkit.
 
+For a team, a good option is a separate **private company profile plugin** that installs next to the toolkit and can be handed over to the organization. It takes priority over the blank template.
+
 When it is present, every skill applies it (for example, the ICP Builder uses your scorecard scale and the Job Seller uses your tone of voice). When it is missing or blank, the skills fall back to generic defaults. Anything the user says in the conversation overrides it for that task.
 
 When you move to a new organization, start from the blank template again.

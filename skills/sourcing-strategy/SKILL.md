@@ -96,7 +96,7 @@ Suggest a weekly rhythm, for example: number of profiles to review, outreach vol
 
 ## Company context and ATS
 
-**Company context.** If the company-context skill is installed and filled in, apply preferred channels and partners, companies not to source from, and referral program details. Where it is blank or not installed, use the generic defaults in this skill and ask for what you need.
+**Company context.** If a filled-in company context is available (an organization's own company context skill or plugin, or a filled-in copy of the company-context template), apply preferred channels and partners, companies not to source from, and referral program details. Where it is blank or not installed, use the generic defaults in this skill and ask for what you need.
 
 **Applicant tracking system (ATS).** This skill works with any ATS, or none:
 - **No connector:** work from what the user pastes or uploads (job descriptions, exports, resumes, notes).
