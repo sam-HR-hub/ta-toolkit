@@ -102,6 +102,17 @@ ta-toolkit/
 └── EDITING.md               # how to change or add a skill
 ```
 
+## Acknowledgments
+
+While scoping this toolkit we surveyed several free, community-made recruiting skills. Thank you to their authors for sharing their work openly:
+
+- [Boolean Search Builder](https://github.com/mohitagw15856/pm-claude-skills) by mohitagw15856, part of the pm-claude-skills collection (MIT License)
+- [Talent Sourcer](https://claudskills.com/skills/talent-sourcer/), listed in the ClaudSkills community registry
+- [Talent Acquisition skill](https://github.com/borghei/Claude-Skills) by borghei, part of the Claude-Skills collection
+- [Talent Sourcing skill](https://github.com/explorium-ai/gtm-skills) by explorium-ai, part of the gtm-skills collection
+
+The TA Toolkit was written independently and does not copy text or code from these projects. If you later reuse material from any of them, follow that project's license (for MIT-licensed work, keep its copyright and license notice).
+
 ## Maintaining it
 
 See [EDITING.md](EDITING.md). Short version: each skill is one plain-text file, and you can change it like any document.

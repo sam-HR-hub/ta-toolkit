@@ -75,7 +75,13 @@ For each candidate or template:
 
 ## Company context and ATS
 
-**Company context.** If the company-context skill is installed and filled in, apply tone of voice, words to avoid, the employer value proposition, and publishable pay ranges. Where it is blank or not installed, use the generic defaults in this skill and ask for what you need.
+**Company context.** If the company-context skill is installed and filled in, use it to make messages specific to the organization:
+- Pick the employer value proposition point, value, or mission detail that best matches this candidate's interests and work, and lead with it instead of a generic pitch.
+- Describe the organization using the approved overview and mission wording.
+- Follow the tone of voice and words to avoid, and include pay ranges only where marked OK to publish.
+- Use only facts from the company context, the Role Brief, or the user. Never invent perks, achievements, or claims, and respect anything listed under "Things we never claim or promise".
+
+Where it is blank or not installed, use the generic defaults in this skill and ask for what you need.
 
 **Applicant tracking system (ATS).** This skill works with any ATS, or none:
 - **No connector:** work from what the user pastes or uploads (job descriptions, exports, resumes, notes).
