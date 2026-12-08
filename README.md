@@ -53,6 +53,10 @@ roles/
 - **Claude.ai chat (no file access):** Claude offers the brief or rubric as a download, or as text to copy. Keep it somewhere shared (a team drive or a Claude Project's files) and upload or paste it when you use the next skill.
 - Keep the `roles/` folder somewhere the team can reach, such as a shared drive. It holds no candidate data, but it does hold your organization's role details, so do not put it in the public toolkit.
 
+## Using it in Claude Projects
+
+See [docs/claude-projects-guide.md](docs/claude-projects-guide.md) for ready-to-paste Project instructions and starter prompts for each skill, plus a one-Project-per-job setup.
+
 ## Adding your company context
 
 The six skills are generic. To make them follow one organization's standards, fill in the **company-context** template:
@@ -101,7 +105,8 @@ ta-toolkit/
 │   ├── outreach-writer/SKILL.md
 │   └── company-context/SKILL.md   # blank template, fill in a private copy
 ├── README.md                # this file
-└── EDITING.md               # how to change or add a skill
+├── EDITING.md               # how to change or add a skill
+└── docs/claude-projects-guide.md  # Project setup and starter prompts
 ```
 
 ## Acknowledgments
