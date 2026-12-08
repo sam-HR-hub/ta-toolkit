@@ -51,6 +51,7 @@ roles/
 
 - **Claude Code or Cowork:** the skills save these files in your working folder and load them automatically. For example, the Candidate Screener finds the role's `icp-rubric.md` and scores everyone against the same saved version. If a file already exists, Claude shows what changed and asks before replacing it.
 - **Claude.ai chat (no file access):** Claude offers the brief or rubric as a download, or as text to copy. Keep it somewhere shared (a team drive or a Claude Project's files) and upload or paste it when you use the next skill.
+- **Notion or Google Docs:** if you've connected Notion, Google Drive, or Google Docs to Claude, every skill offers to save its output there too (role briefs, rubrics, job ads, sourcing plans, briefings, outreach). Claude asks where to save and never shares anything without your go-ahead. Skills can also read a role's brief and rubric back from there when you point to them.
 - Keep the `roles/` folder somewhere the team can reach, such as a shared drive. It holds no candidate data, but it does hold your organization's role details, so do not put it in the public toolkit.
 
 ## Using it in Claude Projects

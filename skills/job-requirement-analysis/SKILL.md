@@ -89,6 +89,7 @@ Finish by offering the next step: "Want me to turn this into a scoring rubric wi
 - If the file already exists, show what changed and ask before replacing it. Update the Version date at the top.
 - If you cannot write files in this environment, offer the Role Brief as a downloadable file named `role-brief.md`, or as a block the user can copy into a document. Tell them to keep it with the role, and to paste or upload it next time.
 - Never put candidate names or personal data in this file.
+- **Connected apps:** if a document connector such as Notion, Google Drive, or Google Docs is available, offer to save it there too, for example in the team's recruiting workspace or folder. Ask where before saving, and never share it with anyone without the user's go-ahead.
 
 ## Company context and ATS
 

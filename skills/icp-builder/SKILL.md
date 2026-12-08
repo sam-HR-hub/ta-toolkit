@@ -71,12 +71,14 @@ Finish by offering the next steps: sourcing strings (Sourcing Strategy) or scree
 **Finding a role's files.** At the start, check for a `role-brief.md` to build from: look for `roles/` in the user's working folder.
 - If the user names a role, open the matching folder. If several folders could match, list them and ask which one.
 - If there is no `roles/` folder, or you cannot read files in this environment (for example a chat without file access), ask the user to paste or upload the file, or continue from what they give you.
+- If the user keeps role files in Notion or Google Docs and a connector is available, read them from there when the user points to them.
 - Say which file you used (for example, "Using roles/senior-data-engineer/icp-rubric.md, version 2026-03-04").
 
 **Saving.** When the ICP Rubric is done and the user is happy with it, save it as `roles/<job-slug>/icp-rubric.md`.
 - If the file already exists, show what changed and ask before replacing it. Update the Version date at the top.
 - If you cannot write files in this environment, offer the ICP Rubric as a downloadable file named `icp-rubric.md`, or as a block the user can copy into a document. Tell them to keep it with the role, and to paste or upload it next time.
 - Never put candidate names or personal data in this file.
+- **Connected apps:** if a document connector such as Notion, Google Drive, or Google Docs is available, offer to save it there too, for example in the team's recruiting workspace or folder. Ask where before saving, and never share it with anyone without the user's go-ahead.
 
 ## Company context and ATS
 
