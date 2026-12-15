@@ -17,6 +17,8 @@ Use them in order, or jump in at any step. Each one produces an output the next 
 
 Plus **Cross-Role Match**, which works alongside the Candidate Screener. It scores candidates for one role, then checks the organization's other open roles and flags someone only when they clearly clear another role's own hiring bar. It judges each role on that role's requirements, never "which role suits this person". It works best in a one-Project-per-job setup with an ATS connector.
 
+Plus **Hiring Manager Sync**, which prepares a recruiting scorecard (pipeline by stage, time between stages, late scorecards, feedback quality and calibration signals) and a hiring manager sync agenda for one or more roles. It can set up a day-before prep reminder and a day-after transcript reminder, and keeps a running log of decisions and action items.
+
 Plus an optional skill: **Company Context**, a blank template for one organization's standards (see below).
 
 You do not need to name a skill. Describe what you want ("Help me prep for an intake meeting for a Senior Data Engineer") and Claude picks the right one.
@@ -107,6 +109,7 @@ ta-toolkit/
 │   ├── candidate-screener/SKILL.md
 │   ├── outreach-writer/SKILL.md
 │   ├── cross-role-match/SKILL.md  # flags candidates who clear another open role's bar
+│   ├── hiring-manager-sync/SKILL.md  # weekly scorecard and HM sync agenda
 │   └── company-context/SKILL.md   # blank template, fill in a private copy
 ├── README.md                # this file
 ├── EDITING.md               # how to change or add a skill

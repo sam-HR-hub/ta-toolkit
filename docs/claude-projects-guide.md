@@ -206,6 +206,7 @@ Candidate scoring supports my judgment; it never decides. Follow the fair-hiring
 2. New chat: "Build the ICP rubric from the Role Brief." Save it as `icp-rubric.md`.
 3. Then ask for the job ad, the sourcing plan, screening, and outreach in their own chats. Each one reads the saved files.
    - To check applicants against other openings too: "Screen these applicants, and flag anyone who clearly meets the bar for another open role." This needs an ATS connector, or the other roles' job descriptions pasted in.
-4. When the role closes, archive the Project.
+4. Before each hiring manager sync: "Prep my sync." The hiring-manager-sync skill builds the recruiting scorecard and the agenda. After the sync, upload the transcript here so action items carry forward.
+5. When the role closes, archive the Project.
 
 Tip: make one blank "job template" Project with the instructions and company context already in it, and duplicate it for each new role if your plan supports that. Otherwise, copy the instructions from this guide.
