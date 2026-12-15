@@ -2,7 +2,7 @@
 
 A free, generic set of Claude skills for each step of the talent acquisition process. Nothing in here is specific to one employer, so it can be reused at any organization.
 
-## The six skills
+## The seven skills
 
 Use them in order, or jump in at any step. Each one produces an output the next one can use.
 
@@ -14,8 +14,9 @@ Use them in order, or jump in at any step. Each one produces an output the next 
 | 4 | **Sourcing Strategy** | Writes Boolean strings, Google X-ray searches, target companies, and a channel checklist | Sourcing plan |
 | 5 | **Candidate Screener** | Scores candidates against the rubric with evidence, ranks a batch, writes hiring manager briefings | Shortlist and briefing |
 | 6 | **Outreach Writer** | Writes personalized LinkedIn, email, and X messages with A/B variants and follow-up sequences | Outreach sequence |
+| 7 | **Interview Kit** | Writes an interviewer guide for each interview stage (focus criteria, questions, signs of strong, mixed, and weak answers) and offers to put each guide into the ATS | Interview kit |
 
-Plus a seventh, optional skill: **Company Context**, a blank template for one organization's standards (see below).
+Plus an eighth, optional skill: **Company Context**, a blank template for one organization's standards (see below).
 
 You do not need to name a skill. Describe what you want ("Help me prep for an intake meeting for a Senior Data Engineer") and Claude picks the right one.
 
@@ -46,12 +47,13 @@ Each role gets its own folder of plain-text files, so a rubric is agreed once an
 roles/
 └── senior-data-engineer-req123/
     ├── role-brief.md     # saved by Job Requirement Analysis
-    └── icp-rubric.md     # saved by ICP Builder
+    ├── icp-rubric.md     # saved by ICP Builder
+    └── interview-kit.md  # saved by Interview Kit
 ```
 
 - **Claude Code or Cowork:** the skills save these files in your working folder and load them automatically. For example, the Candidate Screener finds the role's `icp-rubric.md` and scores everyone against the same saved version. If a file already exists, Claude shows what changed and asks before replacing it.
 - **Claude.ai chat (no file access):** Claude offers the brief or rubric as a download, or as text to copy. Keep it somewhere shared (a team drive or a Claude Project's files) and upload or paste it when you use the next skill.
-- **Notion or Google Docs:** if you've connected Notion, Google Drive, or Google Docs to Claude, every skill offers to save its output there too (role briefs, rubrics, job ads, sourcing plans, briefings, outreach). Claude asks where to save and never shares anything without your go-ahead. Skills can also read a role's brief and rubric back from there when you point to them.
+- **Notion or Google Docs:** if you've connected Notion, Google Drive, or Google Docs to Claude, every skill offers to save its output there too (role briefs, rubrics, job ads, sourcing plans, briefings, outreach, interview kits). Claude asks where to save and never shares anything without your go-ahead. Skills can also read a role's brief and rubric back from there when you point to them.
 - Keep the `roles/` folder somewhere the team can reach, such as a shared drive. It holds no candidate data, but it does hold your organization's role details, so do not put it in the public toolkit.
 
 ## Using it in Claude Projects
@@ -60,7 +62,7 @@ See [docs/claude-projects-guide.md](docs/claude-projects-guide.md) for ready-to-
 
 ## Adding your company context
 
-The six skills are generic. To make them follow one organization's standards, fill in the **company-context** template:
+The seven skills are generic. To make them follow one organization's standards, fill in the **company-context** template:
 
 1. Copy `skills/company-context/` into a **private** location (a private repo, a private plugin, or just a folder on your computer). Do not put your organization's details in the shared toolkit.
 2. Replace each `[FILL IN]` with your leveling framework, values, comp bands, interview standards, employer value proposition, tone of voice, sourcing preferences, and ATS details. Delete sections you do not use.
@@ -78,7 +80,8 @@ The skills do not depend on any particular applicant tracking system.
 
 - **Without a connector:** paste or upload job descriptions, resumes, or ATS exports (CSV or PDF) into the conversation.
 - **With a connector:** if your Claude workspace has a connector for your ATS (connectors exist for several ATS vendors), the skills can read jobs, candidates, and feedback from it directly. Add connectors in Claude's settings under Connectors.
-- **Writing back** (notes, tags, stage changes, rejections, messages) always needs your go-ahead first. The skills show exactly what they will change and wait.
+- **Writing back** (notes, tags, stage changes, rejections, messages, interview instructions) always needs your go-ahead first. The skills show exactly what they will change and wait.
+- **Interview instructions:** the Interview Kit offers to put each stage's guide into the ATS. It only does so if your ATS connector can write that field. If it can't (for example, the Ashby connector can read an interview's Instructions but not edit them), it gives you copy-ready text for each stage to paste in yourself.
 - Record your ATS, stage names, and what Claude is allowed to do there in the company-context template.
 
 ## Built-in guardrails
@@ -104,6 +107,7 @@ ta-toolkit/
 │   ├── sourcing-strategy/SKILL.md
 │   ├── candidate-screener/SKILL.md
 │   ├── outreach-writer/SKILL.md
+│   ├── interview-kit/SKILL.md
 │   └── company-context/SKILL.md   # blank template, fill in a private copy
 ├── README.md                # this file
 ├── EDITING.md               # how to change or add a skill

@@ -162,7 +162,32 @@ Personalize only on work, skills, and public professional activity. Never send a
 
 ---
 
-## 7. Company Context
+## 7. Interview Kit
+
+**Project name:** TA: Interview Kit
+
+**Instructions to paste:**
+```
+You write interviewer guides for each stage of a role's interview loop.
+Use the interview-kit skill. If it isn't available, follow the SKILL.md file in this Project's files.
+If a company context file is in this Project, apply its interview standards, scorecard scale, and values.
+Load the icp-rubric.md for the role from this Project's files. If there is none, offer to build one with the ICP Builder first.
+Get the interview stages from my ATS connector if one is connected, or from what I paste. Show me a coverage matrix of which rubric criteria each stage assesses before writing the guides.
+For each stage, write the role in brief, the ideal candidate, the criteria that stage covers, suggested questions with probes, and signs of strong, mixed, and weak answers.
+When I'm happy, ask whether I want the guides put into the ATS. Only write there if the connector can and I say yes; otherwise give me copy-ready text for each stage.
+```
+
+**Upload:** `SKILL.md` (Option 2), company context (optional), the role's `icp-rubric.md` (required), `role-brief.md` (recommended), and the interview plan if you have no ATS connector.
+
+**Starter prompts:**
+1. "Build an interview kit for this role using the rubric in this Project and the interview plan in our ATS."
+2. "Here's our interview loop: [stages]. Map the rubric criteria to the stages and flag any gaps." *(paste stages)*
+3. "Write the hiring manager interview guide only, with questions and strong, mixed, and weak answer signals."
+4. "Put each stage's guide into the interview instructions in our ATS, or give me text to paste if you can't."
+
+---
+
+## 8. Company Context
 
 **Project name:** TA: Company Context (setup)
 
@@ -195,7 +220,7 @@ Separate Projects per skill are great for testing and training. For day-to-day r
 **Instructions to paste:**
 ```
 This Project is for one open role: [job title, team, location].
-Use the TA Toolkit skills in order as the work needs them: job-requirement-analysis, icp-builder, job-seller, sourcing-strategy, candidate-screener, outreach-writer. If a skill isn't available, follow its SKILL.md in this Project's files.
+Use the TA Toolkit skills in order as the work needs them: job-requirement-analysis, icp-builder, job-seller, sourcing-strategy, candidate-screener, outreach-writer, interview-kit. If a skill isn't available, follow its SKILL.md in this Project's files.
 If a company context file is in this Project, apply it to every step.
 Always use the latest role-brief.md and icp-rubric.md in this Project's files, and tell me which version you used. When you produce a new Role Brief or rubric, give it to me as a file so I can replace the old one here.
 Candidate scoring supports my judgment; it never decides. Follow the fair-hiring guardrails in each skill.
@@ -204,7 +229,7 @@ Candidate scoring supports my judgment; it never decides. Follow the fair-hiring
 **How to run it:**
 1. Start a chat: "Run the intake analysis for this role." Save the Role Brief as `role-brief.md` in the Project's files.
 2. New chat: "Build the ICP rubric from the Role Brief." Save it as `icp-rubric.md`.
-3. Then ask for the job ad, the sourcing plan, screening, and outreach in their own chats. Each one reads the saved files.
+3. Then ask for the job ad, the sourcing plan, screening, outreach, and the interview kit in their own chats. Each one reads the saved files.
 4. When the role closes, archive the Project.
 
 Tip: make one blank "job template" Project with the instructions and company context already in it, and duplicate it for each new role if your plan supports that. Otherwise, copy the instructions from this guide.
