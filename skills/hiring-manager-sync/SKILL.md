@@ -98,14 +98,16 @@ Apply these targets unless the profile overrides them. Every flag names the cand
 |---|---|---|
 | Early momentum | 3 candidates moved to hiring manager interview within 2 weeks of the role opening | Fewer than 3 by day 14 |
 | Recruiter screens per opening | 10 screens per opening (scale by headcount) | More than 10 per opening: recommend an ICP calibration discussion |
-| Hiring manager interviews per opening | 5 per opening (scale by headcount) | More than 5 without a calibration discussion recorded in the sync log |
+| Hiring manager interviews per opening | Target 4 to 5 per hire (industry average); best in class 3 or fewer. Scale by headcount. | More than 5 per opening without a calibration discussion in the sync log: recommend a three-way calibration (recruiter, hiring manager, interview panel). Hard flag at 8 or more. |
 | Opening approved | Every role in the sync has an approved opening | Recruiting against an opening that is in draft or not approved |
-| Forecast to offer-by date | Using this role's own pass-through rates (hiring manager interviews per team loop and per offer), work out how many hiring manager interviews are needed by when, and lay out milestones backward from the offer-by date. Account for holidays and the panel's time off. | The needed pace is above the current pace, or a milestone date has passed |
+| Forecast to offer-by date | Plan against the target of 4 to 5 hiring manager interviews per hire, and show the role's own history beside it as the gap to close. Work out how many interviews are needed by when, and lay out milestones backward from the offer-by date. Account for holidays and the panel's time off. | The needed pace is above the current pace, or a milestone date has passed |
 | Late-stage coverage | At least 2 active candidates past the hiring manager interview for each open headcount | Fewer, so the pipeline is thin |
 
 **Calibration signals**
 - **No and Strong No rate**: the percentage of scorecards that are No or Strong No, by stage and by role. Above 60% at the hiring manager interview or later, or rising week over week, suggests the ICP or the screen is off. Put it on the agenda.
 - **Pass-through rates**: the share of candidates moving from each stage to the next. Flag a stage that is far lower than the others or than last week.
+- **Stage pass-through against benchmarks**: hiring manager interview to next round, onsite or final to offer (benchmark about 39%), and offer to accept (about 82% overall, about 73% for engineering). Point the agenda at the stage losing the most candidates, not just the total.
+- **Who said no, and why**: for candidates declined after the hiring manager interview, group the declines by who made them (hiring manager, panel, final round) and the main reason, and compare the reasons to the must-haves. A panel that declines candidates the hiring manager approved, or reasons that cite nice-to-haves, means the ICP isn't shared.
 - **Withdrawals and offer declines**: count them and list the stated reasons, grouped (compensation, timing, competing offer, process length, role fit).
 - **Source mix**: which sources (inbound, sourced, referral, agency) produce candidates who pass the hiring manager interview.
 - **Earlier finalists**: list candidates worth contacting again (see gather) as a decision for the hiring manager.
@@ -168,7 +170,7 @@ Goal (offer-by and start dates) · status (On track / Watch / At risk, with the 
 One sentence on the role's own pass-through rates and how many hiring manager interviews are needed by when, then a short "By | Milestone" table worked backward from the offer date. Label it an estimate when the numbers are small.
 ## Decisions needed (time box)
 | Decision | Recommendation | If no decision | Who | By |
-Include opening approval, holiday or capacity questions, earlier finalists to contact again, and calibration (what decides a Yes).
+Include opening approval, holiday or capacity questions, earlier finalists to contact again, and calibration (what decides a Yes). When the calibration trigger fires, propose a three-way session (recruiter, hiring manager, one or two panelists) using 2 or 3 past finalists, then capture the agreed must-haves as the role's ICP rubric with the ICP Builder.
 ## Candidates (time box)
 | Candidate (linked to the ATS) | Screen or last vote | Ask for the hiring manager | By | Watch (other processes, pay fit as "within band" or "top of band", work authorization, availability) |
 Only candidates who need a decision or input this week.
