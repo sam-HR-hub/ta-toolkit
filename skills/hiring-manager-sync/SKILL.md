@@ -87,7 +87,7 @@ Apply these targets unless the profile overrides them. Every flag names the cand
 | Check | Default target | Flag when |
 |---|---|---|
 | Scorecard submitted after interview | 2 business days | Any scorecard later than that, or still missing. List by interviewer. |
-| Next interview scheduled after the last one | 3 business days | A candidate waiting longer for the next interview to be scheduled |
+| Next interview scheduled after the last one | Goal 3 business days, limit 5 (the company standard). Interview plans have 4 to 5 steps, so 3 to 5 days is the ideal range. | Watch: 4 to 5 business days. Flag: more than 5. |
 | Candidate in process hears feedback or next steps | 2 business days after each interview or decision | No recorded feedback or next step within that time |
 | Hiring manager reviews submitted resumes | 2 business days | Resumes waiting longer for a decision |
 | Candidate in process stalled | 5 business days with no activity in an interview stage | Any candidate with no movement or contact |
