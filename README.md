@@ -15,7 +15,7 @@ Use them in order, or jump in at any step. Each one produces an output the next 
 | 5 | **Candidate Screener** | Scores candidates against the rubric with evidence, ranks a batch, writes hiring manager briefings | Shortlist and briefing |
 | 6 | **Outreach Writer** | Writes personalized LinkedIn, email, and X messages with A/B variants and follow-up sequences | Outreach sequence |
 | 7 | **Interview Kit** | Writes an interviewer guide for each interview stage (focus criteria, questions, signs of strong, mixed, and weak answers) and offers to put each guide into the ATS | Interview kit |
-| 8 | **Interview Debrief** | Pulls together one candidate's scorecards, scores them against the rubric (per criterion and as a composite), flags thin, off-rubric, contradictory, or possibly biased feedback, and writes a debrief agenda. It never recommends a decision: the hiring manager decides | Debrief report and agenda |
+| 8 | **Interview Debrief** | Pulls together one candidate's scorecards, scores them against the rubric (per criterion and as a composite), flags thin, off-rubric, contradictory, or possibly biased feedback, and writes a debrief agenda. Can send each report to the recruiter by Slack once all the scorecards are in the ATS. It never recommends a decision: the hiring manager decides | Debrief report and agenda |
 
 Plus a ninth, optional skill: **Company Context**, a blank template for one organization's standards (see below).
 

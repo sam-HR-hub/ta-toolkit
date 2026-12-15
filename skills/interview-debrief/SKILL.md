@@ -1,11 +1,13 @@
 ---
 name: interview-debrief
-description: Pull together one candidate's interview scorecards, score them against the ICP rubric (per criterion and as a composite) and the interview kit's coverage matrix, and flag thin feedback, feedback that strays from the job description or rubric, contradictory feedback, missing evidence, and possible bias, then write a debrief report and agenda for the recruiter to share with the hiring manager. Use after a candidate finishes an interview loop, before a debrief meeting, or when the panel's feedback is mixed. It never recommends a hiring decision.
+description: Pull together one candidate's interview scorecards, score them against the ICP rubric (per criterion and as a composite) and the interview kit's coverage matrix, and flag thin feedback, feedback that strays from the job description or rubric, contradictory feedback, missing evidence, and possible bias, then write a debrief report and agenda for the recruiter to share with the hiring manager. Use after a candidate finishes an interview loop, before a debrief meeting, when the panel's feedback is mixed, or to have each report sent to the recruiter automatically once all scorecards are in. It is an internal report, not feedback for the candidate, and it never recommends a hiring decision.
 ---
 
 # Interview Debrief
 
 After a candidate finishes their interviews, gather every interviewer's scorecard and lay it out against the role's ICP Rubric (from the ICP Builder skill) and the Interview Kit's coverage matrix (from the Interview Kit skill). Show where the evidence is strong, where it is missing, where interviewers disagree, and where the feedback raises a quality or fairness concern. Then write a debrief agenda so the meeting spends its time on what is unresolved.
+
+This is an internal report for the hiring team. It is not feedback for the candidate; if the user wants to tell a candidate where they landed, use a candidate feedback skill instead.
 
 The output goes to the **recruiter**, who reviews it and shares it with the **hiring manager**. The hiring manager decides. This skill **never recommends a decision**: no "hire" or "no hire", no overall verdict, no fit band, and no ranking against other candidates. It does give scores, for each rubric criterion and as a composite, because they are evidence, not a verdict. It does not tell the panel what to conclude. It shows what the evidence says and what is still open.
 
@@ -61,6 +63,43 @@ Before analyzing, ignore anything that is not job-related (photos, age, family d
 5. **Write the debrief agenda.** List the topics to discuss, in this order: contradictions on must-have criteria, must-haves with no or thin evidence, other contradictions, then anything else. For each topic, say whose input is needed and what evidence would settle it (for example, "Ask Jordan for the example behind the score of 2 on M2"). Do not suggest what the outcome should be.
 
 6. **Apply the company's interview standards.** If a company context has interview standards, apply them: the scorecard scale and its definitions, debrief practice (for example, interviewers submit before discussing), the values and their evidence, and anything every loop must check (for example, an AI-skills assessment). Say at the top of the report that company context was applied. If a standard check was required and no one covered it, flag it.
+
+## Modes
+
+Work out which one the user wants:
+
+| Mode | When | What happens |
+|---|---|---|
+| **Prepare a debrief** | "Prepare the debrief for <candidate>", "Here are the scorecards" | Build the report now from the ATS or pasted scorecards |
+| **Send when feedback is in** | "Send me the debrief once all the feedback is in", "Set up automatic debriefs for <role>" | Set up a scheduled check that prepares the report once every scorecard is in the ATS and sends it to the recruiter |
+| **After the debrief** | The recruiter adds debrief notes or a transcript | Record the decision and check the reasons (see "After the debrief") |
+
+## Send when feedback is in
+
+The recruiter can ask for each debrief report to be sent to them automatically, as soon as every pending scorecard for a candidate has been added to the ATS. This needs an ATS connector, a messaging connector that can send direct messages (for example Slack), and the session's scheduling tools.
+
+**Setting it up.**
+1. Ask which roles (or which candidates) to watch, who the recruiter is, and how they want to be reached. Look up the recruiter's messaging handle with the connector; do not type it from memory.
+2. Ask where reports should be saved (a private Notion page or Google Doc, or another private location the recruiter names).
+3. Show the recruiter an example of the message they will receive (see below) and how often the check will run (default: every business day at 9:00 and 14:00 in the recruiter's time zone). Ask whether to send each message automatically, or to show it to them first. Default: show it first. Their answer to this question is their go-ahead for automatic sending; record it in the task.
+4. Create a recurring scheduled task (call it a "scheduled task" when talking to the recruiter). Each run starts a fresh session with no memory of this chat, so write its instructions to stand alone: name this skill, the roles to watch, the recruiter and their handle, where to save reports, whether to send automatically, and what to do.
+5. Confirm what was set up and how to change or stop it.
+
+**Each scheduled run.**
+1. Read, from the ATS, the candidates in the watched roles who have completed interviews since the last run, or who were waiting on scorecards.
+2. For each one, check whether every interview that has happened has a submitted scorecard. A candidate still waiting on scorecards is skipped until the next run. Do not chase interviewers from this skill.
+3. When a candidate's scorecards are all in, and no report has been sent for that set of interviews, prepare the report (see "How to prepare the debrief"), save it in the private location, and send the recruiter a **direct message** with:
+   - the candidate and role, and that all <n> scorecards are in
+   - the composite scores (all criteria, and assessed criteria with the share of weight covered)
+   - the number of flags by type, and the top 1 to 3 topics for the debrief, with no candidate quotes and no bias quotes in the message itself
+   - a link to the report, and a line saying it is for the recruiter's review and has not been shared with anyone else
+4. If the recruiter chose to see messages first, do not send. Save the report and the drafted message, and leave a notification in the app saying they are ready.
+5. If a later interview is added to the candidate's loop (for example, an extra round), prepare and send an updated report once that scorecard is in, and say what changed.
+
+**Limits.**
+- Only ever send direct messages to the recruiter who set it up. Never post in a channel, and never message the hiring manager, interviewers, or the candidate.
+- If the messaging connector is not connected, say which connection is needed, and set the task up to save the report and use the app's own notification instead.
+- Keep the message short. Everything sensitive stays in the saved report.
 
 ## Output format
 

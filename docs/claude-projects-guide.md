@@ -208,7 +208,8 @@ Never write to the ATS unless I approve the exact text.
 1. "Prepare the debrief for [candidate] for the [role] job from our ATS."
 2. "Here are the scorecards for [candidate]. Score them against the rubric and flag anything I should raise before the debrief." *(paste scorecards)*
 3. "Two scorecards are still missing. Prepare a provisional debrief and tell me who to chase."
-4. "Here are my notes from the debrief. Record the decision and the reasons, and flag any reason that isn't in the rubric." *(paste notes)*
+4. "Send me the debrief by Slack for each candidate in the [role] job once all their scorecards are in our ATS."
+5. "Here are my notes from the debrief. Record the decision and the reasons, and flag any reason that isn't in the rubric." *(paste notes)*
 
 ---
 
