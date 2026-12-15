@@ -14,6 +14,8 @@ Use them in order, or jump in at any step. Each one produces an output the next 
 | 4 | **Sourcing Strategy** | Writes Boolean strings, Google X-ray searches, target companies, and a channel checklist | Sourcing plan |
 | 5 | **Candidate Screener** | Scores candidates against the rubric with evidence, ranks a batch, writes hiring manager briefings | Shortlist and briefing |
 | 6 | **Outreach Writer** | Writes personalized LinkedIn, email, and X messages with A/B variants and follow-up sequences | Outreach sequence |
+| 7 | **Interview Kit** | Writes an interviewer guide for each interview stage (focus criteria, questions, signs of strong, mixed, and weak answers) and offers to put each guide into the ATS | Interview kit |
+| 8 | **Interview Debrief** | Pulls together one candidate's scorecards, scores them against the rubric (per criterion and as a composite), flags thin, off-rubric, contradictory, or possibly biased feedback, and writes a debrief agenda. Can send each report to the recruiter by Slack once all the scorecards are in the ATS. It never recommends a decision: the hiring manager decides | Debrief report and agenda |
 
 Plus **Cross-Role Match**, which works alongside the Candidate Screener. It scores candidates for one role, then checks the organization's other open roles and flags someone only when they clearly clear another role's own hiring bar. It judges each role on that role's requirements, never "which role suits this person". It works best in a one-Project-per-job setup with an ATS connector.
 
@@ -50,12 +52,14 @@ Each role gets its own folder of plain-text files, so a rubric is agreed once an
 roles/
 └── senior-data-engineer-req123/
     ├── role-brief.md     # saved by Job Requirement Analysis
-    └── icp-rubric.md     # saved by ICP Builder
+    ├── icp-rubric.md     # saved by ICP Builder
+    └── interview-kit.md  # saved by Interview Kit
 ```
 
 - **Claude Code or Cowork:** the skills save these files in your working folder and load them automatically. For example, the Candidate Screener finds the role's `icp-rubric.md` and scores everyone against the same saved version. If a file already exists, Claude shows what changed and asks before replacing it.
 - **Claude.ai chat (no file access):** Claude offers the brief or rubric as a download, or as text to copy. Keep it somewhere shared (a team drive or a Claude Project's files) and upload or paste it when you use the next skill.
-- **Notion or Google Docs:** if you've connected Notion, Google Drive, or Google Docs to Claude, every skill offers to save its output there too (role briefs, rubrics, job ads, sourcing plans, briefings, outreach). Claude asks where to save and never shares anything without your go-ahead. Skills can also read a role's brief and rubric back from there when you point to them.
+- **Notion or Google Docs:** if you've connected Notion, Google Drive, or Google Docs to Claude, every skill offers to save its output there too (role briefs, rubrics, job ads, sourcing plans, briefings, outreach, interview kits, debrief reports). Claude asks where to save and never shares anything without your go-ahead. Skills can also read a role's brief and rubric back from there when you point to them.
+- Interview debriefs are about one candidate, so they are never saved in `roles/`. The Interview Debrief skill offers a private Notion page or Google Doc, or a download, instead.
 - Keep the `roles/` folder somewhere the team can reach, such as a shared drive. It holds no candidate data, but it does hold your organization's role details, so do not put it in the public toolkit.
 
 ## Using it in Claude Projects
@@ -82,7 +86,8 @@ The skills do not depend on any particular applicant tracking system.
 
 - **Without a connector:** paste or upload job descriptions, resumes, or ATS exports (CSV or PDF) into the conversation.
 - **With a connector:** if your Claude workspace has a connector for your ATS (connectors exist for several ATS vendors), the skills can read jobs, candidates, and feedback from it directly. Add connectors in Claude's settings under Connectors.
-- **Writing back** (notes, tags, stage changes, rejections, messages) always needs your go-ahead first. The skills show exactly what they will change and wait.
+- **Writing back** (notes, tags, stage changes, rejections, messages, interview instructions) always needs your go-ahead first. The skills show exactly what they will change and wait.
+- **Interview instructions:** the Interview Kit offers to put each stage's guide into the ATS. It only does so if your ATS connector can write that field. If it can't (for example, the Ashby connector can read an interview's Instructions but not edit them), it gives you copy-ready text for each stage to paste in yourself.
 - Record your ATS, stage names, and what Claude is allowed to do there in the company-context template.
 
 ## Built-in guardrails
@@ -108,6 +113,8 @@ ta-toolkit/
 │   ├── sourcing-strategy/SKILL.md
 │   ├── candidate-screener/SKILL.md
 │   ├── outreach-writer/SKILL.md
+│   ├── interview-kit/SKILL.md
+│   ├── interview-debrief/SKILL.md
 │   ├── cross-role-match/SKILL.md  # flags candidates who clear another open role's bar
 │   ├── hiring-manager-sync/SKILL.md  # weekly scorecard and HM sync agenda
 │   └── company-context/SKILL.md   # blank template, fill in a private copy

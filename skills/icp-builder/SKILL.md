@@ -60,7 +60,7 @@ Any Must-have scored 0 = "Does not meet requirements", regardless of total.
 ## Assumptions and open questions
 ```
 
-Finish by offering the next steps: sourcing strings (Sourcing Strategy) or screening candidates (Candidate Screener).
+Finish by offering the next steps: sourcing strings (Sourcing Strategy), screening candidates (Candidate Screener), or interviewer guides for each stage (Interview Kit).
 
 ## Role files (saving and loading)
 
