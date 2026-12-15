@@ -77,6 +77,8 @@ Read the sync profile, then for **each role** in it:
 
 **History** from the sync log: last sync's decisions and action items, and last week's numbers, so you can show the change.
 
+**Past searches**, when the ATS has them: earlier openings on the same job that were filled or closed, earlier cycles of the job (for example before a repost or a hold), and closed jobs with the same hiring manager and a similar title. For candidates who reached the hiring manager interview or later: the date of each interview, offer versions (created, accepted or declined), hire and start dates, archive reasons and dates, and any period the job or posting was on hold or unpublished.
+
 Count **business days** (Monday to Friday, skipping holidays if the company context lists them). Use the date the data was pulled, and say what it was.
 
 ## Prepare: the checks
@@ -113,6 +115,14 @@ Apply these targets unless the profile overrides them. Every flag names the cand
 - **Earlier finalists**: list candidates worth contacting again (see gather) as a decision for the hiring manager.
 - **Returning candidates**: flag anyone who already did this hiring manager's interview or panel for another role, so earlier results can be reused instead of repeating rounds.
 
+**Past-search review** (when past searches exist; run it fully on the first Prepare for a role and when a new opening starts, then reuse the result from the sync log and update it only when new history appears):
+- **Time between stages**: business days between each pair of interview steps for past finalists. Give the median and range per step against the scheduling goal and limit, and name the slowest step.
+- **Time to offer and time to hire**: from application and from recruiter screen to offer, to acceptance, and to start. Compare with the median for the role type (about 40 days to hire for technical roles, 30 for business roles, per Ashby).
+- **Decision lag**: business days from each finalist's last interview to an offer or a decline.
+- **Why candidates fell out**: group archive reasons (declined by us, by stage and reason; withdrew; took another offer; no response; role closed or on hold), and say which were avoidable.
+- **Holds and process changes**: periods the role was on hold or unpublished, steps added for only some candidates, and offers revised several times. Tie each to its effect on candidates.
+- **Insights and suggestions**: 3 to 5 specific changes for this search, each tied to a finding (for example: approve the opening before team loops start; book the panel within 5 business days; decide within 2 business days of the last interview; agree the bar with the panel). Label findings from small numbers as such.
+
 **Feedback quality** (read the written scorecards for the period):
 - **Aligned with the role**: map each feedback comment to a must-have or key skill from the job description or rubric. Report which required skills are being assessed and which are never mentioned in any scorecard.
 - **Off-rubric**: comments that judge something not in the job requirements. Name the theme (for example, "several No votes cite lack of management experience, which the role does not require").
@@ -137,6 +147,9 @@ Coaching and follow-ups that help the recruiter keep things moving and improve. 
 - What to get from the hiring manager: the 2 or 3 most important asks, in priority order.
 ## Summary
 3 to 5 bullets: overall status, the biggest risks, what changed since last sync.
+
+## Lessons from past searches (when past searches exist)
+A stage-timing table (median and range per step), time to offer and time to hire for past finalists, why candidates fell out, holds or process changes, then 3 to 5 suggestions for this search.
 
 ## Roles at a glance
 | Role | Openings | Days open | In process | HM interviews / opening | Screens / opening | No+Strong No % | Status |
@@ -171,6 +184,8 @@ One sentence on the role's own pass-through rates and how many hiring manager in
 ## Decisions needed (time box)
 | Decision | Recommendation | If no decision | Who | By |
 Include opening approval, holiday or capacity questions, earlier finalists to contact again, and calibration (what decides a Yes). When the calibration trigger fires, propose a three-way session (recruiter, hiring manager, one or two panelists) using 2 or 3 past finalists, then capture the agreed must-haves as the role's ICP rubric with the ICP Builder.
+## Lessons from the last search (when relevant, 2 to 3 lines)
+Only the findings that change what the hiring manager should do now, each with its suggestion. Name candidates only if needed. The full analysis stays in the recruiter's scorecard.
 ## Candidates (time box)
 | Candidate (linked to the ATS) | Screen or last vote | Ask for the hiring manager | By | Watch (other processes, pay fit as "within band" or "top of band", work authorization, availability) |
 Only candidates who need a decision or input this week.
