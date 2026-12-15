@@ -57,10 +57,12 @@ The recruiter can also run **Prepare** by hand at any time (for example after in
 
 ## Prepare: gather the data
 
+**Scope: candidates in process only.** Cover candidates from the recruiter screen onward (any interview stage, offer, or hired). Applicants still in Application Review, applied, or lead stages are out of scope: don't count them, flag them, or put them on the agenda. High applicant volume is normal and isn't a sync topic.
+
 Read the sync profile, then for **each role** in it:
 
 **From the ATS** (use the connector's own field and stage names; never assume them):
-- Every active application: candidate, current stage, date they entered each stage, source.
+- Every application in the interview process (recruiter screen onward): candidate, current stage, date they entered each stage, source.
 - Applications that left the process since the last sync: hired, offer declined, withdrew, rejected, and the stage where it happened.
 - Interviews: scheduled and completed dates, interviewers, and when each scorecard was submitted.
 - Scorecard content: overall recommendation (Strong Yes, Yes, No, Strong No, or the ATS's own scale) and written feedback.
@@ -82,10 +84,9 @@ Apply these targets unless the profile overrides them. Every flag names the cand
 |---|---|---|
 | Scorecard submitted after interview | 2 business days | Any scorecard later than that, or still missing. List by interviewer. |
 | Next interview scheduled after the last one | 3 business days | A candidate waiting longer for the next interview to be scheduled |
-| Candidate hears feedback or next steps | 2 business days after each interview or decision | No recorded feedback or next step within that time |
+| Candidate in process hears feedback or next steps | 2 business days after each interview or decision | No recorded feedback or next step within that time |
 | Hiring manager reviews submitted resumes | 2 business days | Resumes waiting longer for a decision |
-| New applicants reviewed | 3 business days | Applications waiting longer for a first review |
-| Candidate stalled | 5 business days with no activity in any stage | Any candidate with no movement or contact |
+| Candidate in process stalled | 5 business days with no activity in an interview stage | Any candidate with no movement or contact |
 | Offer turnaround | 2 business days from final interview to verbal offer decision | Longer |
 
 **Progress for the opening**
