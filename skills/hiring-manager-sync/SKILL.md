@@ -35,7 +35,8 @@ Recruiter: <name> | Slack: <handle or member ID, looked up from Slack, not typed
 Meets with: <hiring manager or department head, and role>
 Meeting: <weekday>, <time>, <time zone>, every <1 / 2> weeks
 Roles in this sync:
-| Role | ATS job | Openings (headcount) | Opened on | Target start | Role docs (JD, intake, rubric) |
+| Role | ATS job | Openings (headcount, approved?) | Opened on | Offer-by date | Target start | Role docs (JD, intake, rubric) |
+Offer-by and start dates come from the ATS opening. If no opening is approved, ask the recruiter for working dates and note that they're provisional.
 Where the sync log lives: <link or file>
 Targets: defaults below, plus any overrides
 Prep reminder: business day before the meeting, at <time>
@@ -68,6 +69,9 @@ Read the sync profile, then for **each role** in it:
 - Scorecard content: overall recommendation (Strong Yes, Yes, No, Strong No, or the ATS's own scale) and written feedback.
 - Recruiter notes or messages that show when the candidate last received feedback or next steps.
 - Offers: dates sent, status.
+- Openings: whether each one is approved, its target hire and start dates, and when earlier openings were filled.
+- From recruiter screen notes: other processes and deadlines, pay expectations against the band (say "within band" or "top of band", never numbers in the agenda), work authorization, and availability such as holidays or notice period.
+- Earlier finalists: candidates who reached the team or final rounds and were archived for reasons like "position closed or on hold" or a filled opening. Also candidates who interviewed for another role with the same hiring manager.
 
 **Role context** from the ATS job, the role's documents (job description, intake notes, ICP rubric or Role Brief, in Notion or wherever the profile points), and the company context skill if installed.
 
@@ -95,7 +99,8 @@ Apply these targets unless the profile overrides them. Every flag names the cand
 | Early momentum | 3 candidates moved to hiring manager interview within 2 weeks of the role opening | Fewer than 3 by day 14 |
 | Recruiter screens per opening | 10 screens per opening (scale by headcount) | More than 10 per opening: recommend an ICP calibration discussion |
 | Hiring manager interviews per opening | 5 per opening (scale by headcount) | More than 5 without a calibration discussion recorded in the sync log |
-| Days open versus target start | Based on the target start date and the time the remaining stages usually take | The target date looks at risk |
+| Opening approved | Every role in the sync has an approved opening | Recruiting against an opening that is in draft or not approved |
+| Forecast to offer-by date | Using this role's own pass-through rates (hiring manager interviews per team loop and per offer), work out how many hiring manager interviews are needed by when, and lay out milestones backward from the offer-by date. Account for holidays and the panel's time off. | The needed pace is above the current pace, or a milestone date has passed |
 | Late-stage coverage | At least 2 active candidates past the hiring manager interview for each open headcount | Fewer, so the pipeline is thin |
 
 **Calibration signals**
@@ -103,6 +108,8 @@ Apply these targets unless the profile overrides them. Every flag names the cand
 - **Pass-through rates**: the share of candidates moving from each stage to the next. Flag a stage that is far lower than the others or than last week.
 - **Withdrawals and offer declines**: count them and list the stated reasons, grouped (compensation, timing, competing offer, process length, role fit).
 - **Source mix**: which sources (inbound, sourced, referral, agency) produce candidates who pass the hiring manager interview.
+- **Earlier finalists**: list candidates worth contacting again (see gather) as a decision for the hiring manager.
+- **Returning candidates**: flag anyone who already did this hiring manager's interview or panel for another role, so earlier results can be reused instead of repeating rounds.
 
 **Feedback quality** (read the written scorecards for the period):
 - **Aligned with the role**: map each feedback comment to a must-have or key skill from the job description or rubric. Report which required skills are being assessed and which are never mentioned in any scorecard.
@@ -148,20 +155,23 @@ The numbers versus last week, plus hires, offers, withdrawals.
 Short and readable in two minutes. Use candidate names only where a decision is needed, and no raw interviewer quotes.
 
 ```
-# <Hiring manager> / <Recruiter> sync | <date>
-## Decisions needed (top of the agenda)
-Each item: the question, the recommendation, who decides, and by when.
-## Last sync's action items
-| Action | Owner | Status: Done / Open / Slipped |
-## Where each role stands
-One line per role: stage counts, status, what changed.
-## Candidates to discuss
+# <Hiring manager> / <Recruiter> sync | <date> | <length, e.g. 30 min>
+## Headline (3 lines)
+Goal (offer-by and start dates) · status (On track / Watch / At risk, with the reason) · the one thing needed from the hiring manager this week.
+## Forecast to the offer-by date
+One sentence on the role's own pass-through rates and how many hiring manager interviews are needed by when, then a short "By | Milestone" table worked backward from the offer date. Label it an estimate when the numbers are small.
+## Decisions needed (time box)
+| Decision | Recommendation | If no decision | Who | By |
+Include opening approval, holiday or capacity questions, earlier finalists to contact again, and calibration (what decides a Yes).
+## Candidates (time box)
+| Candidate (linked to the ATS) | Screen or last vote | Ask for the hiring manager | By | Watch (other processes, pay fit as "within band" or "top of band", work authorization, availability) |
 Only candidates who need a decision or input this week.
-## Risks and asks
-For example, late scorecards from the panel (named by interviewer only if the recruiter chooses), calibration, the timeline to target start.
-## Calibration check (when a trigger fired)
-The data that triggered it and the question to discuss.
-## Next steps
+## Capacity (time box)
+Scheduling speed against target, late scorecards (name interviewers only if the recruiter chooses), the panel's time off.
+## Action items (time box)
+Last sync's items with Done / Open / Slipped, then this week's: | Action | Owner | Due |
+## Decisions log (filled in during the meeting)
+| Decision | Decided by | Notes |
 ```
 
 Save both as drafts where the sync profile says. Tell the recruiter what to check before sharing: names in the agenda, any interviewer called out, and the decisions section.
