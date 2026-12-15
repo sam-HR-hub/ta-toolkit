@@ -81,6 +81,15 @@ Read the sync profile, then for **each role** in it:
 
 Count **business days** (Monday to Friday, skipping holidays if the company context lists them). Use the date the data was pulled, and say what it was.
 
+**Peak time-off periods.** Check whether the next 6 weeks include a period when many people in the US take time off. Use the company context's holiday calendar if there is one, otherwise these common periods:
+- Thanksgiving week (late November)
+- Christmas to New Year (about Dec 20 to Jan 2)
+- Long weekends: Martin Luther King Jr. Day, Presidents' Day, Memorial Day, Independence Day week, Labor Day
+- School spring breaks (March to mid-April)
+- The start of summer break (late May to mid-June) and the end of it (mid to late August)
+
+When one falls in the window, add it to the agenda's Capacity section. Ask the hiring manager to confirm who on the panel is out and when, to hold or pre-book interview slots around it, and to name backup interviewers. Put it in the forecast, and add a note for the recruiter to tell candidates in process the likely timeline (for example: "our team is out Dec 24 to Jan 1, so your next round will be the week of Jan 4"). For teams outside the US, ask the recruiter which local holidays and school breaks apply.
+
 ## Prepare: the checks
 
 Apply these targets unless the profile overrides them. Every flag names the candidate or interview it applies to, the number of business days, and the target.
@@ -145,6 +154,7 @@ Coaching and follow-ups that help the recruiter keep things moving and improve. 
 - Screen coaching: what the screens aren't testing that later rounds decline on, thin notes on a Yes, missing questions (other processes and deadlines), and nice-to-haves being treated as must-haves. Give a sample question where it helps.
 - Raising sensitive items: how to bring up late hiring manager or panel scorecards, or form issues such as an undefined culture question, as a process ask or with the TA lead or HR, not a call-out in the sync.
 - What to get from the hiring manager: the 2 or 3 most important asks, in priority order.
+- Candidate timelines: when a peak time-off period is coming, which candidates to tell about expected timing and what to say, so a pause isn't read as silence.
 ## Summary
 3 to 5 bullets: overall status, the biggest risks, what changed since last sync.
 
@@ -190,7 +200,7 @@ Only the findings that change what the hiring manager should do now, each with i
 | Candidate (linked to the ATS) | Screen or last vote | Ask for the hiring manager | By | Watch (other processes, pay fit as "within band" or "top of band", work authorization, availability) |
 Only candidates who need a decision or input this week.
 ## Capacity (time box)
-Scheduling speed against target, late scorecards (name interviewers only if the recruiter chooses), the panel's time off.
+Scheduling speed against target, late scorecards (name interviewers only if the recruiter chooses), the panel's time off. When a peak time-off period is within 6 weeks: who is out and when, slots to hold or pre-book, backup interviewers, and the timeline to give candidates.
 ## Action items (time box)
 Last sync's items with Done / Open / Slipped, then this week's: | Action | Owner | Due |
 ## Decisions log (filled in during the meeting)
