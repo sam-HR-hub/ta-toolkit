@@ -1,7 +1,7 @@
 {
   "name": "ta-toolkit",
-  "version": "0.4.0",
-  "description": "A generic talent acquisition toolkit: role intake, ideal candidate profile rubric, job selling, sourcing strategy, candidate screening, outreach writing, and interview kits.",
+  "version": "0.5.0",
+  "description": "A generic talent acquisition toolkit: role intake, ideal candidate profile rubric, job selling, sourcing strategy, candidate screening, outreach writing, interview kits, and interview debriefs.",
   "author": {
     "name": "TA Toolkit maintainers"
   },
@@ -12,6 +12,7 @@
     "sourcing",
     "screening",
     "outreach",
-    "interviewing"
+    "interviewing",
+    "debrief"
   ]
 }

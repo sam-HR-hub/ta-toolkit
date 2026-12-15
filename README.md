@@ -2,7 +2,7 @@
 
 A free, generic set of Claude skills for each step of the talent acquisition process. Nothing in here is specific to one employer, so it can be reused at any organization.
 
-## The seven skills
+## The eight skills
 
 Use them in order, or jump in at any step. Each one produces an output the next one can use.
 
@@ -15,8 +15,9 @@ Use them in order, or jump in at any step. Each one produces an output the next 
 | 5 | **Candidate Screener** | Scores candidates against the rubric with evidence, ranks a batch, writes hiring manager briefings | Shortlist and briefing |
 | 6 | **Outreach Writer** | Writes personalized LinkedIn, email, and X messages with A/B variants and follow-up sequences | Outreach sequence |
 | 7 | **Interview Kit** | Writes an interviewer guide for each interview stage (focus criteria, questions, signs of strong, mixed, and weak answers) and offers to put each guide into the ATS | Interview kit |
+| 8 | **Interview Debrief** | Pulls together one candidate's scorecards, scores them against the rubric (per criterion and as a composite), flags thin, off-rubric, contradictory, or possibly biased feedback, and writes a debrief agenda. It never recommends a decision: the hiring manager decides | Debrief report and agenda |
 
-Plus an eighth, optional skill: **Company Context**, a blank template for one organization's standards (see below).
+Plus a ninth, optional skill: **Company Context**, a blank template for one organization's standards (see below).
 
 You do not need to name a skill. Describe what you want ("Help me prep for an intake meeting for a Senior Data Engineer") and Claude picks the right one.
 
@@ -53,7 +54,8 @@ roles/
 
 - **Claude Code or Cowork:** the skills save these files in your working folder and load them automatically. For example, the Candidate Screener finds the role's `icp-rubric.md` and scores everyone against the same saved version. If a file already exists, Claude shows what changed and asks before replacing it.
 - **Claude.ai chat (no file access):** Claude offers the brief or rubric as a download, or as text to copy. Keep it somewhere shared (a team drive or a Claude Project's files) and upload or paste it when you use the next skill.
-- **Notion or Google Docs:** if you've connected Notion, Google Drive, or Google Docs to Claude, every skill offers to save its output there too (role briefs, rubrics, job ads, sourcing plans, briefings, outreach, interview kits). Claude asks where to save and never shares anything without your go-ahead. Skills can also read a role's brief and rubric back from there when you point to them.
+- **Notion or Google Docs:** if you've connected Notion, Google Drive, or Google Docs to Claude, every skill offers to save its output there too (role briefs, rubrics, job ads, sourcing plans, briefings, outreach, interview kits, debrief reports). Claude asks where to save and never shares anything without your go-ahead. Skills can also read a role's brief and rubric back from there when you point to them.
+- Interview debriefs are about one candidate, so they are never saved in `roles/`. The Interview Debrief skill offers a private Notion page or Google Doc, or a download, instead.
 - Keep the `roles/` folder somewhere the team can reach, such as a shared drive. It holds no candidate data, but it does hold your organization's role details, so do not put it in the public toolkit.
 
 ## Using it in Claude Projects
@@ -62,7 +64,7 @@ See [docs/claude-projects-guide.md](docs/claude-projects-guide.md) for ready-to-
 
 ## Adding your company context
 
-The seven skills are generic. To make them follow one organization's standards, fill in the **company-context** template:
+The eight skills are generic. To make them follow one organization's standards, fill in the **company-context** template:
 
 1. Copy `skills/company-context/` into a **private** location (a private repo, a private plugin, or just a folder on your computer). Do not put your organization's details in the shared toolkit.
 2. Replace each `[FILL IN]` with your leveling framework, values, comp bands, interview standards, employer value proposition, tone of voice, sourcing preferences, and ATS details. Delete sections you do not use.
@@ -108,6 +110,7 @@ ta-toolkit/
 │   ├── candidate-screener/SKILL.md
 │   ├── outreach-writer/SKILL.md
 │   ├── interview-kit/SKILL.md
+│   ├── interview-debrief/SKILL.md
 │   └── company-context/SKILL.md   # blank template, fill in a private copy
 ├── README.md                # this file
 ├── EDITING.md               # how to change or add a skill

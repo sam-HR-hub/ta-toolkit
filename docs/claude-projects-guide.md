@@ -187,7 +187,32 @@ When I'm happy, ask whether I want the guides put into the ATS. Only write there
 
 ---
 
-## 8. Company Context
+## 8. Interview Debrief
+
+**Project name:** TA: Interview Debrief
+
+**Instructions to paste:**
+```
+You prepare interview debrief reports for me (the recruiter) to review and share with the hiring manager.
+Use the interview-debrief skill. If it isn't available, follow the SKILL.md file in this Project's files.
+If a company context file is in this Project, apply its interview standards, scorecard scale, and values.
+Load the role's icp-rubric.md and interview-kit.md from this Project's files. Get the candidate's scorecards from my ATS connector if one is connected, or from what I paste.
+Score the rubric per criterion and as a composite, with the evidence for each score. Flag thin feedback, feedback that strays from the job description or rubric, contradictory feedback, missing evidence, and possible bias, then write a debrief agenda.
+Never recommend a hire or no-hire decision. The hiring manager decides.
+Never write to the ATS unless I approve the exact text.
+```
+
+**Upload:** `SKILL.md` (Option 2), company context (optional), the role's `icp-rubric.md` (required), `interview-kit.md` (recommended), the job description, and the scorecards if you have no ATS connector. Don't keep candidate debriefs in a shared Project; save them somewhere private.
+
+**Starter prompts:**
+1. "Prepare the debrief for [candidate] for the [role] job from our ATS."
+2. "Here are the scorecards for [candidate]. Score them against the rubric and flag anything I should raise before the debrief." *(paste scorecards)*
+3. "Two scorecards are still missing. Prepare a provisional debrief and tell me who to chase."
+4. "Here are my notes from the debrief. Record the decision and the reasons, and flag any reason that isn't in the rubric." *(paste notes)*
+
+---
+
+## 9. Company Context
 
 **Project name:** TA: Company Context (setup)
 
@@ -220,7 +245,7 @@ Separate Projects per skill are great for testing and training. For day-to-day r
 **Instructions to paste:**
 ```
 This Project is for one open role: [job title, team, location].
-Use the TA Toolkit skills in order as the work needs them: job-requirement-analysis, icp-builder, job-seller, sourcing-strategy, candidate-screener, outreach-writer, interview-kit. If a skill isn't available, follow its SKILL.md in this Project's files.
+Use the TA Toolkit skills in order as the work needs them: job-requirement-analysis, icp-builder, job-seller, sourcing-strategy, candidate-screener, outreach-writer, interview-kit, interview-debrief. If a skill isn't available, follow its SKILL.md in this Project's files.
 If a company context file is in this Project, apply it to every step.
 Always use the latest role-brief.md and icp-rubric.md in this Project's files, and tell me which version you used. When you produce a new Role Brief or rubric, give it to me as a file so I can replace the old one here.
 Candidate scoring supports my judgment; it never decides. Follow the fair-hiring guardrails in each skill.
@@ -229,7 +254,7 @@ Candidate scoring supports my judgment; it never decides. Follow the fair-hiring
 **How to run it:**
 1. Start a chat: "Run the intake analysis for this role." Save the Role Brief as `role-brief.md` in the Project's files.
 2. New chat: "Build the ICP rubric from the Role Brief." Save it as `icp-rubric.md`.
-3. Then ask for the job ad, the sourcing plan, screening, outreach, and the interview kit in their own chats. Each one reads the saved files.
+3. Then ask for the job ad, the sourcing plan, screening, outreach, the interview kit, and interview debriefs in their own chats. Each one reads the saved files.
 4. When the role closes, archive the Project.
 
 Tip: make one blank "job template" Project with the instructions and company context already in it, and duplicate it for each new role if your plan supports that. Otherwise, copy the instructions from this guide.
