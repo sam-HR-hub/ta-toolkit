@@ -2,7 +2,7 @@
 
 A free, generic set of Claude skills for each step of the talent acquisition process. Nothing in here is specific to one employer, so it can be reused at any organization.
 
-## The eight skills
+## The skills
 
 Use them in order, or jump in at any step. Each one produces an output the next one can use.
 
@@ -17,7 +17,11 @@ Use them in order, or jump in at any step. Each one produces an output the next 
 | 7 | **Interview Kit** | Writes an interviewer guide for each interview stage (focus criteria, questions, signs of strong, mixed, and weak answers) and offers to put each guide into the ATS | Interview kit |
 | 8 | **Interview Debrief** | Pulls together one candidate's scorecards, scores them against the rubric (per criterion and as a composite), flags thin, off-rubric, contradictory, or possibly biased feedback, and writes a debrief agenda. Can send each report to the recruiter by Slack once all the scorecards are in the ATS. It never recommends a decision: the hiring manager decides | Debrief report and agenda |
 
-Plus a ninth, optional skill: **Company Context**, a blank template for one organization's standards (see below).
+Plus **Cross-Role Match**, which works alongside the Candidate Screener. It scores candidates for one role, then checks the organization's other open roles and flags someone only when they clearly clear another role's own hiring bar. It judges each role on that role's requirements, never "which role suits this person". It works best in a one-Project-per-job setup with an ATS connector.
+
+Plus **Hiring Manager Sync**, which prepares a recruiting scorecard (pipeline by stage, time between stages, late scorecards, feedback quality and calibration signals) and a hiring manager sync agenda for one or more roles. It can set up a day-before prep reminder and a day-after transcript reminder, and keeps a running log of decisions and action items.
+
+Plus an optional skill: **Company Context**, a blank template for one organization's standards (see below).
 
 You do not need to name a skill. Describe what you want ("Help me prep for an intake meeting for a Senior Data Engineer") and Claude picks the right one.
 
@@ -64,7 +68,7 @@ See [docs/claude-projects-guide.md](docs/claude-projects-guide.md) for ready-to-
 
 ## Adding your company context
 
-The eight skills are generic. To make them follow one organization's standards, fill in the **company-context** template:
+The skills are generic. To make them follow one organization's standards, fill in the **company-context** template:
 
 1. Copy `skills/company-context/` into a **private** location (a private repo, a private plugin, or just a folder on your computer). Do not put your organization's details in the shared toolkit.
 2. Replace each `[FILL IN]` with your leveling framework, values, comp bands, interview standards, employer value proposition, tone of voice, sourcing preferences, and ATS details. Delete sections you do not use.
@@ -111,6 +115,8 @@ ta-toolkit/
 │   ├── outreach-writer/SKILL.md
 │   ├── interview-kit/SKILL.md
 │   ├── interview-debrief/SKILL.md
+│   ├── cross-role-match/SKILL.md  # flags candidates who clear another open role's bar
+│   ├── hiring-manager-sync/SKILL.md  # weekly scorecard and HM sync agenda
 │   └── company-context/SKILL.md   # blank template, fill in a private copy
 ├── README.md                # this file
 ├── EDITING.md               # how to change or add a skill

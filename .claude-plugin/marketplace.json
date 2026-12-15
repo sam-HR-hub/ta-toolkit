@@ -1,11 +1,13 @@
 {
   "name": "ta-toolkit-marketplace",
-  "owner": { "name": "TA Toolkit maintainers" },
+  "owner": {
+    "name": "TA Toolkit maintainers"
+  },
   "plugins": [
     {
       "name": "ta-toolkit",
       "source": "./",
-      "description": "Eight skills covering each step of the talent acquisition process, from role intake to interview debriefs."
+      "description": "Skills covering each step of the talent acquisition process, from role intake to screening, cross-role matching, outreach, interview kits, interview debriefs and hiring manager syncs."
     }
   ]
 }
