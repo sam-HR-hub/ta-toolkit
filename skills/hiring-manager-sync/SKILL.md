@@ -90,6 +90,8 @@ Count **business days** (Monday to Friday, skipping holidays if the company cont
 
 When one falls in the window, add it to the agenda's Capacity section. Ask the hiring manager to confirm who on the panel is out and when, to hold or pre-book interview slots around it, and to name backup interviewers. Put it in the forecast, and add a note for the recruiter to tell candidates in process the likely timeline (for example: "our team is out Dec 24 to Jan 1, so your next round will be the week of Jan 4"). For teams outside the US, ask the recruiter which local holidays and school breaks apply.
 
+**Interviewers' time off.** If the company context names where people post time off (for example a Slack channel, a shared calendar or an HR system), search it for each person on the role's interview plan for the next 6 weeks, using whatever connector can read it (Slack, or an enterprise search tool that indexes it). List who is out and when, and suggest booking around it or naming a backup. No post doesn't mean someone is available, so ask the hiring manager to confirm. Don't copy personal reasons for time off into the agenda; give dates only.
+
 ## Prepare: the checks
 
 Apply these targets unless the profile overrides them. Every flag names the candidate or interview it applies to, the number of business days, and the target.
