@@ -2,7 +2,7 @@
 
 A free, generic set of Claude skills for each step of the talent acquisition process. Nothing in here is specific to one employer, so it can be reused at any organization.
 
-## The six skills
+## The skills
 
 Use them in order, or jump in at any step. Each one produces an output the next one can use.
 
@@ -15,7 +15,9 @@ Use them in order, or jump in at any step. Each one produces an output the next 
 | 5 | **Candidate Screener** | Scores candidates against the rubric with evidence, ranks a batch, writes hiring manager briefings | Shortlist and briefing |
 | 6 | **Outreach Writer** | Writes personalized LinkedIn, email, and X messages with A/B variants and follow-up sequences | Outreach sequence |
 
-Plus a seventh, optional skill: **Company Context**, a blank template for one organization's standards (see below).
+Plus **Cross-Role Match**, which works alongside the Candidate Screener. It scores candidates for one role, then checks the organization's other open roles and flags someone only when they clearly clear another role's own hiring bar. It judges each role on that role's requirements, never "which role suits this person". It works best in a one-Project-per-job setup with an ATS connector.
+
+Plus an optional skill: **Company Context**, a blank template for one organization's standards (see below).
 
 You do not need to name a skill. Describe what you want ("Help me prep for an intake meeting for a Senior Data Engineer") and Claude picks the right one.
 
@@ -60,7 +62,7 @@ See [docs/claude-projects-guide.md](docs/claude-projects-guide.md) for ready-to-
 
 ## Adding your company context
 
-The six skills are generic. To make them follow one organization's standards, fill in the **company-context** template:
+The skills are generic. To make them follow one organization's standards, fill in the **company-context** template:
 
 1. Copy `skills/company-context/` into a **private** location (a private repo, a private plugin, or just a folder on your computer). Do not put your organization's details in the shared toolkit.
 2. Replace each `[FILL IN]` with your leveling framework, values, comp bands, interview standards, employer value proposition, tone of voice, sourcing preferences, and ATS details. Delete sections you do not use.
@@ -104,6 +106,7 @@ ta-toolkit/
 │   ├── sourcing-strategy/SKILL.md
 │   ├── candidate-screener/SKILL.md
 │   ├── outreach-writer/SKILL.md
+│   ├── cross-role-match/SKILL.md  # flags candidates who clear another open role's bar
 │   └── company-context/SKILL.md   # blank template, fill in a private copy
 ├── README.md                # this file
 ├── EDITING.md               # how to change or add a skill

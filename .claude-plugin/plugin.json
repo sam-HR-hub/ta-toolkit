@@ -1,8 +1,16 @@
 {
   "name": "ta-toolkit",
-  "version": "0.3.0",
-  "description": "A generic talent acquisition toolkit: role intake, ideal candidate profile rubric, job selling, sourcing strategy, candidate screening, and outreach writing.",
-  "author": { "name": "TA Toolkit maintainers" },
+  "version": "0.4.0",
+  "description": "A generic talent acquisition toolkit: role intake, ideal candidate profile rubric, job selling, sourcing strategy, candidate screening, cross-role matching, and outreach writing.",
+  "author": {
+    "name": "TA Toolkit maintainers"
+  },
   "license": "MIT",
-  "keywords": ["recruiting", "talent-acquisition", "sourcing", "screening", "outreach"]
+  "keywords": [
+    "recruiting",
+    "talent-acquisition",
+    "sourcing",
+    "screening",
+    "outreach"
+  ]
 }
