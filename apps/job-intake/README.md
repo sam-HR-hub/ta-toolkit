@@ -67,7 +67,7 @@ Text that still contains `[FILL IN` is treated as empty, so placeholder text nev
 5. **Loop.** Evaluation rubric (1 to 4 scale) and one interview guide per stage.
 6. **Job description.** The original, kept sentence for sentence, with only what the intake corrected or added, plus the footer from Company settings. The app checks every original sentence is still there and lists what changed. A new job description (no original) instead lists the gaps and facts to confirm with the hiring manager.
 7. **Market map.** The sourcing plan, with Boolean and X-ray searches, target companies and the kill number.
-8. **Save and post.** Saves each document to a Google Drive folder or a Notion page for the job (saving again updates the same documents), and gives copy-ready interview guides to paste into your ATS.
+8. **Save and post.** Saves each document to a Google Drive folder or a Notion page for the job (saving again updates the same documents in place, so Drive and Notion keep each one's version history; if one can't be updated, a new copy is made and the app says so), and gives copy-ready interview guides to paste into your ATS.
 
 Each job page has **Mark complete**, which moves it to a Completed jobs list (and back again), and **Delete job**, which after a confirmation removes the job and everything the app stored for it (documents, answers, supporting documents, resumes) for everyone. Files already saved to Google Drive or Notion are never touched. Anyone with Contributor access can do both.
 

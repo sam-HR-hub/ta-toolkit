@@ -575,6 +575,7 @@ async function withFooter(md) {
 async function saveDoc(key, md, extra = {}) {
   const { manual, ...ex } = extra;
   extra = ex;
+  if (key === 'kits') md = md.replace(/^(#{2,6})[ \t]+(\*\*)?(interview )?questions(\*\*)?[ \t]*$/gim, '### Suggested Questions');
   if (key === 'jd') md = boldHeadings(normalizeHeader(stripLocationSection(stripWrapperText(manual ? splitHeaderLines(structureJd(md)) : await withFooter(structureJd(md))))));
   const prev = S.docs[key] || {};
   const d = { md, v: (prev.v || 0) + 1, at: now(), by: S.me || '' };
@@ -813,7 +814,7 @@ function questionKey(q) { const t = `${q.dimension || ''} ${q.question || ''}`; 
 function gateSyncPatch(j) {
   const gate = {}; let title = '';
   const empty = k => !String(j.gate?.[k]?.value || '').trim() && !gate[k];
-  for (const d of j.discrepancies || []) { const k = d.field || topicKey(d.topic); if (d.resolved && k && empty(k)) { gate[k] = { ...(j.gate?.[k] || {}), value: d.resolved.value, status: 'confirmed', evidence: `Settled discrepancy: ${d.topic}. Chose "${d.resolved.value}".`, by: d.resolved.by || '', at: d.resolved.at || now() }; if (k === 'title') title = d.resolved.value; } }
+  for (const d of j.discrepancies || []) { const k = d.field || topicKey(d.topic); if (d.resolved && String(d.resolved.value || '').trim() && k && empty(k)) { gate[k] = { ...(j.gate?.[k] || {}), value: d.resolved.value, status: 'confirmed', evidence: `Settled discrepancy: ${d.topic}. Chose "${d.resolved.value}".`, by: d.resolved.by || '', at: d.resolved.at || now() }; if (k === 'title') title = d.resolved.value; } }
   for (const q of j.questions || []) { const k = questionKey(q), a = j.answers?.[q.id]; if (k && a?.answer?.trim() && !a.skipped && empty(k)) gate[k] = { ...(j.gate?.[k] || {}), value: a.answer.trim(), status: 'proposed', evidence: `From the intake question: ${q.question}`, by: a.by || '', at: a.at || now() }; }
   const lv = String(j.gate?.level?.value || '');
   if (empty('ic_manager') && lv.trim()) { const v = /individual contributor|\bIC\b/i.test(lv) ? 'Individual contributor' : /\bmanager\b|manages/i.test(lv) ? 'Manager' : ''; if (v) gate.ic_manager = { ...(j.gate?.ic_manager || {}), value: v, status: 'proposed', evidence: 'From the Level item: ' + lv.slice(0, 120) }; }
@@ -903,7 +904,7 @@ function paneGate(p, j, isBusy) {
     <div class="row"><button class="ghost" data-conf="${g.key}">Confirm</button><button class="ghost" data-gap="${g.key}">Accept as a gap</button>${v.by && ['confirmed', 'gap'].includes(v.status) ? `<span class="small mute">${esc(nm(v.by))}, ${esc(fmtDate(v.at))}</span>` : ''}</div>
   </div>`; }).join('')}</div></div>`).join('')}
   <div class="panel row"><button class="pri" id="lock" ${open.length || isBusy ? 'disabled' : ''}>${locked ? 'Gate locked' : 'Lock the gate and draft the spec'}</button><span class="small">${open.length ? `${open.length} item${open.length > 1 ? 's' : ''} open: ${esc(open.map(g => g.label).join(', '))}` : locked ? '' : 'All items settled.'}</span></div>`;
-  const setG = (k, status) => { const t = $('#g-' + k); const reopen = locked; const patch = { gate: { [k]: { ...(j.gate?.[k] || {}), value: t.value, status, by: S.me || '', at: now() } } }; if (reopen) patch.gateLocked = null; if (k === 'title' && status === 'confirmed' && t.value.trim()) patch.title = t.value.trim().slice(0, 140); if (status === 'confirmed' && (j.discrepancies || []).some(d => d.field === k && !d.resolved)) patch.discrepancies = j.discrepancies.map(d => d.field === k && !d.resolved ? { ...d, resolved: { value: t.value.trim(), by: S.me || '', at: now() } } : d); patchJob(patch).then(() => { if (reopen) log('Reopened the intake gate: ' + GATE.find(g => g.key === k).label + ' changed'); render(); }); };
+  const setG = (k, status) => { const t = $('#g-' + k); const reopen = locked; const patch = { gate: { [k]: { ...(j.gate?.[k] || {}), value: t.value, status, by: S.me || '', at: now() } } }; if (reopen) patch.gateLocked = null; if (k === 'title' && status === 'confirmed' && t.value.trim()) patch.title = t.value.trim().slice(0, 140); if (status === 'confirmed' && t.value.trim() && (j.discrepancies || []).some(d => d.field === k && !d.resolved)) patch.discrepancies = j.discrepancies.map(d => d.field === k && !d.resolved ? { ...d, resolved: { value: t.value.trim(), by: S.me || '', at: now() } } : d); patchJob(patch).then(() => { if (reopen) log('Reopened the intake gate: ' + GATE.find(g => g.key === k).label + ' changed'); render(); }); };
   p.querySelectorAll('[data-conf]').forEach(b => b.onclick = () => { setG(b.dataset.conf, 'confirmed'); });
   p.querySelectorAll('[data-gap]').forEach(b => b.onclick = () => setG(b.dataset.gap, 'gap'));
   p.querySelectorAll('textarea[data-g]').forEach(t => t.onchange = () => { const k = t.dataset.g, v = j.gate?.[k] || {}; const st = ['confirmed', 'gap'].includes(v.status) ? 'proposed' : (v.status && v.status !== 'missing') ? v.status : (t.value.trim() ? 'proposed' : 'missing'); patchJob({ gate: { [k]: { ...v, value: t.value, status: st, by: S.me || '', at: now() } }, ...(locked && ['confirmed', 'gap'].includes(v.status) ? { gateLocked: null } : {}) }); });
@@ -1257,7 +1258,7 @@ function paneSave(p, j, isBusy) {
   const notApproved = Object.keys(DOCS).filter(k => DOCS[k].approve && S.docs[k] && j.docs?.[k]?.status !== 'approved');
   const src = j.source || {};
   p.innerHTML = `<div class="panel stack"><h2>Save the job's documents</h2>
-  <p>Choose where they go. For Google Drive, a folder named for the job is made inside the folder you choose. For Notion, a page for the job is made under the page you choose, with one subpage per document. Saving again updates the same documents instead of making copies, and an existing job folder or page with the same name is reused.</p>
+  <p>Choose where they go. For Google Drive, a folder named for the job is made inside the folder you choose. For Notion, a page for the job is made under the page you choose, with one subpage per document. Saving again updates the same documents in place instead of making copies, so each document keeps its version history in Drive or Notion and you can go back to an earlier version. An existing job folder or page with the same name is reused. If a document can't be updated (for example it was deleted), a new one is made and you're told; nothing is ever deleted.</p>
   ${notApproved.length ? `<p class="note">Not approved yet: ${esc(notApproved.map(k => DOCS[k].label).join(', '))}. You can still save drafts, and save again after approval.</p>` : ''}
   <fieldset style="border:0;padding:0;margin:0" class="row"><legend class="sr" style="font-weight:600;margin-bottom:6px">Destination</legend>
     <label class="row" style="font-weight:500"><input type="radio" name="dk" value="gdrive" ${kind === 'gdrive' ? 'checked' : ''}> Google Drive folder</label>
@@ -1304,7 +1305,9 @@ async function saveAll(kind, url, keys) {
   const content = k => k === 'intake' ? intakeDocMd(j) : S.docs[k].md;
   const fileTitle = k => k === 'intake' ? 'Intake Gates' : DOCS[k].file;
   await busy('Saving the documents to ' + (kind === 'gdrive' ? 'Google Drive' : 'Notion'), async () => {
-    const prev = j.dest?.kind === kind && j.dest?.url === url ? j.dest : {};
+    /* the same folder or page as last time (whatever form its link takes) reuses the stored document ids, so documents are updated in place */
+    const rootOf = (k, u) => String(k === 'gdrive' ? ((/folders\/([\w-]{10,})/.exec(u || '') || /[?&]id=([\w-]{10,})/.exec(u || '') || [])[1] || '') : ((/([0-9a-f]{32})/i.exec(String(u || '').replace(/-/g, '')) || [])[1] || '')).toLowerCase();
+    const prev = j.dest?.kind === kind && rootOf(kind, j.dest.url) && rootOf(kind, j.dest.url) === rootOf(kind, url) ? j.dest : {};
     const files = { ...(prev.files || {}) };
     let folderUrl = prev.folderUrl || '';
     if (kind === 'gdrive') {
@@ -1325,8 +1328,11 @@ async function saveAll(kind, url, keys) {
         try {
           let id = files[k]?.id;
           if (!id) { const s = await callTool('Google Drive', 'search_files', { query: `parentId = '${q(jobFolder)}' and title = '${q(title)}' and trashed = false`, pageSize: 3, excludeContentSnippets: true }); const f = s.payload?.files?.[0]; if (f) { id = f.id; files[k] = { id, url: f.viewUrl || '' }; } }
-          if (id) { await replaceGoogleDoc(id, content(k)); out('Updated ' + title + '.'); }
-          else { const c = await callTool('Google Drive', 'create_file', { title, parentId: jobFolder, contentMimeType: 'text/markdown', textContent: content(k) }); files[k] = { id: c.payload?.id, url: c.payload?.viewUrl || '' }; out('Made ' + title + '.'); }
+          const make = async () => { const c = await callTool('Google Drive', 'create_file', { title, parentId: jobFolder, contentMimeType: 'text/markdown', textContent: content(k) }); files[k] = { id: c.payload?.id, url: c.payload?.viewUrl || '' }; };
+          if (id) {
+            try { await replaceGoogleDoc(id, content(k)); out('Updated ' + title + ' in place. Earlier versions are in its version history (File, Version history).'); }
+            catch (e) { await make(); out('Couldn\'t update the existing ' + title + ' (' + e.message + '), so a new copy was made. The old document was left as it was.'); }
+          } else { await make(); out('Made ' + title + '.'); }
         } catch (e) { out('Couldn\'t save ' + title + ': ' + e.message); }
       }
       await patchJob({ dest: { kind, url, folderId: jobFolder, folderUrl, files, savedAt: now(), by: S.me || '' } });
@@ -1352,8 +1358,11 @@ async function saveAll(kind, url, keys) {
         const title = fileTitle(k);
         try {
           let id = files[k]?.id || kids.find(c => c.title.toLowerCase() === title.toLowerCase())?.id;
-          if (id) { await callTool('Notion', 'notion-update-page', { page_id: id, command: 'replace_content', new_str: notionMd(content(k)), allow_async: false }); files[k] = { id, url: files[k]?.url || kids.find(c => c.id === id)?.url || '' }; out('Updated ' + title + '.'); }
-          else { const c = await callTool('Notion', 'notion-create-pages', { parent: { type: 'page_id', page_id: jobPage }, allow_async: false, pages: [{ properties: { title }, content: notionMd(content(k)) }] }); const pg = c.payload?.pages?.[0]; files[k] = { id: pg?.id, url: pg?.url || '' }; out('Made ' + title + '.'); }
+          const make = async () => { const c = await callTool('Notion', 'notion-create-pages', { parent: { type: 'page_id', page_id: jobPage }, allow_async: false, pages: [{ properties: { title }, content: notionMd(content(k)) }] }); const pg = c.payload?.pages?.[0]; files[k] = { id: pg?.id, url: pg?.url || '' }; };
+          if (id) {
+            try { await callTool('Notion', 'notion-update-page', { page_id: id, command: 'replace_content', new_str: notionMd(content(k)), allow_async: false }); files[k] = { id, url: files[k]?.url || kids.find(c => c.id === id)?.url || '' }; out('Updated ' + title + ' in place. Earlier versions are in the page\'s version history.'); }
+            catch (e) { await make(); out('Couldn\'t update the existing ' + title + ' page (' + e.message + '), so a new page was made. The old page was left as it was.'); }
+          } else { await make(); out('Made ' + title + '.'); }
         } catch (e) { out('Couldn\'t save ' + title + ': ' + e.message); }
       }
       await patchJob({ dest: { kind, url, pageId: jobPage, folderUrl, files, savedAt: now(), by: S.me || '' } });
