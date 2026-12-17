@@ -473,6 +473,13 @@ function windowLine(j = S.job) {
   return '**Application window:** We expect to accept applications for this role until [close date to be set in the intake].';
 }
 /* Sections the ATS adds around every posting (from Company settings): left out of the copy and the preview so they don't appear twice. */
+/* Location appears only in the header lines, never as a body section. */
+const LOCSEC = /^(location|locations|where you('ll| will)? work|work location|location and work model)$/i;
+function stripLocationSection(md) {
+  const out = []; let skip = false;
+  for (const line of md.split('\n')) { const h = line.match(/^(#{2,6})\s+(.*)/); if (h) skip = LOCSEC.test(h[2].replace(/\*/g, '').trim()); if (!skip) out.push(line); }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n');
+}
 function stripWrapperText(md) {
   const out = []; let skip = false; const heads = wrapRe(true), labels = wrapLabels();
   for (const line of md.split('\n')) {
@@ -552,7 +559,7 @@ function structureJd(md) {
   return out.join('\n').replace(/^(#{2,6}\s.*)\n(?!\n)/gm, '$1\n\n').replace(/\n{3,}/g, '\n\n');
 }
 /* What every view of the JD shows: real headings, bold labels, no ATS company sections. Safe to run on an already clean JD. */
-function jdView(md) { return boldHeadings(normalizeHeader(stripWrapperText(splitHeaderLines(structureJd(md || ''))))); }
+function jdView(md) { return boldHeadings(normalizeHeader(stripLocationSection(stripWrapperText(splitHeaderLines(structureJd(md || '')))))); }
 /* Section headings are bold everywhere (Drive and some ATSs don't bold every heading level). */
 function boldHeadings(md) {
   return md.replace(/^(#{2,6})[ \t]+(.+?)[ \t]*$/gm, (m, h, t) => { const bare = t.replace(/^\*\*(.*)\*\*$/, '$1').replace(/\*\*/g, ''); return `${h} **${bare}**`; });
@@ -568,7 +575,7 @@ async function withFooter(md) {
 async function saveDoc(key, md, extra = {}) {
   const { manual, ...ex } = extra;
   extra = ex;
-  if (key === 'jd') md = boldHeadings(normalizeHeader(stripWrapperText(manual ? splitHeaderLines(structureJd(md)) : await withFooter(structureJd(md)))));
+  if (key === 'jd') md = boldHeadings(normalizeHeader(stripLocationSection(stripWrapperText(manual ? splitHeaderLines(structureJd(md)) : await withFooter(structureJd(md))))));
   const prev = S.docs[key] || {};
   const d = { md, v: (prev.v || 0) + 1, at: now(), by: S.me || '' };
   S.docs[key] = d;
@@ -648,10 +655,9 @@ Reply with only JSON in this shape:
 
 /* No job description yet: draft a new one in the standard format from the intake and the supporting documents. */
 /* the built-in default; Company settings can replace it */
-const STD_SECTIONS = ['The Opportunity', 'Location', "What You'll Do", "You'll Love This Role If You", 'What We Look For', "It'd Be Great If You Had", 'Your First 90 Days'];
+const STD_SECTIONS = ['The Opportunity', "What You'll Do", "You'll Love This Role If You", 'What We Look For', "It'd Be Great If You Had", 'Your First 90 Days'];
 const SEC_HOW = {
   'the opportunity': 'a one or two sentence hook, then what the role is and why it matters now',
-  'location': 'labeled lines Location, Work model, Travel and Visa sponsorship, each its own paragraph',
   "what you'll do": 'the main responsibilities as bullets',
   "you'll love this role if you": 'what makes the work rewarding, as bullets',
   'what we look for': 'must-be-elite skills first, then the other must-haves, which backgrounds count, and an apply-anyway line when the sources support it',
@@ -948,7 +954,7 @@ async function buildSpec() {
     await loadSkills();
     await genDoc('brief', ['job-requirement-analysis', 'intake-rules'], [], 'Write the Role Brief in the job-requirement-analysis output format. Include a "Logistics" section listing location, work model, travel and visa sponsorship exactly as confirmed in the gate. Treat confirmed gate items and intake answers as Confirmed by the hiring team, and items marked gap as Unknown and listed as accepted gaps. Add a "Spec" section with: level and IC or manager, opening status, 90-day deliverables, must-be-elite skills (max 2), merely-fine skills, calibration hire and calibration pass. If calibration resumes are given, add a "Calibration patterns" section: what the calibration hires have in common (skills, scope, kinds of companies, evidence of the must-be-elite skills) and what separates the calibration passes, with no names or personal details. Then, on its own line, ===CHANGES=== followed by 3 to 6 bullets naming the key assumptions or open items.', 'Writing the Role Brief…');
     await genDoc('icp', ['icp-builder', 'intake-rules'], ['brief'], 'Build the ICP rubric in the icp-builder output format from the Role Brief. If calibration resumes are given, use the calibration hires as evidence of what scores well and the passes as what falls short: turn patterns shared across them into observable criteria and scoring anchors, and add a short "Calibration check" note saying how the calibration hires would score (they should pass) and why the passes would not. Never name the people or copy personal details. The must-be-elite skills are Must-have gates; the ranked must-haves from the gate keep their order. Start with a "## Knockout checks" table (pass or fail, not scored) for Location (where they must live, time zones, work model), Travel and Visa sponsorship, worded exactly as the confirmed gate values; mark any gate item that is a gap as Unconfirmed. Never score or rank on these. Then, on its own line, ===CHANGES=== followed by 3 to 6 bullets on the main judgment calls you made.', 'Building the ICP rubric…');
-    await genDoc('jd', ['intake-rules', 'jd-rules'], ['brief', 'icp'], S.job?.noJd ? newJdTask() : `Enhance the original job description, following "How to enhance a job description" in the JD template. It is an enhancement, not a rewrite: keep every section of <original_job_description> with its original name, in its original order, and every sentence with its original wording. ${wrapNames().length ? `Leave out only the company sections the ATS adds to every posting (${wrapNames().join(', ')}): the app shows them in the posting preview.` : ''} Do not rewrite anything for style. Change a sentence only where a locked gate item or intake answer corrected a fact in it (for example a conflicting travel number or the coding languages), and then change only that fact. Then: (1) Header: a bold title, then only these lines, in this order, each a short value on its own paragraph, and only when we have the information (no placeholders): Location, Employment type, Work model, Travel, Department, Team, Reports to, Level, Visa sponsorship, Number of openings, Target hire date (MM/DD/YYYY). Merge the original's header lines into these (for example Seniority becomes Level and Location Type becomes Work model) so nothing appears twice; keep the original's values, short, with details such as events or travel moved to the matching line. Values come from the locked gate where it has them. Never add a pay range. (2) Add only what is missing, using only facts from the original, intake and supporting documents: a one or two sentence hook at the top of the first role section, a Location section after it if the original has none (labeled lines Location, Work model, Travel and Visa sponsorship, each its own paragraph, never one run-on paragraph), a "You'll love this role if you" section after the responsibilities if missing, the time split, team size and schedule details from the intake, which backgrounds count and an apply-anyway line if missing, and goals as 30/60/90 from the 30/60/90-day goals gate item if the original doesn't already have them (if it does, keep them where they are and add only what's missing). (3) Reorganize only lightly, and only to put the must-be-elite skills first in the requirements list; never move whole sections. (4) Don't add a pay range, a notice, a "how we hire" section, or benefits or legal text: the app adds the standard footer. Name added sections in the original's heading style. No em dashes in added text. Never invent facts, numbers or perks. Then, on its own line, ===CHANGES=== followed by bullets on the core job description only: every addition, every sentence changed because of a gate (quote the original), and anything moved. Don't list header lines one by one.`, 'Updating the job description…');
+    await genDoc('jd', ['intake-rules', 'jd-rules'], ['brief', 'icp'], S.job?.noJd ? newJdTask() : `Enhance the original job description, following "How to enhance a job description" in the JD template. It is an enhancement, not a rewrite: keep every section of <original_job_description> with its original name, in its original order, and every sentence with its original wording. ${wrapNames().length ? `Leave out only the company sections the ATS adds to every posting (${wrapNames().join(', ')}): the app shows them in the posting preview.` : ''} Do not rewrite anything for style. Change a sentence only where a locked gate item or intake answer corrected a fact in it (for example a conflicting travel number or the coding languages), and then change only that fact. Then: (1) Header: a bold title, then only these lines, in this order, each a short value on its own paragraph, and only when we have the information (no placeholders): Location, Employment type, Work model, Travel, Department, Team, Reports to, Level, Visa sponsorship, Number of openings, Target hire date (MM/DD/YYYY). Merge the original's header lines into these (for example Seniority becomes Level and Location Type becomes Work model) so nothing appears twice; keep the original's values, short, with details such as events or travel moved to the matching line. Values come from the locked gate where it has them. Never add a pay range. (2) Add only what is missing, using only facts from the original, intake and supporting documents: a one or two sentence hook at the top of the first role section, a "You'll love this role if you" section after the responsibilities if missing, the time split, team size and schedule details from the intake, which backgrounds count and an apply-anyway line if missing, and goals as 30/60/90 from the 30/60/90-day goals gate item if the original doesn't already have them (if it does, keep them where they are and add only what's missing). Location lives only in the header: if the original has a Location section or a location paragraph in the body, move its facts (where the person must live or work, work model, travel, visa sponsorship) into the header lines and leave that section or paragraph out, and list it under ===CHANGES===. Never add a Location section to the body. (3) Reorganize only lightly, and only to put the must-be-elite skills first in the requirements list; never move whole sections. (4) Don't add a pay range, a notice, a "how we hire" section, or benefits or legal text: the app adds the standard footer. Name added sections in the original's heading style. No em dashes in added text. Never invent facts, numbers or perks. Then, on its own line, ===CHANGES=== followed by bullets on the core job description only: every addition, every sentence changed because of a gate (quote the original), and anything moved. Don't list header lines one by one.`, 'Updating the job description…');
     await log('Drafted the Role Brief, ICP and job description');
   });
 }
@@ -1009,25 +1015,27 @@ function jdCompare(o, n) {
   const WRAP = wrapRe(true);
   const newHeads = new Set((n.match(/^#{2,6}\s+.*$/gm) || []).map(h => normTxt(h)));
   let sec = '';
-  o.split(/\n+/).forEach(line => { const h = line.match(/^(#{2,6})\s+(.*)/); if (h) { sec = h[2].trim(); heads.push(sec); return; } if (/^#\s/.test(line)) return; const label = !sec && line.trim().match(/^\*\*([^*:]{1,40}):\*\*/); const inWrap = WRAP.test(sec) || wrapLabels().some(l => line.trim().toLowerCase().startsWith('**' + l.toLowerCase())); line.replace(/[\u200b-\u200d\u2060\ufeff]/g, '').replace(/^\s*([-*+●•▪◦‣·]|\d+[.)])\s*/, '').replace(/[*_#>`\[\]]/g, '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Za-z0-9"(])/).forEach(d => { const x = normTxt(d); if (x.length >= 12) { sents.push(x); info.set(x, { wrap: inWrap, label: label ? label[1] : '', d: d.trim() }); } }); });
+  o.split(/\n+/).forEach(line => { const h = line.match(/^(#{2,6})\s+(.*)/); if (h) { sec = h[2].trim(); heads.push(sec); return; } if (/^#\s/.test(line)) return; const label = !sec && line.trim().match(/^\*\*([^*:]{1,40}):\*\*/); const inLoc = LOCSEC.test(sec.replace(/\*/g, '').trim()); const inWrap = WRAP.test(sec) || wrapLabels().some(l => line.trim().toLowerCase().startsWith('**' + l.toLowerCase())); line.replace(/[\u200b-\u200d\u2060\ufeff]/g, '').replace(/^\s*([-*+●•▪◦‣·]|\d+[.)])\s*/, '').replace(/[*_#>`\[\]]/g, '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Za-z0-9"(])/).forEach(d => { const x = normTxt(d); if (x.length >= 12) { sents.push(x); info.set(x, { wrap: inWrap, loc: inLoc, label: label ? label[1] : '', d: d.trim() }); } }); });
   const missing = sents.filter(x => !body.includes(x));
   const headsMissing = heads.filter(h => !newHeads.has(normTxt(h)));
-  const core = missing.filter(x => !info.get(x).wrap && !info.get(x).label);
+  const core = missing.filter(x => !info.get(x).wrap && !info.get(x).label && !info.get(x).loc);
   return { total: sents.length, missing, headsMissing,
     show: x => info.get(x)?.d || x,
     isLabel: x => !!info.get(x)?.label,
     isWrap: x => !!info.get(x)?.wrap,
-    core, coreTotal: sents.filter(x => !info.get(x).wrap && !info.get(x).label).length,
+    isLoc: x => !!info.get(x)?.loc,
+    locMoved: heads.some(h => LOCSEC.test(h.replace(/\*/g, '').trim())),
+    core, coreTotal: sents.filter(x => !info.get(x).wrap && !info.get(x).label && !info.get(x).loc).length,
     templateGone: missing.some(x => info.get(x).wrap) || headsMissing.some(h => WRAP.test(h)),
     headerChanged: [...new Set(missing.map(x => info.get(x).label).filter(Boolean))],
-    coreHeadsMissing: headsMissing.filter(h => !WRAP.test(h)) };
+    coreHeadsMissing: headsMissing.filter(h => !WRAP.test(h) && !LOCSEC.test(h.replace(/\*/g, '').trim())) };
 }
 function jdCompleteness() { return jdCompare(S.docs.original?.md, S.docs.jd?.md); }
 /* After Claude drafts or updates the JD, check it against the original and send anything lost back once to be restored. */
 async function guardJd(md, changes) {
   const o = S.docs.original?.md;
   const c = jdCompare(o, md.replace(/^## (\*\*)?(Benefits|Hiring Policies)(\*\*)?\s*$[\s\S]*/m, ''));
-  if (c) { c.missing = c.missing.filter(x => !c.isLabel(x) && !c.isWrap(x)); c.headsMissing = c.coreHeadsMissing; }
+  if (c) { c.missing = c.missing.filter(x => !c.isLabel(x) && !c.isWrap(x) && !c.isLoc(x)); c.headsMissing = c.coreHeadsMissing; }
   if (!c || (!c.missing.length && !c.headsMissing.length)) return { md, changes };
   setProgress(`Restoring ${c.missing.length} sentence${c.missing.length === 1 ? '' : 's'} and ${c.headsMissing.length} section name${c.headsMissing.length === 1 ? '' : 's'} from the original…`);
   const r = await askText(prompt(['intake-rules', 'jd-rules'], dataBlock(S.job, [], false) + `\n<jd_draft>\n${md}\n</jd_draft>`, `The job description in <jd_draft> lost content from <original_job_description>. It must be an enhancement of the original, not a rewrite. Restore it:
@@ -1081,6 +1089,7 @@ function changesBox() {
   if (structured && grew.length) items.push('Added to existing sections: ' + grew.map(([nm, k]) => `${nm} (${k} sentence${k === 1 ? '' : 's'})`).join(', ') + '.');
   if (c.core.length) items.push(`Original sentences changed or removed: ${c.core.length} (listed below).`);
   if (c.coreHeadsMissing.length) items.push('Original sections missing: ' + c.coreHeadsMissing.join(', ') + '.');
+  if (c.locMoved) items.push('Location section moved into the header: its facts are on the Location, Work model, Travel and Visa sponsorship lines.');
   if (c.templateGone) items.push('Company sections removed (' + wrapNames().join(', ') + '): ' + cfg('ats') + ' adds them to every posting.');
   if (footer) items.push('Standard footer added.');
   const kept = c.coreTotal - c.core.length;

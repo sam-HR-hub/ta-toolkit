@@ -30,7 +30,8 @@ Apply these rules on top of the generic gated-intake skill. Words in this file s
 - Source: the original job description plus the locked spec and gates. No intake questions of its own.
 - The updated job description is an enhancement, never a rewrite (see "How to enhance a job description" in the JD rules): every section, section name, sentence and its wording stays, in the original order, except the company sections {{ats}} adds to every posting (listed in the JD rules), which are left out. Change a fact only where a locked gate corrected it.
 - Header: bold title, then Location, Employment type, Work model, Travel, Department, Team, Reports to, Level, Visa sponsorship, Number of openings, Target hire date, each on its own line and only when known.
-- Add only what is missing: a hook, a Location section, "You'll love this role if you", the job preview facts from the intake, which backgrounds count, an apply-anyway line, 30/60/90 goals if the original has none. Reorganize lightly only to put the must-be-elite skills first.
+- Location appears only in the header; a body Location section in the original is moved into the header lines.
+- Add only what is missing: a hook, "You'll love this role if you", the job preview facts from the intake, which backgrounds count, an apply-anyway line, 30/60/90 goals if the original has none. Reorganize lightly only to put the must-be-elite skills first.
 - No pay range. The app appends the standard footer from Company settings (benefits, hiring policies, application window); its legal text is for Legal review.
 - After drafting, the app checks the job description against the original sentence by sentence and sends anything lost back to be restored.
 - No em dashes in added text. No new company facts.

@@ -10,11 +10,11 @@ The updated job description is an enhancement of the original, never a rewrite: 
 - **No pay range.** The recruiter adds it in {{ats}} before posting.
 - **Add only what is missing,** with facts from the original, the intake and supporting documents, never invented:
   - a one or two sentence hook at the top of the first role section, on why the job is worth leaving a good job for;
-  - a Location section after the first role section if the original has none, written as labeled lines, each its own paragraph: `**Location:**` (where they must live and why), `**Work model:**`, `**Travel:**`, `**Visa sponsorship:**`. Never run these together in one paragraph;
   - "You'll love this role if you" after the responsibilities, if missing (3 to 5 bullets with bold lead-ins);
   - the realistic job preview the intake gives: how the time splits, team size, the schedule and what the person gets back for evening or weekend work;
   - which backgrounds count, and one line inviting people who meet most of it to apply anyway, if missing;
   - goals as 30/60/90 days from the intake gate if the original has none. If the original has goals, keep them where they are and add only what is missing.
+- **Location lives only in the header.** Never add a Location section to the body. If the original has a Location section or a location paragraph in the body, move its facts (where the person must live or work, work model, travel, visa sponsorship) into the header lines, leave the section out, and list the move in the change list.
 - **Reorganize lightly,** only to put the must-be-elite skills first in the requirements list. Never move, merge or rename whole sections.
 - **Formatting.** Every section heading is bold (`## **Heading**`); the app enforces it. Match the original's formatting otherwise: heading levels, bold lead-ins, bullets. Added sections use the original's heading style. No tables or emoji. No em dashes in added text. Write added text to the candidate ("you", "you'll").
 - **Never added by Claude:** a pay range, a recruiter-impersonation notice, a "how we hire" section, benefits or legal text.
