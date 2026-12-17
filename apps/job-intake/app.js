@@ -791,8 +791,9 @@ function discBox(j, field) {
   }
   const vals = d => [...new Map(d.sources.filter(x => (x.value || x.quote || '').trim()).map(x => [(x.value || x.quote).trim().toLowerCase(), x])).values()];
   const item = d => `<li class="dres"><b>${esc(d.topic)}</b>${field == null && d.field ? ` <span class="small mute">(${esc(GATE.find(g => g.key === d.field)?.label || '')} in the intake gate)</span>` : ''}<ul>${d.sources.map(x => `<li><span class="small"><b>${esc(x.name)}:</b> "${esc(x.quote)}"</span></li>`).join('')}</ul>${d.settle ? `<p class="small">${esc(d.settle)}</p>` : ''}
-    <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px">${vals(d).map((x, k) => `<button class="ghost" data-dpick="${d.i}" data-dval="${esc(x.value || x.quote)}">Use "${esc((x.value || x.quote).slice(0, 80))}" <span class="small mute">(${esc(x.name)})</span></button>`).join('')}</div>
-    <div class="row" style="gap:6px;margin-top:6px"><input type="text" data-dcustom="${d.i}" placeholder="Or type the right value" aria-label="Correct value for ${esc(d.topic)}" style="flex:1 1 220px"><button class="ghost" data-dset="${d.i}">Use this</button></div></li>`;
+    <fieldset class="dradio"><legend class="small"><b>Which is right?</b> Selecting one saves it.</legend>${vals(d).map(x => `<label class="dopt"><input type="radio" name="dr-${d.i}-${field == null ? 'all' : 'gate'}" data-dpick="${d.i}" data-dval="${esc(x.value || x.quote)}"> <span>${esc((x.value || x.quote).slice(0, 120))} <span class="small mute">(${esc(x.name)})</span></span></label>`).join('')}
+    <label class="dopt"><input type="radio" name="dr-${d.i}-${field == null ? 'all' : 'gate'}" data-dother="${d.i}"> <span>Other</span></label>
+    <div class="row dotherbox" hidden style="gap:6px;margin-left:28px"><input type="text" data-dcustom="${d.i}" placeholder="Type the right value" aria-label="Correct value for ${esc(d.topic)}" style="flex:1 1 220px"><button class="ghost" data-dset="${d.i}">Save</button></div></fieldset></li>`;
   if (field != null) return `<div class="disc small"><b>Discrepancy: pick the right value</b><ul>${list.map(item).join('')}</ul></div>`;
   return `<div class="panel stack disc"><h3>Discrepancies <span class="pill bad">${list.length}</span></h3><p class="small mute">Where the job description and the supporting documents, or two documents, disagree. Pick the right value or type your own: it's saved to the intake gate and used in the job description and every document.</p><ul>${list.map(item).join('')}</ul>${settledLine}</div>`;
 }
@@ -815,7 +816,9 @@ async function resolveDisc(i, value) {
   render();
 }
 function bindDisc() {
-  document.querySelectorAll('[data-dpick]').forEach(b => b.onclick = () => resolveDisc(+b.dataset.dpick, b.dataset.dval));
+  document.querySelectorAll('[data-dpick]').forEach(r => r.onchange = () => { if (r.checked) resolveDisc(+r.dataset.dpick, r.dataset.dval); });
+  document.querySelectorAll('[data-dother]').forEach(r => r.onchange = () => { const box = r.closest('.dres')?.querySelector('.dotherbox'); if (box && r.checked) { box.hidden = false; box.querySelector('input')?.focus(); } });
+  document.querySelectorAll('[data-dcustom]').forEach(inp => inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); resolveDisc(+inp.dataset.dcustom, inp.value); } });
   document.querySelectorAll('[data-dset]').forEach(b => b.onclick = () => { const inp = b.closest('.dres')?.querySelector('[data-dcustom]'); resolveDisc(+b.dataset.dset, inp?.value); });
 }
 const GSTAT = { confirmed: ['ok', 'Confirmed'], gap: ['warn', 'Gap accepted'], proposed: ['mute', 'Suggested, confirm'], conflict: ['bad', 'Conflict'], missing: ['bad', 'Missing'] };
