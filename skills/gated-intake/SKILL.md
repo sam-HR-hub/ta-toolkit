@@ -25,14 +25,16 @@ Six items the hiring manager confirms before any sourcing starts. If any one is 
 
 | # | Item | Passes when |
 |---|------|-------------|
-| 1 | **Pay** | An approved range exists for the level and location, and everyone knows whether it will be posted. Record only that it is confirmed and where it lives (for example "on the job in the ATS"). Do not copy pay numbers into shared documents unless the organization's rules allow it. |
+| 1 | **Pay** | The person who owns compensation (often the recruiter, using a compensation tool) has set the range for the level and location and added it where the organization keeps it (for example on the job in the ATS). Record the range and whether it must be posted (pay transparency laws, or the organization's rule, such as "posted for every US-based role"). Never ask the hiring manager to invent a band, and never estimate one. |
 | 2 | **Location and work model** | The cities, regions or countries the person may live in, the time zones or overlap hours they must work, and whether the role is onsite, hybrid or remote, with any exceptions (relocation, a second hub). Check the company context for regions where hiring is restricted. |
 | 3 | **Travel** | A single percentage or range, plus what kind (local events, domestic flights, international) and any evening or weekend work. Conflicting numbers in the job description are a gap. |
 | 4 | **Visa sponsorship** | Whether the company will sponsor a visa or transfer one, any exception path (for example "exceptional candidates reviewed with Legal"), and alternatives the organization uses (an employer of record or contractor setup). |
 | 5 | **Ranked must-haves** | No more than six, in priority order, with the one that can never be compromised named first. |
 | 6 | **Interview process and time to fill** | The stages, who interviews at each, who makes the final decision, and a target time to fill. |
 
-**Location, travel and visa sponsorship flow downstream.** Once confirmed, they appear in three places, worded the same way: the Role Brief, the job description (one logistics line under the title: location, work model, travel, and the sponsorship statement if the organization posts one), and the ICP rubric as unscored **knockout checks** that a candidate passes or fails before scoring. Never score or rank on them, and never turn them into proxies for protected characteristics (for example national origin).
+**Location, travel and visa sponsorship flow downstream.** Once confirmed, they appear in three places, worded the same way: the Role Brief, the job description (in its location section or header: location, work model, travel, and the sponsorship statement if the organization posts one), and the ICP rubric as unscored **knockout checks** that a candidate passes or fails before scoring. Never score or rank on them, and never turn them into proxies for protected characteristics (for example national origin).
+
+**Ask each fact once, in one place.** Every topic has one home: what Gate 0 and the spec cover (pay, location, work model, travel, visa sponsorship, must-haves, interview process and decision maker, level, goals for 30/60/90 days and beyond, calibration) is asked only there, and other steps (the Job Requirement Analysis questions, the brief, the job description) reuse that answer instead of asking again. When an answer changes, change it in its home and let it flow to every document built from it, so they never disagree. Ask one thing per question: for example who the role reports to and its 30/60/90-day goals are separate questions.
 
 For each item record a status: **Confirmed** (the hiring manager said so, or it is in an approved source), **Conflict** (sources disagree, quote both), or **Missing**. Prefill what you can from the job description, intake notes or ATS, and ask only about Conflict and Missing items. Ask at most five questions per round.
 
@@ -46,8 +48,8 @@ Run them in this order, one at a time. Each is built from the locked one before 
    Exit: level and IC or manager confirmed against the leveling framework; headcount or opening approval known (or logged as a gap); pay confirmed (or logged as a gap); 90-day deliverables; the few skills that must be exceptional (keep it to two or three: they are the screening bar); the skills that only need to be fine; the weighted ICP rubric approved.
 2. **Interview loop.** Built from the locked spec only, with Interview Kit.
    Exit: every 90-day deliverable and every must-be-exceptional skill is tested, ideally twice by different interviewers; every stage maps to something in the spec; the evaluation rubric (scorecard scale and what each score means per criterion) is approved; the panel is named, with each interviewer marked required or droppable; a scorecard deadline is set; a guide exists for each stage.
-3. **Job description.** Built from the locked spec only, no new intake questions.
-   Exit: every must-be-exceptional skill is visible in the goals or minimum requirements; location, work model, travel, visa sponsorship and interview process match Gate 0; nothing in it contradicts the spec; recruiter and hiring manager approve the copy. Follow the company context for which sections the JD holds (many ATS templates already add the company and benefits sections).
+3. **Job description.** An update of the existing job description, not a rewrite: keep every section, sentence, its wording and its formatting (heading levels, bold lead-ins, bullets, order), change only what the locked gates and spec changed or corrected, and add what the intake produced. Add any standard sections the organization's JD template requires that are missing, using its approved standard text (company overview, values, notices) where the company context gives it. No new intake questions. List every change for the reviewer.
+   Exit: every must-be-exceptional skill is visible in the goals or minimum requirements; location, work model, travel, visa sponsorship and interview process match Gate 0; nothing in it contradicts the spec; recruiter and hiring manager approve the copy. Follow the company context for which sections every JD holds and their order.
 4. **Market map.** Built from the locked spec, with Sourcing Strategy.
    Exit: rings or tiers of target companies and pools, searches in three widths, a channel checklist, and a target number of qualified prospects for the search (set per role, never defaulted).
 5. **Outreach.** Built from the market map and JD, with Outreach Writer.
@@ -81,7 +83,7 @@ Keep one intake document per req, in the place the team uses for role documents 
 
 Link the intake document from the job in the ATS if the ATS allows it, so anyone covering the req can find it.
 
-**Who sees what.** Spec, interview loop and job description can usually be shared with the hiring team. The intake gate covers pay, so share it only with recruiting and the hiring manager and above. The market map and outreach name prospects, so keep them within recruiting. Follow the company context if it sets different rules.
+**Who sees what.** Spec, interview loop and job description can usually be shared with the hiring team. The intake gate covers pay, so share it only with recruiting and the hiring manager and above, unless the range is already public on the posting. The market map and outreach name prospects, so keep them within recruiting. Follow the company context if it sets different rules.
 
 ## Role files (saving and loading)
 
@@ -89,7 +91,7 @@ Use the same role folder as the rest of the toolkit: `roles/<job-slug>/`, with `
 
 ## Company context and ATS
 
-**Company context.** If a filled-in company context is available, apply its gate list, approval rules, sharing rules, leveling framework and interview standards. Never put compensation figures into the intake document unless the company context says it is allowed.
+**Company context.** If a filled-in company context is available, apply its gate list, approval rules, sharing rules, leveling framework and interview standards. Follow the company context on where pay figures may appear (for example "posted in the job description for every US-based role"); where it says nothing, keep figures to the ATS and the job description where posting is required.
 
 **Applicant tracking system (ATS).** This skill works with any ATS, or none. Read the job, its interview plan and its hiring team when a connector is available, and use stage names exactly as the ATS shows them. Before writing anything back to the ATS, show the user exactly what will change and wait for their go-ahead.
 
