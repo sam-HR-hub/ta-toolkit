@@ -246,7 +246,8 @@ function renderHome() {
   </section>
   <section class="panel" style="margin-bottom:60px">
     <h2>Jobs in progress</h2>
-    <div class="joblist">${S.jobs.length ? S.jobs.map(j => `<a href="#job-${esc(j.id)}"><span><b>${esc(j.title || 'Untitled job')}</b><br><span class="small mute">${esc(stepLabel(j))} · updated ${esc(fmtDate(j.updatedAt))}</span></span><span class="row">${j.gateLocked ? '<span class="pill ok">Gate passed</span>' : '<span class="pill warn">Gate open</span>'}<span class="open">Open →</span></span></a>`).join('') : '<p class="mute">No jobs yet. Start one above.</p>'}</div>
+    <div class="joblist">${S.jobs.filter(j => !j.archived).length ? S.jobs.filter(j => !j.archived).map(j => `<a href="#job-${esc(j.id)}"><span><b>${esc(j.title || 'Untitled job')}</b><br><span class="small mute">${esc(stepLabel(j))} · updated ${esc(fmtDate(j.updatedAt))}</span></span><span class="row">${j.gateLocked ? '<span class="pill ok">Gate passed</span>' : '<span class="pill warn">Gate open</span>'}<span class="open">Open →</span></span></a>`).join('') : '<p class="mute">No jobs in progress. Start one above.</p>'}</div>
+    ${S.jobs.some(j => j.archived) ? `<details style="margin-top:16px"><summary><b>Completed jobs (${S.jobs.filter(j => j.archived).length})</b></summary><div class="joblist">${S.jobs.filter(j => j.archived).map(j => `<a href="#job-${esc(j.id)}"><span><b>${esc(j.title || 'Untitled job')}</b><br><span class="small mute">Completed ${esc(fmtDate(j.archived.at))}</span></span><span class="row"><span class="pill ok">Complete</span><span class="open">Open →</span></span></a>`).join('')}</div></details>` : ''}
   </section>`;
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { keepHome(); S.local.srcTab = b.dataset.tab; renderHome(); });
   const f = $('#srcFile'), d = $('#drop');
@@ -709,7 +710,9 @@ function renderJob() {
     <div class="row"><a href="#" class="small">All jobs</a></div>
     <h1>${esc(j.title || 'New job')}</h1>
     ${j.summary ? `<p style="max-width:70ch">${esc(j.summary)}</p>` : ''}
-    <div class="row"><button class="ghost" id="copyLink">Copy link for the hiring manager</button><span class="small mute">Share this page with them from Share (Contributor access lets them answer and approve), then send the link.</span></div>
+    <div class="row"><button class="ghost" id="copyLink">Copy link for the hiring manager</button><span class="small mute" style="margin-right:auto">Share this page with them from Share (Contributor access lets them answer and approve), then send the link.</span><button class="ghost" id="archive">${j.archived ? 'Move back to Jobs in progress' : 'Mark complete'}</button><button class="ghost" id="delJob">Delete job</button></div>
+    ${j.archived ? `<p class="small mute">Marked complete by ${esc(nm(j.archived.by))}, ${esc(fmtDate(j.archived.at))}. It's listed under Completed jobs.</p>` : ''}
+    ${S.local.delConfirm === S.jobId ? `<div class="panel stack" role="alertdialog" aria-label="Delete this job" style="border-left:5px solid var(--bad)"><p><b>Delete this job for everyone?</b> This removes the job and everything stored for it in this app: the job description, answers, documents, uploaded resumes and supporting documents. It can't be undone. Files already saved to Google Drive or Notion are not touched.</p><div class="row"><button class="pri" id="delYes" style="background:var(--bad);border-color:var(--bad)">Delete permanently</button><button class="ghost" id="delNo">Cancel</button></div></div>` : ''}
     <div class="statusline">${esc(gateLine(j))}</div>
     ${b ? `<div class="busy" role="status"><span class="spin"></span><span id="busyText">${esc(b.by === S.me ? (S.local.progress || b.label) : `${nm(b.by)} is running: ${b.label}`)}</span></div>` : ''}
     ${S.local.err && !b ? `<p class="err">${esc(S.local.err)}</p>` : ''}
@@ -720,8 +723,23 @@ function renderJob() {
   </div>`;
   $('#copyLink').onclick = async () => { const base = String(S.cfg?.appUrl || '').trim().replace(/#.*$/, ''); if (!/^https:\/\//.test(base)) { toast('Add this page\'s claude.ai link in Company settings first, so the button can copy a full link. This job\'s part of the link is #job-' + S.jobId); return; } const u = base + '#job-' + S.jobId; try { await navigator.clipboard.writeText(u); toast('Link copied. Make sure the hiring manager has access from Share.'); } catch { toast(u); } };
   app.querySelectorAll('[data-step]').forEach(x => x.onclick = () => { S.step = x.dataset.step; S.local.err = ''; render(); });
+  $('#archive').onclick = async () => { const on = !j.archived; await patchJob({ archived: on ? { by: S.me || '', at: now() } : null }); await log(on ? 'Marked the job complete' : 'Moved the job back to Jobs in progress'); toast(on ? 'Marked complete. It\'s under Completed jobs on the home page.' : 'Moved back to Jobs in progress.'); render(); };
+  $('#delJob').onclick = () => { S.local.delConfirm = S.jobId; render(); };
+  const dn = $('#delNo'); if (dn) dn.onclick = () => { S.local.delConfirm = null; render(); };
+  const dy = $('#delYes'); if (dy) dy.onclick = () => deleteJob(S.jobId);
   const pane = $('#pane');
   ({ source: paneSource, questions: paneQuestions, gate: paneGate, spec: paneSpec, loop: paneLoop, jd: paneJd, market: paneMarket, save: paneSave })[step](pane, j, !!b);
+}
+
+/* Deletes the job and its stored data in this app (documents, supporting documents, resumes). Drive and Notion files are left alone. */
+async function deleteJob(id) {
+  const btn = $('#delYes'); if (btn) { btn.disabled = true; btn.textContent = 'Deleting…'; }
+  try {
+    for (const sub of ['docs', 'sup', 'cal']) { const q = await S.db.collection(`jobs/${id}/${sub}`).get(); for (const d of q.docs) await S.db.doc(`jobs/${id}/${sub}/${d.id}`).delete(); }
+    (S.unsub || []).forEach(u => { try { u(); } catch {} }); S.unsub = [];
+    await S.db.doc('jobs/' + id).delete();
+    S.local.delConfirm = null; toast('Job deleted.'); location.hash = '';
+  } catch (e) { if (btn) { btn.disabled = false; btn.textContent = 'Delete permanently'; } toast('Couldn\'t delete the job: ' + e.message); }
 }
 
 function paneSource(p, j, isBusy) {

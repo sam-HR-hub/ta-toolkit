@@ -69,6 +69,8 @@ Text that still contains `[FILL IN` is treated as empty, so placeholder text nev
 7. **Market map.** The sourcing plan, with Boolean and X-ray searches, target companies and the kill number.
 8. **Save and post.** Saves each document to a Google Drive folder or a Notion page for the job (saving again updates the same documents), and gives copy-ready interview guides to paste into your ATS.
 
+Each job page has **Mark complete**, which moves it to a Completed jobs list (and back again), and **Delete job**, which after a confirmation removes the job and everything the app stored for it (documents, answers, supporting documents, resumes) for everyone. Files already saved to Google Drive or Notion are never touched. Anyone with Contributor access can do both.
+
 Pay is never estimated: the recruiter enters the range exactly as set in the ATS, and it is never written into the generated job description.
 
 ## Files
