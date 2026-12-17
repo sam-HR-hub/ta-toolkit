@@ -25,6 +25,10 @@ Plus an optional skill: **Company Context**, a blank template for one organizati
 
 You do not need to name a skill. Describe what you want ("Help me prep for an intake meeting for a Senior Data Engineer") and Claude picks the right one.
 
+## Apps
+
+- **[Job Intake](apps/job-intake/)**: a shared web page where a recruiter and a hiring manager run an intake together, from job description to approved role brief, ICP, rubric, interview kits, updated job description and sourcing plan, saved to Google Drive or Notion. It runs as a Claude artifact (it needs Claude's runtime for AI, connectors and storage), so you publish your own copy from Claude. See its README for the steps.
+
 ## How to install
 
 **Claude Code or Cowork (whole toolkit at once)**
