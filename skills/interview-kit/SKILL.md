@@ -77,7 +77,7 @@ You're assessing these criteria. Other stages cover the rest, so stay on yours.
 ### Suggested plan
 <timed outline, for example: 5 min intro, 35 min questions, 10 min candidate questions, 5 min close>
 
-### Questions
+### Suggested Questions
 **<ID>: <Criterion>**
 1. <Main question>
    - Probe: ...
