@@ -1,7 +1,7 @@
 {
   "name": "ta-toolkit",
-  "version": "0.6.0",
-  "description": "A generic talent acquisition toolkit: role intake, ideal candidate profile rubric, job selling, sourcing strategy, candidate screening, cross-role matching, outreach writing, interview kits, interview debriefs, and hiring manager sync prep.",
+  "version": "0.7.1",
+  "description": "A generic talent acquisition toolkit: role intake, gated intake, ideal candidate profile rubric, job selling, sourcing strategy, candidate screening, cross-role matching, outreach writing, interview kits, interview debriefs, and hiring manager sync prep.",
   "author": {
     "name": "TA Toolkit maintainers"
   },

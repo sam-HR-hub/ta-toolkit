@@ -17,6 +17,8 @@ Use them in order, or jump in at any step. Each one produces an output the next 
 | 7 | **Interview Kit** | Writes an interviewer guide for each interview stage (focus criteria, questions, signs of strong, mixed, and weak answers) and offers to put each guide into the ATS | Interview kit |
 | 8 | **Interview Debrief** | Pulls together one candidate's scorecards, scores them against the rubric (per criterion and as a composite), flags thin, off-rubric, contradictory, or possibly biased feedback, and writes a debrief agenda. Can send each report to the recruiter by Slack once all the scorecards are in the ATS. It never recommends a decision: the hiring manager decides | Debrief report and agenda |
 
+Plus **Gated Intake**, which runs a new req's intake as gates: six items the hiring manager confirms before sourcing (pay, work model, travel, ranked must-haves, interview process and time to fill, work authorization), then five sections locked in order (spec, interview loop, job description, market map, outreach). It decides when the other skills run, and when a locked section changes it updates everything downstream.
+
 Plus **Cross-Role Match**, which works alongside the Candidate Screener. It scores candidates for one role, then checks the organization's other open roles and flags someone only when they clearly clear another role's own hiring bar. It judges each role on that role's requirements, never "which role suits this person". It works best in a one-Project-per-job setup with an ATS connector.
 
 Plus **Hiring Manager Sync**, which prepares a recruiting scorecard (pipeline by stage, time between stages, late scorecards, feedback quality and calibration signals) and a hiring manager sync agenda for one or more roles. It can set up a day-before prep reminder and a day-after transcript reminder, and keeps a running log of decisions and action items.
@@ -108,6 +110,7 @@ ta-toolkit/
 │   └── marketplace.json     # lets a Git repo act as an install source
 ├── skills/
 │   ├── job-requirement-analysis/SKILL.md
+│   ├── gated-intake/SKILL.md      # intake gate before sourcing, then locked sections
 │   ├── icp-builder/SKILL.md
 │   ├── job-seller/SKILL.md
 │   ├── sourcing-strategy/SKILL.md
