@@ -32,14 +32,14 @@ const GATE = [
   { key: 'visa', group: 'Intake gate', label: 'Visa sponsorship', hint: 'Whether we sponsor or transfer a visa, any exception path (for example reviewed with Legal), and alternatives such as an employer of record.' },
   { key: 'must_haves', group: 'Intake gate', label: 'Ranked must-haves', hint: 'No more than six, in priority order, with the one that can never be compromised first.' },
   { key: 'app_window', group: 'Intake gate', label: 'Application window', hint: 'Choose one: we accept applications on an ongoing basis (evergreen roles), or a specific close date. Tip: about 6 weeks after the posting goes live, in line with a typical time to fill. Some pay transparency laws require the posting to show one of these. If the search runs longer, extend the date here and update the posting.' },
-  { key: 'process', group: 'Intake gate', label: 'Interview process', hint: 'The interview stages, in order, and who interviews at each.' },
+  { key: 'process', group: 'Intake gate', label: 'Interview panel', hint: 'Who interviews at each stage. The stages themselves come from the Interview plan item.' },
   { key: 'decider', group: 'Intake gate', label: 'Hiring decision maker', hint: 'Who makes the final hiring decision.' },
-  { key: 'time_to_fill', group: 'Intake gate', label: 'Target time to fill', hint: 'Days or weeks from the posting going live to an accepted offer. Not the start date (Target hire date) or the posting close date (Application window).' },
+  { key: 'time_to_fill', group: 'Intake gate', label: 'Target time to fill', hint: 'Days or weeks from the posting going live to an accepted offer.' },
   { key: 'level', group: 'Spec', label: 'Level', hint: 'Level on {{levels}}.' },
   { key: 'ic_manager', group: 'Spec', label: 'Individual contributor or manager', hint: 'Whether the role manages people, and if so how many direct reports.' },
   { key: 'opening', group: 'Spec', label: 'Headcount approval', hint: 'Is the headcount approved (above the line)? If not, log it as a gap.' },
   { key: 'openings', group: 'Spec', label: 'Number of openings', hint: 'How many people we are hiring into this role.' },
-  { key: 'hire_date', group: 'Spec', label: 'Target hire date', hint: 'The date we want the person to start, as MM/DD/YYYY. Shown in the job description header. Not the time to fill.' },
+  { key: 'hire_date', group: 'Spec', label: 'Target hire date', hint: 'The date we want the person to start, as MM/DD/YYYY. Shown in the job description header.' },
   { key: 'deliverables', group: 'Spec', label: '30/60/90-day goals', hint: 'What the person delivers by day 30, 60 and 90, and by day 365 if known. Concrete outcomes, not activities. Goals are set only here: the brief, rubric and job description all use this answer.' },
   { key: 'elite', group: 'Spec', label: 'Must-be-elite skills (max 2)', hint: 'The only screening bar. No partial credit.' },
   { key: 'fine', group: 'Spec', label: 'Merely-fine skills', hint: 'Skills that only need to be good enough.' },
@@ -769,7 +769,7 @@ function paneQuestions(p, j, isBusy) {
   if (!qs.length) { p.innerHTML = `<div class="panel stack"><h2>Intake questions</h2><p>The analysis found no open questions outside the intake gate.</p><div class="row"><button class="pri" id="qDone">Continue to the intake gate</button><button class="ghost" id="reA" ${isBusy ? 'disabled' : ''}>Run the analysis again</button></div></div>`; $('#qDone').onclick = () => patchJob({ questionsDone: { by: S.me || '', at: now() } }).then(() => { S.step = 'gate'; render(); }); $('#reA').onclick = runAnalysis; return; }
   p.innerHTML = `<div class="panel stack"><h2>What the job description doesn't answer</h2>
   <p>From the 18-dimension analysis. Answer what you can, or skip and flag a question to log it as a gap. Answers save as you go, and the hiring manager can fill these in from the same link.</p>
-  <p class="small mute">Each topic is asked once. Job title, hiring manager, pay, location, work model, travel, visa sponsorship, must-haves, interview process, level, 30/60/90-day goals and calibration are in the intake gate, the next step, and every document uses those answers.</p></div>
+  <p class="small mute">Each topic is asked once. Job title, hiring manager, pay, location, work model, travel, visa sponsorship, must-haves, interview panel, level, 30/60/90-day goals and calibration are in the intake gate, the next step, and every document uses those answers.</p></div>
   ${discBox(j, '')}
   ${qs.map(q => { const a = j.answers?.[q.id] || {}; return `<div class="panel q stack"><div><span class="pill mute">${esc(q.dimension)}</span></div><h3>${esc(q.question)}</h3><p class="small mute">${esc(q.why)}</p>
   <textarea id="ans-${q.id}" data-q="${q.id}" aria-label="Answer">${esc(a.answer || '')}</textarea>
@@ -813,8 +813,17 @@ function gateSyncPatch(j) {
   if (empty('ic_manager') && lv.trim()) { const v = /individual contributor|\bIC\b/i.test(lv) ? 'Individual contributor' : /\bmanager\b|manages/i.test(lv) ? 'Manager' : ''; if (v) gate.ic_manager = { ...(j.gate?.ic_manager || {}), value: v, status: 'proposed', evidence: 'From the Level item: ' + lv.slice(0, 120) }; }
   const pv = String(j.gate?.process?.value || ''), tf = pv.match(/time to fill[^:]*:\s*([^.\n]+)/i) || pv.match(/(\d+\s*(?:to\s*\d+\s*)?(?:weeks?|days?))\b[^.\n]*\bto fill/i);
   if (empty('time_to_fill') && tf) gate.time_to_fill = { ...(j.gate?.time_to_fill || {}), value: tf[1].trim(), status: 'proposed', evidence: 'From the Interview process item: ' + pv.slice(0, 120) };
-  const dm = pv.match(/decision[- ]maker:?\s*([^.\n]+)/i) || pv.match(/(?:^|\n|\.\s)([^.\n]{2,60}?) makes the final (?:hiring )?decision/i);
+  const dm = pv.match(/decision[- ]maker:\s*([^.\n]+)/i) || pv.match(/(?:^|\n|\.\s)([^.\n]{2,60}?) makes the final (?:hiring )?decision/i);
   if (empty('decider') && dm) gate.decider = { ...(j.gate?.decider || {}), value: dm[1].trim(), status: 'proposed', evidence: 'From the Interview process item: ' + pv.slice(0, 120) };
+  const DATE = /(?:target )?(?:start|hire) date\W*(?:is\W*)?(\d{1,2}\/\d{1,2}\/\d{2,4}|\d{4}-\d{2}-\d{2})/i;
+  for (const g of GATE) { if (g.key === 'hire_date') continue; const m = String(j.gate?.[g.key]?.value || '').match(DATE); if (m && empty('hire_date')) gate.hire_date = { ...(j.gate?.hire_date || {}), value: m[1], status: 'proposed', evidence: `From the ${g.label} item: ${m[0]}` }; }
+  /* lines that now belong to their own items leave the item they were typed into */
+  const strip = (k, res) => { const cur = String((gate[k] || j.gate?.[k] || {}).value || ''); const out = cur.split(/\n|(?<=\.)\s+/).filter(l => !res.some(re => re.test(l))).join('\n').trim(); if (cur.trim() && out !== cur.trim()) gate[k] = { ...(j.gate?.[k] || {}), ...(gate[k] || {}), value: out }; };
+  if ((gate.hire_date || j.gate?.hire_date?.value) ) strip('process', [DATE]);
+  if (gate.time_to_fill || String(j.gate?.time_to_fill?.value || '').trim()) strip('process', [/time to fill/i]);
+  if (gate.decider || String(j.gate?.decider?.value || '').trim()) strip('process', [/decision[- ]maker|makes the final (hiring )?decision|who decides/i]);
+  const ASK = { process: 'Who interviews at each stage?', level: `What level is this role, on ${cfg('levels')}?`, location: 'Where can the person live or work?', travel: 'How much travel is there, and where to?', opening: 'Is the headcount approved?' };
+  for (const [k, q] of Object.entries(ASK)) { const cur = String(j.gate?.[k]?.question || ''); if (cur && cur !== q && GATE_TOPICS.some(([t, re]) => t !== k && re.test(cur)) || (k === 'process' && /time to fill|decision|stage/i.test(cur) && cur !== q) || (k === 'location' && /time zone|relocat/i.test(cur)) || (k === 'travel' && /evening|weekend/i.test(cur))) gate[k] = { ...(j.gate?.[k] || {}), ...(gate[k] || {}), question: q }; }
   if (!Object.keys(gate).length) return null;
   return { gate, ...(title ? { title: title.slice(0, 140) } : {}) };
 }
@@ -957,7 +966,7 @@ async function buildLoop() {
     await loadSkills();
     await genDoc('rubric', ['interview-kit', 'intake-rules'], ['brief', 'icp'], `Write the Evaluation Rubric for this role, following the "loop (Interview Kit Builder)" rules. Include:
 # Evaluation Rubric: <job title>
-## Loop overview: a table of stages (use the stage names from the gate's interview process and interview plan), format and length, interviewers, and attributes assessed. Note which interview plan it uses.
+## Loop overview: a table of stages (use the stage names from the gate's interview plan item and the interviewers from its interview panel item), format and length, interviewers, and attributes assessed. Note which interview plan it uses.
 ## Attributes: 5 to 8 attributes built from the ICP, plus any attributes the intake rules say every loop must cover.
 ## Scoring: for every attribute, what 1 (Strong No), 2 (No), 3 (Yes) and 4 (Strong Yes) look like as observable evidence.
 ## Coverage matrix: attributes by stage, with two independent reads on Role Expertise, Problem Solving and each must-be-elite skill, and every 90-day deliverable tested.
