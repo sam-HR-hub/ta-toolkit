@@ -622,8 +622,8 @@ Reply with only JSON in this shape:
     const r = await askJson(p);
     const gate = {};
     keys.forEach(k => { const v = r?.gate?.[k] || {}; gate[k] = { status: ['confirmed', 'conflict', 'missing'].includes(v.status) ? (v.status === 'confirmed' ? 'proposed' : v.status) : 'missing', value: String(v.value || ''), evidence: String(v.evidence || ''), question: String(v.question || '') }; });
-    const overlap = (Array.isArray(r?.questions) ? r.questions : []).filter(q => keys.includes(q.covers));
-    const questions = (Array.isArray(r?.questions) ? r.questions : []).filter(q => !keys.includes(q.covers)).slice(0, 8).map((q, i) => ({ id: 'q' + (i + 1), dimension: String(q.dimension || ''), question: String(q.question || ''), why: String(q.why || ''), suggested: String(q.suggested || ''), source: String(q.source || '') }));
+    const overlap = (Array.isArray(r?.questions) ? r.questions : []).filter(q => keys.includes(q.covers) || questionKey(q)).map(q => ({ ...q, covers: keys.includes(q.covers) ? q.covers : questionKey(q) }));
+    const questions = (Array.isArray(r?.questions) ? r.questions : []).filter(q => !keys.includes(q.covers) && !questionKey(q)).slice(0, 8).map((q, i) => ({ id: 'q' + (i + 1), dimension: String(q.dimension || ''), question: String(q.question || ''), why: String(q.why || ''), suggested: String(q.suggested || ''), source: String(q.source || '') }));
     const discrepancies = (Array.isArray(r?.discrepancies) ? r.discrepancies : []).slice(0, 20).map(d => ({ topic: String(d.topic || ''), field: keys.includes(d.field) ? d.field : '', settle: String(d.settle || ''), sources: (Array.isArray(d.sources) ? d.sources : []).slice(0, 4).map(x => ({ name: String(x.name || ''), quote: String(x.quote || ''), value: String(x.value || x.quote || '') })) })).filter(d => d.sources.length > 1);
     for (const q of overlap) { const g = gate[q.covers]; if (g && g.status !== 'proposed' && !g.question) g.question = String(q.question || ''); }
     const prev = S.job;
@@ -759,30 +759,61 @@ function paneSource(p, j, isBusy) {
 }
 
 function paneQuestions(p, j, isBusy) {
-  const qs = j.questions || [];
+  syncGate(j);
+  /* questions the intake gate also covers are asked only in the gate (any answer already given moves there) */
+  const qs = (j.questions || []).filter(q => !questionKey(q));
   if (!j.questions) { p.innerHTML = `<div class="panel"><h2>Intake questions</h2><p class="mute">${isBusy ? 'Working on it…' : 'Run the analysis first.'}</p></div>`; return; }
   if (!qs.length) { p.innerHTML = `<div class="panel stack"><h2>Intake questions</h2><p>The analysis found no open questions outside the intake gate.</p><div class="row"><button class="pri" id="qDone">Continue to the intake gate</button><button class="ghost" id="reA" ${isBusy ? 'disabled' : ''}>Run the analysis again</button></div></div>`; $('#qDone').onclick = () => patchJob({ questionsDone: { by: S.me || '', at: now() } }).then(() => { S.step = 'gate'; render(); }); $('#reA').onclick = runAnalysis; return; }
   p.innerHTML = `<div class="panel stack"><h2>What the job description doesn't answer</h2>
   <p>From the 18-dimension analysis. Answer what you can, or skip and flag a question to log it as a gap. Answers save as you go, and the hiring manager can fill these in from the same link.</p>
-  <p class="small mute">Each topic is asked once. Pay, location, work model, travel, visa sponsorship, must-haves, interview process, level, 30/60/90-day goals and calibration are in the intake gate, the next step, and every document uses those answers.</p></div>
-  ${discBox(j)}
+  <p class="small mute">Each topic is asked once. Job title, hiring manager, pay, location, work model, travel, visa sponsorship, must-haves, interview process, level, 30/60/90-day goals and calibration are in the intake gate, the next step, and every document uses those answers.</p></div>
+  ${discBox(j, '')}
   ${qs.map(q => { const a = j.answers?.[q.id] || {}; return `<div class="panel q stack"><div><span class="pill mute">${esc(q.dimension)}</span></div><h3>${esc(q.question)}</h3><p class="small mute">${esc(q.why)}</p>
   <textarea id="ans-${q.id}" data-q="${q.id}" aria-label="Answer">${esc(a.answer || '')}</textarea>
-  <div class="row">${q.suggested ? `<button class="ghost" data-sug="${q.id}">Use the suggestion</button>` : ''}<button class="ghost" data-skip="${q.id}">${a.skipped ? 'Unflag' : 'Skip and flag as a gap'}</button>${a.skipped ? '<span class="pill warn">Gap</span>' : a.answer ? `<span class="small mute">Saved${a.by ? ' by ' + esc(nm(a.by)) : ''}</span>` : ''}</div>
+  <div class="row">${q.suggested ? `<button class="ghost" data-sug="${q.id}">Confirm</button>` : ''}<button class="ghost" data-skip="${q.id}">${a.skipped ? 'Unflag' : 'Skip and flag as a gap'}</button>${a.skipped ? '<span class="pill warn">Gap</span>' : a.answer ? `<span class="small mute">Saved${a.by ? ' by ' + esc(nm(a.by)) : ''}</span>` : ''}</div>
   ${q.suggested ? `<p class="small mute"><b>Suggestion${q.source ? ' from ' + esc(q.source) : ''}, confirm before using:</b> ${esc(q.suggested)}</p>` : ''}</div>`; }).join('')}
   <div class="panel row"><button class="pri" id="qDone">Continue to the intake gate</button></div>`;
   bindDisc();
-  p.querySelectorAll('textarea[data-q]').forEach(t => t.onchange = () => patchJob({ answers: { [t.dataset.q]: { answer: t.value, skipped: false, by: S.me || '', at: now() } } }));
-  p.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => { const q = qs.find(x => x.id === b.dataset.sug); patchJob({ answers: { [q.id]: { answer: q.suggested, skipped: false, by: S.me || '', at: now() } } }).then(render); });
+  const qGate = () => ({});
+  p.querySelectorAll('textarea[data-q]').forEach(t => t.onchange = () => patchJob({ answers: { [t.dataset.q]: { answer: t.value, skipped: false, by: S.me || '', at: now() } }, ...qGate(t.dataset.q, t.value) }));
+  p.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => { const q = qs.find(x => x.id === b.dataset.sug); patchJob({ answers: { [q.id]: { answer: q.suggested, skipped: false, by: S.me || '', at: now() } }, ...qGate(q.id, q.suggested) }).then(render); });
   p.querySelectorAll('[data-skip]').forEach(b => b.onclick = () => { const a = j.answers?.[b.dataset.skip] || {}; patchJob({ answers: { [b.dataset.skip]: { ...a, skipped: !a.skipped, by: S.me || '', at: now() } } }).then(render); });
   $('#qDone').onclick = () => { const open = qs.filter(q => { const a = j.answers?.[q.id]; return !a?.skipped && !a?.answer?.trim(); }); if (open.length) { toast(`${open.length} question${open.length > 1 ? 's are' : ' is'} still open. Answer or skip and flag ${open.length > 1 ? 'them' : 'it'}.`); return; } patchJob({ questionsDone: { by: S.me || '', at: now() } }).then(() => { S.step = 'gate'; render(); }); };
 }
 
+/* Each fact lives in one place: intake questions, discrepancies and gate items that name the same topic share the gate item's value. */
+const GATE_TOPICS = [
+  ['hiring_manager', /hiring manager|\breports? to\b|reporting line|report into\b/i],
+  ['title', /\b(job )?title\b/i],
+  ['level', /\blevel\b|seniority/i],
+  ['app_window', /application window/i],
+  ['hire_date', /(target )?(hire|start) date/i],
+  ['openings', /number of openings|how many (people|hires|openings|seats)/i],
+  ['visa', /visa|sponsor/i],
+  ['travel', /\btravel/i],
+  ['pay', /\bpay\b|salary|compensation|pay range/i],
+  ['work_model', /\bremote\b|hybrid|on-?site|work model|in[- ]office/i],
+  ['location', /\blocation\b|where .*\b(live|based)\b|relocat/i]
+];
+function topicKey(text) { const t = String(text || ''); const hit = GATE_TOPICS.find(([, re]) => re.test(t)); return hit ? hit[0] : ''; }
+/* A question overlaps a gate item only when it is about that one topic: short, and naming no second gate topic. */
+function questionKey(q) { const t = `${q.dimension || ''} ${q.question || ''}`; const keys = GATE_TOPICS.filter(([, re]) => re.test(q.question || '')).map(([k]) => k); return keys.length === 1 && String(q.question || '').length < 160 ? keys[0] : ''; }
+function gateSyncPatch(j) {
+  const gate = {}; let title = '';
+  const empty = k => !String(j.gate?.[k]?.value || '').trim() && !gate[k];
+  for (const d of j.discrepancies || []) { const k = d.field || topicKey(d.topic); if (d.resolved && k && empty(k)) { gate[k] = { ...(j.gate?.[k] || {}), value: d.resolved.value, status: 'confirmed', evidence: `Settled discrepancy: ${d.topic}. Chose "${d.resolved.value}".`, by: d.resolved.by || '', at: d.resolved.at || now() }; if (k === 'title') title = d.resolved.value; } }
+  for (const q of j.questions || []) { const k = questionKey(q), a = j.answers?.[q.id]; if (k && a?.answer?.trim() && !a.skipped && empty(k)) gate[k] = { ...(j.gate?.[k] || {}), value: a.answer.trim(), status: 'proposed', evidence: `From the intake question: ${q.question}`, by: a.by || '', at: a.at || now() }; }
+  if (!Object.keys(gate).length) return null;
+  return { gate, ...(title ? { title: title.slice(0, 140) } : {}) };
+}
+async function syncGate(j) { const p = gateSyncPatch(j); if (p && !S.local.syncing) { S.local.syncing = true; try { await patchJob(p); } finally { S.local.syncing = false; } } }
 /* Disagreements between the job description and the supporting documents, or between documents. */
 function discBox(j, field) {
-  const all = (j.discrepancies || []).map((d, i) => ({ ...d, i }));
-  const list = all.filter(d => !d.resolved && (field == null || d.field === field));
-  const done = all.filter(d => d.resolved && (field == null || d.field === field));
+  const where = field == null ? 'all' : field === '' ? 'q' : 'f';
+  const all = (j.discrepancies || []).map((d, i) => ({ ...d, field: d.field || topicKey(d.topic), i }));
+  const inScope = d => field == null ? true : field === '' ? !d.field : d.field === field;
+  const list = all.filter(d => !d.resolved && inScope(d));
+  const done = all.filter(d => d.resolved && inScope(d));
   const settledLine = done.length ? `<details class="small"><summary>Settled (${done.length})</summary><ul>${done.map(d => `<li><b>${esc(d.topic)}:</b> ${esc(d.resolved.value)} <span class="mute">(${esc(nm(d.resolved.by))}, ${esc(fmtDate(d.resolved.at))})</span></li>`).join('')}</ul></details>` : '';
   if (!list.length) {
     if (field != null) return '';
@@ -791,17 +822,19 @@ function discBox(j, field) {
   }
   const vals = d => [...new Map(d.sources.filter(x => (x.value || x.quote || '').trim()).map(x => [(x.value || x.quote).trim().toLowerCase(), x])).values()];
   const item = d => `<li class="dres"><b>${esc(d.topic)}</b>${field == null && d.field ? ` <span class="small mute">(${esc(GATE.find(g => g.key === d.field)?.label || '')} in the intake gate)</span>` : ''}<ul>${d.sources.map(x => `<li><span class="small"><b>${esc(x.name)}:</b> "${esc(x.quote)}"</span></li>`).join('')}</ul>${d.settle ? `<p class="small">${esc(d.settle)}</p>` : ''}
-    <fieldset class="dradio"><legend class="small"><b>Which is right?</b> Selecting one saves it.</legend>${vals(d).map(x => `<label class="dopt"><input type="radio" name="dr-${d.i}-${field == null ? 'all' : 'gate'}" data-dpick="${d.i}" data-dval="${esc(x.value || x.quote)}"> <span>${esc((x.value || x.quote).slice(0, 120))} <span class="small mute">(${esc(x.name)})</span></span></label>`).join('')}
-    <label class="dopt"><input type="radio" name="dr-${d.i}-${field == null ? 'all' : 'gate'}" data-dother="${d.i}"> <span>Other</span></label>
+    <fieldset class="dradio"><legend class="small"><b>Which is right?</b> Selecting one saves it.</legend>${vals(d).map(x => `<label class="dopt"><input type="radio" name="dr-${d.i}-${where}" data-dpick="${d.i}" data-dval="${esc(x.value || x.quote)}"> <span>${esc((x.value || x.quote).slice(0, 120))} <span class="small mute">(${esc(x.name)})</span></span></label>`).join('')}
+    <label class="dopt"><input type="radio" name="dr-${d.i}-${where}" data-dother="${d.i}"> <span>Other</span></label>
     <div class="row dotherbox" hidden style="gap:6px;margin-left:28px"><input type="text" data-dcustom="${d.i}" placeholder="Type the right value" aria-label="Correct value for ${esc(d.topic)}" style="flex:1 1 220px"><button class="ghost" data-dset="${d.i}">Save</button></div></fieldset></li>`;
+  if (field === '') return `<div class="panel stack disc"><h3>Discrepancies <span class="pill bad">${list.length}</span></h3><p class="small mute">Where the job description and the supporting documents, or two documents, disagree on something the intake gate doesn't cover. Select the correct one or type your own. Discrepancies on gate items (title, hiring manager, travel and so on) are settled under that item in the intake gate.</p><ul>${list.map(item).join('')}</ul>${settledLine}</div>`;
   if (field != null) return `<div class="disc small"><b>Discrepancy: pick the right value</b><ul>${list.map(item).join('')}</ul></div>`;
-  return `<div class="panel stack disc"><h3>Discrepancies <span class="pill bad">${list.length}</span></h3><p class="small mute">Where the job description and the supporting documents, or two documents, disagree. Pick the right value or type your own: it's saved to the intake gate and used in the job description and every document.</p><ul>${list.map(item).join('')}</ul>${settledLine}</div>`;
+  const onGate = list.filter(d => d.field), off = list.filter(d => !d.field);
+  return `<div class="panel stack disc"><h3>Discrepancies <span class="pill bad">${list.length}</span></h3><p class="small">${onGate.length ? `Settle these under their items below, marked in red: ${esc([...new Set(onGate.map(d => GATE.find(g => g.key === d.field)?.label || d.topic))].join(', '))}.` : ''} ${off.length ? `${off.length} more ${off.length === 1 ? 'is' : 'are'} on the Intake questions step.` : ''}</p>${settledLine}</div>`;
 }
 async function resolveDisc(i, value) {
   const j = S.job; value = String(value || '').trim(); if (!value) { toast('Type a value first.'); return; }
   const arr = (j.discrepancies || []).map(x => ({ ...x }));
-  const d = arr[i]; if (!d) return;
-  arr[i] = { ...d, resolved: { value, by: S.me || '', at: now() } };
+  const d0 = arr[i]; if (!d0) return; const d = { ...d0, field: d0.field || topicKey(d0.topic) };
+  arr[i] = { ...d0, field: d.field, resolved: { value, by: S.me || '', at: now() } };
   const patch = { discrepancies: arr };
   if (d.field) {
     patch.gate = { [d.field]: { ...(j.gate?.[d.field] || {}), value, status: 'confirmed', evidence: `Settled discrepancy: ${d.topic}. Chose "${value}".`, by: S.me || '', at: now() } };
@@ -823,6 +856,7 @@ function bindDisc() {
 }
 const GSTAT = { confirmed: ['ok', 'Confirmed'], gap: ['warn', 'Gap accepted'], proposed: ['mute', 'Suggested, confirm'], conflict: ['bad', 'Conflict'], missing: ['bad', 'Missing'] };
 function paneGate(p, j, isBusy) {
+  syncGate(j);
   const groups = [...new Set(GATE.map(g => g.group))];
   const open = GATE.filter(g => !['confirmed', 'gap'].includes(j.gate?.[g.key]?.status));
   const locked = !!j.gateLocked;
