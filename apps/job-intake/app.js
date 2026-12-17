@@ -23,6 +23,8 @@ const DOCS = {
 };
 
 const GATE = [
+  { key: 'title', group: 'Intake gate', label: 'Job title', hint: 'The exact title to post. Used in the job description header and every document.' },
+  { key: 'hiring_manager', group: 'Intake gate', label: 'Hiring manager', hint: 'Name and title of the hiring manager. The role reports to them unless you note otherwise here.' },
   { key: 'pay', group: 'Intake gate', label: 'Pay (set by the recruiter)', hint: 'The recruiter sets the range and adds it to the job in {{ats}}. Enter that range here exactly as it is there, and say where the role can be based. Posting rule: {{payRule}}. It is not written into the generated job description: the recruiter checks it in {{ats}} and adds it to the posting before it goes live. Never ask the hiring manager for a band, and never estimate one.' },
   { key: 'location', group: 'Intake gate', label: 'Location', hint: 'Where the person may live (cities, regions or countries), the time zones or overlap hours, and whether relocation is supported. Check restricted hiring regions in the company context.' },
   { key: 'work_model', group: 'Intake gate', label: 'Work model', hint: 'Onsite, hybrid or remote, office expectations, and any exceptions.' },
@@ -411,7 +413,7 @@ function dataBlock(j, keys = [], withCal = false) {
   if (qa) parts.push(`<intake_answers>\n${qa}\n</intake_answers>`);
   const g = GATE.map(it => { const v = j.gate?.[it.key] || {}; return `- ${it.label} [${v.status || 'missing'}]: ${v.value || ''}`; }).join('\n');
   parts.push(`<intake_gate>\n${g}\n</intake_gate>`);
-  const dz = (j.discrepancies || []).map(d => `- ${d.topic}: ${d.sources.map(x => `${x.name} says "${x.quote}"`).join('; ')}`).join('\n');
+  const dz = (j.discrepancies || []).map(d => d.resolved ? `- ${d.topic}: SETTLED, use "${d.resolved.value}" everywhere` : `- ${d.topic}: ${d.sources.map(x => `${x.name} says "${x.quote}"`).join('; ')}`).join('\n');
   if (dz) parts.push(`<discrepancies note="Sources that disagree. Use the intake gate's confirmed value where it settles one; otherwise don't pick a side, and flag it.">\n${dz}\n</discrepancies>`);
   if (withCal) for (const kind of ['hire', 'pass']) {
     const rs = Object.values(S.cal).filter(r => r.kind === kind);
@@ -509,7 +511,8 @@ function normalizeHeader(md, j = S.job) {
   if (!vals.has('Number of openings') && /^\d+$/.test(g('openings'))) vals.set('Number of openings', g('openings'));
   if (g('hire_date')) vals.set('Target hire date', hireDate(g('hire_date')));
   const head = HEADER.filter(([k]) => vals.has(k)).map(([k]) => `**${k}:** ${vals.get(k)}`);
-  const title = t >= 0 ? '# **' + lines[t].replace(/^#\s+/, '').replace(/\*\*/g, '').trim() + '**' : '';
+  const gt = j?.gate?.title?.status === 'confirmed' ? String(j.gate.title.value || '').trim() : '';
+  const title = t >= 0 ? '# **' + (gt || lines[t].replace(/^#\s+/, '').replace(/\*\*/g, '').trim()) + '**' : '';
   const out = [...(t >= 0 ? lines.slice(0, t) : []), title, '', head.join('\n\n'), ...(other.length ? ['', ...other] : []), '', ...lines.slice(end)].join('\n');
   return out.replace(/\n{3,}/g, '\n\n');
 }
@@ -611,17 +614,17 @@ async function runAnalysis() {
     setProgress('Claude is reading the job description and checking it against the 18 dimensions and the intake gate…');
     const keys = GATE.map(g => g.key);
     const p = prompt(['job-requirement-analysis', 'gated-intake', 'intake-rules'], dataBlock(S.job), `${S.job?.noJd ? 'This role has no job description yet: treat the supporting documents (call transcripts, notes) as the only sources, and read "job description" below as "supporting documents". ' : ''}Analyze the original job description, together with any supporting documents (past search notes, reports, meeting transcripts). Use the supporting documents to answer what they can: fill the gate from them (status "confirmed" only when a document states it plainly, with evidence "[read: <document name>] <short quote>") and put draft answers from them in each question's "suggested" field, so the hiring team only confirms. Ask only about what neither the job description nor the documents settle.
-1. Run the 18-dimension Job Requirement Analysis and find the dimensions that are Unknown, vague or contradictory. Each fact is asked in exactly one place, so never write a question about anything the intake gate covers: level, IC or manager, opening status, number of openings, target hire date, application window, pay, location, work model, travel, visa sponsorship, ranked must-haves, interview process, who decides, time to fill, 30/60/90-day and 365-day goals, must-be-elite and merely-fine skills, calibration hire and pass, interview plan, offer bar and kill number. Put what you know about those in the gate (step 2) instead. Questions are for everything else, such as the business problem, why now, new role or backfill, who the role reports to, key partners, success metrics, nice-to-haves and schedule. Each question asks about exactly one thing: never combine topics (for example who the role reports to and its goals are two separate topics, and goals belong to the gate). Write at most 8 questions, most important first, and give each a "covers" value: the gate key it overlaps, or "" when it overlaps none.
+1. Run the 18-dimension Job Requirement Analysis and find the dimensions that are Unknown, vague or contradictory. Each fact is asked in exactly one place, so never write a question about anything the intake gate covers: job title, hiring manager and who the role reports to, level, IC or manager, opening status, number of openings, target hire date, application window, pay, location, work model, travel, visa sponsorship, ranked must-haves, interview process, who decides, time to fill, 30/60/90-day and 365-day goals, must-be-elite and merely-fine skills, calibration hire and pass, interview plan, offer bar and kill number. Put what you know about those in the gate (step 2) instead. Questions are for everything else, such as the business problem, why now, new role or backfill, key partners, success metrics, nice-to-haves and schedule. Each question asks about exactly one thing: never combine topics (for example who the role reports to and its goals are two separate topics, and goals belong to the gate). Write at most 8 questions, most important first, and give each a "covers" value: the gate key it overlaps, or "" when it overlaps none.
 2. Prefill the intake gate. For each key in ${JSON.stringify(keys)}, give status "confirmed" (stated clearly in the job description or a supporting document), "conflict" (sources disagree; quote both, naming each source), or "missing"; a value (your best reading, or empty when missing; for "pay" never guess numbers: give the range only if the job description states one, say whether the role looks US-based, and address the question to the recruiter, who sets the range, never to the hiring manager); evidence labeled [read] with a short quote or [inferred]; and the exact question to ask the hiring manager to confirm or fill it.
-3. List every discrepancy: any fact where the job description and a supporting document disagree, or two supporting documents disagree with each other (numbers, location, level, title, reporting line, must-haves, interview stages, dates, tools, anything). For each give the topic, the gate key it affects (or "" if none), each source with a short exact quote, and one sentence on what to settle. Never list a difference that is only wording.
+3. List every discrepancy: any fact where the job description and a supporting document disagree, or two supporting documents disagree with each other (numbers, location, level, title, reporting line, must-haves, interview stages, dates, tools, anything). For each give the topic, the gate key it affects (use one of ${JSON.stringify(keys)} whenever the topic fits one, for example title for the job title and hiring_manager for the hiring manager or reporting line; "" only if none fits), each source with a short exact quote and the short value it gives (for example "Senior Engineering Manager, Applied Engineering"), and one sentence on what to settle. Never list a difference that is only wording.
 Reply with only JSON in this shape:
-{"title":"exact job title","team":"team name","summary":"two sentences on the role","questions":[{"id":"q1","dimension":"dimension name","covers":"","question":"…","why":"why it matters, one sentence","suggested":"a draft answer from the job description or documents, or empty","source":"where the draft comes from: Job description or the document name"}],"gate":{"pay":{"status":"missing","value":"","evidence":"","question":"…"}},"discrepancies":[{"topic":"Travel","field":"travel","sources":[{"name":"Job description","quote":"…"},{"name":"Intake notes.docx","quote":"…"}],"settle":"…"}]}`);
+{"title":"exact job title","team":"team name","summary":"two sentences on the role","questions":[{"id":"q1","dimension":"dimension name","covers":"","question":"…","why":"why it matters, one sentence","suggested":"a draft answer from the job description or documents, or empty","source":"where the draft comes from: Job description or the document name"}],"gate":{"pay":{"status":"missing","value":"","evidence":"","question":"…"}},"discrepancies":[{"topic":"Travel","field":"travel","sources":[{"name":"Job description","quote":"…","value":"15 to 20%"},{"name":"Intake notes.docx","quote":"…","value":"25%"}],"settle":"…"}]}`);
     const r = await askJson(p);
     const gate = {};
     keys.forEach(k => { const v = r?.gate?.[k] || {}; gate[k] = { status: ['confirmed', 'conflict', 'missing'].includes(v.status) ? (v.status === 'confirmed' ? 'proposed' : v.status) : 'missing', value: String(v.value || ''), evidence: String(v.evidence || ''), question: String(v.question || '') }; });
     const overlap = (Array.isArray(r?.questions) ? r.questions : []).filter(q => keys.includes(q.covers));
     const questions = (Array.isArray(r?.questions) ? r.questions : []).filter(q => !keys.includes(q.covers)).slice(0, 8).map((q, i) => ({ id: 'q' + (i + 1), dimension: String(q.dimension || ''), question: String(q.question || ''), why: String(q.why || ''), suggested: String(q.suggested || ''), source: String(q.source || '') }));
-    const discrepancies = (Array.isArray(r?.discrepancies) ? r.discrepancies : []).slice(0, 20).map(d => ({ topic: String(d.topic || ''), field: keys.includes(d.field) ? d.field : '', settle: String(d.settle || ''), sources: (Array.isArray(d.sources) ? d.sources : []).slice(0, 4).map(x => ({ name: String(x.name || ''), quote: String(x.quote || '') })) })).filter(d => d.sources.length > 1);
+    const discrepancies = (Array.isArray(r?.discrepancies) ? r.discrepancies : []).slice(0, 20).map(d => ({ topic: String(d.topic || ''), field: keys.includes(d.field) ? d.field : '', settle: String(d.settle || ''), sources: (Array.isArray(d.sources) ? d.sources : []).slice(0, 4).map(x => ({ name: String(x.name || ''), quote: String(x.quote || ''), value: String(x.value || x.quote || '') })) })).filter(d => d.sources.length > 1);
     for (const q of overlap) { const g = gate[q.covers]; if (g && g.status !== 'proposed' && !g.question) g.question = String(q.question || ''); }
     const prev = S.job;
     if (prev.questions) {
@@ -768,6 +771,7 @@ function paneQuestions(p, j, isBusy) {
   <div class="row">${q.suggested ? `<button class="ghost" data-sug="${q.id}">Use the suggestion</button>` : ''}<button class="ghost" data-skip="${q.id}">${a.skipped ? 'Unflag' : 'Skip and flag as a gap'}</button>${a.skipped ? '<span class="pill warn">Gap</span>' : a.answer ? `<span class="small mute">Saved${a.by ? ' by ' + esc(nm(a.by)) : ''}</span>` : ''}</div>
   ${q.suggested ? `<p class="small mute"><b>Suggestion${q.source ? ' from ' + esc(q.source) : ''}, confirm before using:</b> ${esc(q.suggested)}</p>` : ''}</div>`; }).join('')}
   <div class="panel row"><button class="pri" id="qDone">Continue to the intake gate</button></div>`;
+  bindDisc();
   p.querySelectorAll('textarea[data-q]').forEach(t => t.onchange = () => patchJob({ answers: { [t.dataset.q]: { answer: t.value, skipped: false, by: S.me || '', at: now() } } }));
   p.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => { const q = qs.find(x => x.id === b.dataset.sug); patchJob({ answers: { [q.id]: { answer: q.suggested, skipped: false, by: S.me || '', at: now() } } }).then(render); });
   p.querySelectorAll('[data-skip]').forEach(b => b.onclick = () => { const a = j.answers?.[b.dataset.skip] || {}; patchJob({ answers: { [b.dataset.skip]: { ...a, skipped: !a.skipped, by: S.me || '', at: now() } } }).then(render); });
@@ -776,11 +780,43 @@ function paneQuestions(p, j, isBusy) {
 
 /* Disagreements between the job description and the supporting documents, or between documents. */
 function discBox(j, field) {
-  const list = (j.discrepancies || []).filter(d => field == null || d.field === field);
-  if (!list.length) return field == null && supList().length && j.questions ? '<div class="panel"><h3>Discrepancies</h3><p class="small mute">None found between the job description and the supporting documents.</p></div>' : '';
-  const item = d => `<li><b>${esc(d.topic)}</b>${field == null && d.field ? ` <span class="small mute">(${esc(GATE.find(g => g.key === d.field)?.label || '')} in the intake gate)</span>` : ''}<ul>${d.sources.map(x => `<li><span class="small"><b>${esc(x.name)}:</b> "${esc(x.quote)}"</span></li>`).join('')}</ul>${d.settle ? `<p class="small">${esc(d.settle)}</p>` : ''}</li>`;
-  if (field != null) return `<div class="disc small"><b>Discrepancy:</b><ul>${list.map(item).join('')}</ul></div>`;
-  return `<div class="panel stack disc"><h3>Discrepancies <span class="pill bad">${list.length}</span></h3><p class="small mute">Where the job description and the supporting documents, or two documents, disagree. Settle each one in the intake gate or the questions; nothing here is changed for you.</p><ul>${list.map(item).join('')}</ul></div>`;
+  const all = (j.discrepancies || []).map((d, i) => ({ ...d, i }));
+  const list = all.filter(d => !d.resolved && (field == null || d.field === field));
+  const done = all.filter(d => d.resolved && (field == null || d.field === field));
+  const settledLine = done.length ? `<details class="small"><summary>Settled (${done.length})</summary><ul>${done.map(d => `<li><b>${esc(d.topic)}:</b> ${esc(d.resolved.value)} <span class="mute">(${esc(nm(d.resolved.by))}, ${esc(fmtDate(d.resolved.at))})</span></li>`).join('')}</ul></details>` : '';
+  if (!list.length) {
+    if (field != null) return '';
+    if (done.length) return `<div class="panel stack"><h3>Discrepancies</h3><p class="small mute">All settled. The chosen values are used in the job description and every document.</p>${settledLine}</div>`;
+    return supList().length && j.questions ? '<div class="panel"><h3>Discrepancies</h3><p class="small mute">None found between the job description and the supporting documents.</p></div>' : '';
+  }
+  const vals = d => [...new Map(d.sources.filter(x => (x.value || x.quote || '').trim()).map(x => [(x.value || x.quote).trim().toLowerCase(), x])).values()];
+  const item = d => `<li class="dres"><b>${esc(d.topic)}</b>${field == null && d.field ? ` <span class="small mute">(${esc(GATE.find(g => g.key === d.field)?.label || '')} in the intake gate)</span>` : ''}<ul>${d.sources.map(x => `<li><span class="small"><b>${esc(x.name)}:</b> "${esc(x.quote)}"</span></li>`).join('')}</ul>${d.settle ? `<p class="small">${esc(d.settle)}</p>` : ''}
+    <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px">${vals(d).map((x, k) => `<button class="ghost" data-dpick="${d.i}" data-dval="${esc(x.value || x.quote)}">Use "${esc((x.value || x.quote).slice(0, 80))}" <span class="small mute">(${esc(x.name)})</span></button>`).join('')}</div>
+    <div class="row" style="gap:6px;margin-top:6px"><input type="text" data-dcustom="${d.i}" placeholder="Or type the right value" aria-label="Correct value for ${esc(d.topic)}" style="flex:1 1 220px"><button class="ghost" data-dset="${d.i}">Use this</button></div></li>`;
+  if (field != null) return `<div class="disc small"><b>Discrepancy: pick the right value</b><ul>${list.map(item).join('')}</ul></div>`;
+  return `<div class="panel stack disc"><h3>Discrepancies <span class="pill bad">${list.length}</span></h3><p class="small mute">Where the job description and the supporting documents, or two documents, disagree. Pick the right value or type your own: it's saved to the intake gate and used in the job description and every document.</p><ul>${list.map(item).join('')}</ul>${settledLine}</div>`;
+}
+async function resolveDisc(i, value) {
+  const j = S.job; value = String(value || '').trim(); if (!value) { toast('Type a value first.'); return; }
+  const arr = (j.discrepancies || []).map(x => ({ ...x }));
+  const d = arr[i]; if (!d) return;
+  arr[i] = { ...d, resolved: { value, by: S.me || '', at: now() } };
+  const patch = { discrepancies: arr };
+  if (d.field) {
+    patch.gate = { [d.field]: { ...(j.gate?.[d.field] || {}), value, status: 'confirmed', evidence: `Settled discrepancy: ${d.topic}. Chose "${value}".`, by: S.me || '', at: now() } };
+    if (j.gateLocked) patch.gateLocked = null;
+  }
+  if (d.field === 'title') patch.title = value.slice(0, 140);
+  const st = {}; for (const k of ['brief', 'icp', 'jd', 'rubric', 'kits', 'sourcing']) if (S.docs[k]) st[k] = { stale: true, staleWhy: `A discrepancy was settled (${d.topic}: ${value}). Update this so it uses the chosen value.` };
+  if (Object.keys(st).length) patch.docs = st;
+  await patchJob(patch);
+  await log(`Settled a discrepancy: ${d.topic} is "${value}"` + (d.field && j.gateLocked ? ' (reopened the intake gate)' : ''));
+  toast(`Saved: ${d.topic} is "${value}".` + (Object.keys(st).length ? ' Drafted documents are marked to update.' : ''));
+  render();
+}
+function bindDisc() {
+  document.querySelectorAll('[data-dpick]').forEach(b => b.onclick = () => resolveDisc(+b.dataset.dpick, b.dataset.dval));
+  document.querySelectorAll('[data-dset]').forEach(b => b.onclick = () => { const inp = b.closest('.dres')?.querySelector('[data-dcustom]'); resolveDisc(+b.dataset.dset, inp?.value); });
 }
 const GSTAT = { confirmed: ['ok', 'Confirmed'], gap: ['warn', 'Gap accepted'], proposed: ['mute', 'Suggested, confirm'], conflict: ['bad', 'Conflict'], missing: ['bad', 'Missing'] };
 function paneGate(p, j, isBusy) {
@@ -792,7 +828,7 @@ function paneGate(p, j, isBusy) {
   <p class="small mute">Pay is set by the recruiter and added to the job in ${esc(cfg('ats'))}. Enter that range here for the record. It isn't written into the job description: pay can change, so the recruiter checks it and adds it to the posting before it goes live.</p>
   </div>
   ${discBox(j)}
-  ${groups.map(gr => `<div class="stack"><h3>${esc(gr)}</h3><div class="gate">${GATE.filter(g => g.group === gr).map(g => { const v = j.gate?.[g.key] || { status: 'missing' }; const [c, l] = GSTAT[v.status] || GSTAT.missing; return `<div class="gitem ${v.status === 'proposed' ? '' : v.status}">
+  ${groups.map(gr => `<div class="stack"><h3>${esc(gr)}</h3><div class="gate">${GATE.filter(g => g.group === gr).map(g => { const v = j.gate?.[g.key] || (g.key === 'title' && j.title ? { status: 'proposed', value: j.title } : { status: 'missing' }); const [c, l] = GSTAT[v.status] || GSTAT.missing; return `<div class="gitem ${v.status === 'proposed' ? '' : v.status}">
     <div class="row"><b style="margin-right:auto">${esc(g.label)}</b><span class="pill ${c}">${l}</span></div>
     <p class="small mute">${esc(fill(g.hint))}</p>
     ${v.question && !['confirmed', 'gap'].includes(v.status) ? `<p class="small"><b>Ask:</b> ${esc(v.question)}</p>` : ''}
@@ -803,13 +839,13 @@ function paneGate(p, j, isBusy) {
     <div class="row"><button class="ghost" data-conf="${g.key}">Confirm</button><button class="ghost" data-gap="${g.key}">Accept as a gap</button>${v.by && ['confirmed', 'gap'].includes(v.status) ? `<span class="small mute">${esc(nm(v.by))}, ${esc(fmtDate(v.at))}</span>` : ''}</div>
   </div>`; }).join('')}</div></div>`).join('')}
   <div class="panel row"><button class="pri" id="lock" ${open.length || isBusy ? 'disabled' : ''}>${locked ? 'Gate locked' : 'Lock the gate and draft the spec'}</button><span class="small">${open.length ? `${open.length} item${open.length > 1 ? 's' : ''} open: ${esc(open.map(g => g.label).join(', '))}` : locked ? '' : 'All items settled.'}</span></div>`;
-  const setG = (k, status) => { const t = $('#g-' + k); const reopen = locked; const patch = { gate: { [k]: { ...(j.gate?.[k] || {}), value: t.value, status, by: S.me || '', at: now() } } }; if (reopen) patch.gateLocked = null; patchJob(patch).then(() => { if (reopen) log('Reopened the intake gate: ' + GATE.find(g => g.key === k).label + ' changed'); render(); }); };
+  const setG = (k, status) => { const t = $('#g-' + k); const reopen = locked; const patch = { gate: { [k]: { ...(j.gate?.[k] || {}), value: t.value, status, by: S.me || '', at: now() } } }; if (reopen) patch.gateLocked = null; if (k === 'title' && status === 'confirmed' && t.value.trim()) patch.title = t.value.trim().slice(0, 140); if (status === 'confirmed' && (j.discrepancies || []).some(d => d.field === k && !d.resolved)) patch.discrepancies = j.discrepancies.map(d => d.field === k && !d.resolved ? { ...d, resolved: { value: t.value.trim(), by: S.me || '', at: now() } } : d); patchJob(patch).then(() => { if (reopen) log('Reopened the intake gate: ' + GATE.find(g => g.key === k).label + ' changed'); render(); }); };
   p.querySelectorAll('[data-conf]').forEach(b => b.onclick = () => { setG(b.dataset.conf, 'confirmed'); });
   p.querySelectorAll('[data-gap]').forEach(b => b.onclick = () => setG(b.dataset.gap, 'gap'));
   p.querySelectorAll('textarea[data-g]').forEach(t => t.onchange = () => { const k = t.dataset.g, v = j.gate?.[k] || {}; const st = ['confirmed', 'gap'].includes(v.status) ? 'proposed' : (v.status && v.status !== 'missing') ? v.status : (t.value.trim() ? 'proposed' : 'missing'); patchJob({ gate: { [k]: { ...v, value: t.value, status: st, by: S.me || '', at: now() } }, ...(locked && ['confirmed', 'gap'].includes(v.status) ? { gateLocked: null } : {}) }); });
   p.querySelectorAll('[data-aw]').forEach(el => el.onchange = () => { const t = $('#g-app_window'), mode = p.querySelector('input[name="aw"]:checked')?.value, d = $('#aw-date').value; if (el.id === 'aw-date' && d) p.querySelector('input[name="aw"][value="date"]').checked = true; const m2 = p.querySelector('input[name="aw"]:checked')?.value; t.value = m2 === 'ongoing' ? 'We accept applications on an ongoing basis.' : m2 === 'date' ? (d ? d : 'date:') : ''; t.onchange(); });
   const aw6 = $('#aw-6w'); if (aw6) aw6.onclick = () => { const d = new Date(Date.now() + 42 * 864e5); $('#aw-date').value = d.toISOString().slice(0, 10); $('#aw-date').onchange(); };
-  bindCal();
+  bindCal(); bindDisc();
   const l = $('#lock'); if (l && !locked) l.onclick = () => lockGate();
 }
 /* calibration resumes: several files at once, kept in the job's shared store */
