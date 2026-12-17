@@ -87,6 +87,7 @@ const CFG = [
   { k: 'payRule', label: 'Pay posting rule', hint: 'When the pay range must be posted, for example "Post the range for every US-based role, as pay transparency laws require."', rows: 2 },
   { k: 'plans', label: 'Interview plans', hint: 'The interview plan templates a role can use, for example "Standard; Standard + presentation; Standard + take-home". Leave empty to design the loop for each role.', rows: 2 },
   { k: 'required', label: 'Attributes every interview loop must cover', hint: 'Optional: company values or bars every loop assesses, for example "Ownership; Customer focus".', rows: 2 },
+  { k: 'sections', label: 'Default job description sections', hint: 'One per line, in order. Used when a role starts with "No job description": the new job description is drafted with these sections, which can still be changed for each job.', rows: 7, def: () => STD_SECTIONS.join('\n') },
   { k: 'context', label: 'Company context', hint: 'Public facts Claude may use: what the company does, values, leveling, hiring locations, companies not to source from, tone of voice. Never compensation figures.', rows: 14, file: 'config/company.md' },
   { k: 'wrapper', label: 'Text your ATS adds around every posting', hint: 'Its headings are left out of generated job descriptions and shown in "Preview the full posting". Put ===JD=== on its own line where the job description goes. Leave empty if your ATS adds nothing.', rows: 10, file: 'config/posting-wrapper.md' },
   { k: 'footer', label: 'Job description footer', hint: 'Added word for word to every job description: benefits, hiring policies, equal opportunity. A line [[window]] becomes the application window line. Have Legal review it.', rows: 14, file: 'config/jd-footer.md' }
@@ -111,7 +112,7 @@ function showOrg() { const o = $('#org'); if (o) o.textContent = S.cfg?.company 
 function renderSettings() {
   app.innerHTML = `<section class="jobhead stack"><div class="row"><a href="#" class="small">All jobs</a></div><h1>Company settings</h1>
   <p style="max-width:70ch">These shape every job in this app: the words Claude uses, the rules it follows and the footer added to job descriptions. Anyone who can edit this page can change them. Boxes left empty use the files in <code>config/</code> that were published with the app.</p></section>
-  <div class="stack" style="padding-bottom:60px">${CFG.map(f => { const v = S.cfg?.[f.k] ?? (f.file ? S.def[f.k] || '' : ''); return `<div class="panel stack"><div><label for="cfg-${f.k}">${esc(f.label)}</label><p class="small mute" style="margin:0">${esc(f.hint)}</p></div>${f.rows ? `<textarea id="cfg-${f.k}" rows="${f.rows}"${f.rows > 4 ? ' style="font-family:var(--mono);font-size:14px"' : ''}>${esc(v)}</textarea>` : `<input id="cfg-${f.k}" type="${f.type || 'text'}" value="${esc(v)}">`}${String(v).includes('[FILL IN') ? '<p class="small err">Still has [FILL IN] placeholders, so it isn\'t used yet.</p>' : ''}</div>`; }).join('')}
+  <div class="stack" style="padding-bottom:60px">${CFG.map(f => { const v = S.cfg?.[f.k] ?? (f.file ? S.def[f.k] || '' : f.def ? f.def() : ''); return `<div class="panel stack"><div><label for="cfg-${f.k}">${esc(f.label)}</label><p class="small mute" style="margin:0">${esc(f.hint)}</p></div>${f.rows ? `<textarea id="cfg-${f.k}" rows="${f.rows}"${f.rows > 4 ? ' style="font-family:var(--mono);font-size:14px"' : ''}>${esc(v)}</textarea>` : `<input id="cfg-${f.k}" type="${f.type || 'text'}" value="${esc(v)}">`}${String(v).includes('[FILL IN') ? '<p class="small err">Still has [FILL IN] placeholders, so it isn\'t used yet.</p>' : ''}</div>`; }).join('')}
   <div class="panel row"><button class="pri" id="cfgSave">Save settings</button><span class="small" id="cfgMsg" role="status">${S.cfg?.updatedAt ? 'Last saved ' + esc(fmtDate(S.cfg.updatedAt)) + (S.cfg.by ? ' by ' + esc(nm(S.cfg.by)) : '') : 'Not saved yet.'}</span></div></div>`;
   $('#cfgSave').onclick = async () => {
     const vals = {}; CFG.forEach(f => { vals[f.k] = $('#cfg-' + f.k).value; });
@@ -207,6 +208,8 @@ function renderHome() {
       <h1>Start a job intake</h1>
       <p>Add the job description by link or upload. Claude reads it, asks for what's missing, runs the intake gate, then drafts the role brief, ICP, evaluation rubric, interview kits, updated job description and sourcing plan for you and the hiring manager to approve.</p>
       <div class="panel stack">
+        <label class="row" style="gap:8px;font-weight:600"><input type="checkbox" id="noJd" ${S.local.noJd ? 'checked' : ''} style="width:auto"> No job description</label>
+        <div class="${S.local.noJd ? 'hidden' : ''} stack">
         <div class="tabs" role="tablist">
           ${[['url', 'Link'], ['file', 'Upload'], ['paste', 'Paste text']].map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${t === k}">${l}</button>`).join('')}
         </div>
@@ -221,6 +224,13 @@ function renderHome() {
         <div class="${t === 'paste' ? '' : 'hidden'}">
           <label for="srcText">Job description text</label>
           <textarea id="srcText" rows="10">${esc(S.local.srcText || '')}</textarea>
+        </div>
+        </div>
+        <div class="${S.local.noJd ? '' : 'hidden'} stack">
+          <label for="srcTitle">Job title</label>
+          <input id="srcTitle" type="text" value="${esc(S.local.srcTitle || '')}" placeholder="Senior Account Executive, Enterprise">
+          <p class="small mute">Upload what you have below, such as a call transcript with the hiring manager or notes. Claude runs the same intake from those, then drafts a job description with the sections below, using only facts from the documents and the intake.</p>
+          ${secEditor(S.local.secs || stdSections(), 'home')}
         </div>
         ${supBox('home')}
         <div class="row"><button class="pri" id="start">Start intake</button><span id="startMsg" class="small"></span></div>
@@ -242,10 +252,11 @@ function renderHome() {
   const f = $('#srcFile'), d = $('#drop');
   if (f) f.onchange = () => { S.local.file = f.files[0]; S.local.fileName = f.files[0]?.name || ''; $('#fileName').textContent = S.local.fileName; };
   if (d) { d.ondragover = e => { e.preventDefault(); d.classList.add('on'); }; d.ondragleave = () => d.classList.remove('on'); d.ondrop = e => { e.preventDefault(); d.classList.remove('on'); const fl = e.dataTransfer.files[0]; if (fl) { S.local.file = fl; S.local.fileName = fl.name; $('#fileName').textContent = fl.name; } }; }
-  bindSup('home');
+  bindSup('home'); bindSecEditor('home');
+  const nj = $('#noJd'); nj.onchange = () => { keepHome(); S.local.noJd = nj.checked; renderHome(); };
   $('#start').onclick = startIntake;
 }
-function keepHome() { const u = $('#srcUrl'), t = $('#srcText'); if (u) S.local.srcUrl = u.value; if (t) S.local.srcText = t.value; }
+function keepHome() { const u = $('#srcUrl'), t = $('#srcText'), n = $('#srcTitle'); if (u) S.local.srcUrl = u.value; if (t) S.local.srcText = t.value; if (n) S.local.srcTitle = n.value; }
 function stepLabel(j) { const s = STEPS.find(x => x.id === currentStep(j)); return s ? 'Now: ' + s.label : ''; }
 
 /* ---------- reading the job description ---------- */
@@ -260,6 +271,7 @@ function parseSource(url) {
 async function readSource() {
   keepHome();
   const tab = S.local.srcTab || 'url';
+  if (S.local.noJd) { const title = (S.local.srcTitle || '').trim(); if (!title) throw new Error('Add the job title.'); if (!(S.local.supPending || []).length) throw new Error('Add at least one document below, such as a call transcript or notes.'); return { text: '', source: { kind: 'none' }, title }; }
   if (tab === 'paste') { const t = (S.local.srcText || '').trim(); if (t.length < 200) throw new Error('Paste the full job description (at least a few paragraphs).'); return { text: t, source: { kind: 'paste' } }; }
   if (tab === 'file') {
     const f = S.local.file; if (!f) throw new Error('Choose a file first.');
@@ -391,7 +403,7 @@ ${task}`;
 }
 function dataBlock(j, keys = [], withCal = false) {
   const parts = [`<job_title>${j.title || ''}</job_title>`];
-  parts.push(`<original_job_description>\n${S.docs.original?.md || ''}\n</original_job_description>`);
+  parts.push(j.noJd ? `<original_job_description>None. This role has no job description yet; the supporting documents and the intake are the only sources.</original_job_description>` : `<original_job_description>\n${S.docs.original?.md || ''}\n</original_job_description>`);
   const sup = supList();
   if (sup.length) parts.push(`<supporting_documents note="Past search notes, reports, meeting transcripts and other material the hiring team added. Use them as evidence; cite as [read: document name]. They may be older than the job description: where they disagree, flag it rather than choosing silently.">\n${sup.map(([, d]) => `--- ${d.name || 'Document'} ---\n${String(d.md || '').slice(0, Math.floor(90000 / sup.length))}`).join('\n')}\n</supporting_documents>`);
   const qa = (j.questions || []).map(q => { const a = j.answers?.[q.id]; return `- ${q.dimension}: ${q.question}\n  Answer: ${a?.skipped ? 'GAP (skipped and flagged)' : (a?.answer || 'not answered')}`; }).join('\n');
@@ -576,14 +588,14 @@ async function startIntake() {
   if (!S.db) return;
   btn.disabled = true; msg.textContent = 'Reading the job description…'; msg.className = 'small';
   try {
-    const { text, source } = await readSource();
+    const { text, source, title } = await readSource();
     await loadSkills();
     const id = rid() + rid().slice(0, 2);
-    const firstLine = (text.split('\n').find(l => l.trim()) || 'New job').replace(/^#+\s*/, '').slice(0, 120);
+    const firstLine = (title || text.split('\n').find(l => l.trim()) || 'New job').replace(/^#+\s*/, '').slice(0, 120);
     await S.db.doc(`jobs/${id}/docs/original`).set({ md: text.slice(0, 200000), v: 1, at: now(), by: S.me || '' });
     for (const d of S.local.supPending || []) await S.db.doc(`jobs/${id}/sup/${rid()}`).set({ ...d, md: d.md.slice(0, 120000), by: S.me || '', at: now() });
     S.local.supPending = []; S.local.supMsg = '';
-    await S.db.doc('jobs/' + id).set({ title: firstLine, createdAt: now(), createdBy: S.me || '', updatedAt: now(), source, stage: 'analyzing', docs: {}, gate: {}, answers: {}, log: {} });
+    await S.db.doc('jobs/' + id).set({ title: firstLine, ...(source.kind === 'none' ? { noJd: true, jdSections: S.local.secs || stdSections() } : {}), createdAt: now(), createdBy: S.me || '', updatedAt: now(), source, stage: 'analyzing', docs: {}, gate: {}, answers: {}, log: {} });
     location.hash = 'job-' + id;
     S.docs.original = { md: text };
     setTimeout(() => runAnalysis(), 300);
@@ -597,7 +609,7 @@ async function runAnalysis() {
     await loadSkills();
     setProgress('Claude is reading the job description and checking it against the 18 dimensions and the intake gate…');
     const keys = GATE.map(g => g.key);
-    const p = prompt(['job-requirement-analysis', 'gated-intake', 'intake-rules'], dataBlock(S.job), `Analyze the original job description, together with any supporting documents (past search notes, reports, meeting transcripts). Use the supporting documents to answer what they can: fill the gate from them (status "confirmed" only when a document states it plainly, with evidence "[read: <document name>] <short quote>") and put draft answers from them in each question's "suggested" field, so the hiring team only confirms. Ask only about what neither the job description nor the documents settle.
+    const p = prompt(['job-requirement-analysis', 'gated-intake', 'intake-rules'], dataBlock(S.job), `${S.job?.noJd ? 'This role has no job description yet: treat the supporting documents (call transcripts, notes) as the only sources, and read "job description" below as "supporting documents". ' : ''}Analyze the original job description, together with any supporting documents (past search notes, reports, meeting transcripts). Use the supporting documents to answer what they can: fill the gate from them (status "confirmed" only when a document states it plainly, with evidence "[read: <document name>] <short quote>") and put draft answers from them in each question's "suggested" field, so the hiring team only confirms. Ask only about what neither the job description nor the documents settle.
 1. Run the 18-dimension Job Requirement Analysis and find the dimensions that are Unknown, vague or contradictory. Each fact is asked in exactly one place, so never write a question about anything the intake gate covers: level, IC or manager, opening status, number of openings, target hire date, application window, pay, location, work model, travel, visa sponsorship, ranked must-haves, interview process, who decides, time to fill, 30/60/90-day and 365-day goals, must-be-elite and merely-fine skills, calibration hire and pass, interview plan, offer bar and kill number. Put what you know about those in the gate (step 2) instead. Questions are for everything else, such as the business problem, why now, new role or backfill, who the role reports to, key partners, success metrics, nice-to-haves and schedule. Each question asks about exactly one thing: never combine topics (for example who the role reports to and its goals are two separate topics, and goals belong to the gate). Write at most 8 questions, most important first, and give each a "covers" value: the gate key it overlaps, or "" when it overlaps none.
 2. Prefill the intake gate. For each key in ${JSON.stringify(keys)}, give status "confirmed" (stated clearly in the job description or a supporting document), "conflict" (sources disagree; quote both, naming each source), or "missing"; a value (your best reading, or empty when missing; for "pay" never guess numbers: give the range only if the job description states one, say whether the role looks US-based, and address the question to the recruiter, who sets the range, never to the hiring manager); evidence labeled [read] with a short quote or [inferred]; and the exact question to ask the hiring manager to confirm or fill it.
 3. List every discrepancy: any fact where the job description and a supporting document disagree, or two supporting documents disagree with each other (numbers, location, level, title, reporting line, must-haves, interview stages, dates, tools, anything). For each give the topic, the gate key it affects (or "" if none), each source with a short exact quote, and one sentence on what to settle. Never list a difference that is only wording.
@@ -625,6 +637,41 @@ Reply with only JSON in this shape:
     await log('Analyzed the job description');
     S.step = 'questions';
   });
+}
+
+/* No job description yet: draft a new one in the standard format from the intake and the supporting documents. */
+/* the built-in default; Company settings can replace it */
+const STD_SECTIONS = ['The Opportunity', 'Location', "What You'll Do", "You'll Love This Role If You", 'What We Look For', "It'd Be Great If You Had", 'Your First 90 Days'];
+const SEC_HOW = {
+  'the opportunity': 'a one or two sentence hook, then what the role is and why it matters now',
+  'location': 'labeled lines Location, Work model, Travel and Visa sponsorship, each its own paragraph',
+  "what you'll do": 'the main responsibilities as bullets',
+  "you'll love this role if you": 'what makes the work rewarding, as bullets',
+  'what we look for': 'must-be-elite skills first, then the other must-haves, which backgrounds count, and an apply-anyway line when the sources support it',
+  "it'd be great if you had": 'nice-to-haves as bullets',
+  'your first 90 days': 'goals as 30/60/90 from the goals gate item'
+};
+function stdSections() { const l = String(S.cfg?.sections || '').split('\n').map(x => x.trim()).filter(Boolean); return l.length ? l : [...STD_SECTIONS]; }
+function newJdTask(j = S.job) {
+  const secs = (j?.jdSections?.length ? j.jdSections : stdSections()).map(x => String(x).trim()).filter(Boolean);
+  const list = secs.map(n => `"${n}"${SEC_HOW[n.toLowerCase()] ? ' (' + SEC_HOW[n.toLowerCase()] + ')' : ''}`).join(', ');
+  return `This role has no original job description. Draft a new one from the intake gate, the intake answers, the brief, the ICP and the supporting documents. Use only facts those sources state: never invent responsibilities, numbers, tools, perks, team details or goals. (1) Header: a bold title (# **Title**), then only these lines, in this order, each a short value on its own paragraph with a bold label, and only when we have the information: Location, Employment type, Work model, Travel, Department, Team, Reports to, Level, Visa sponsorship, Number of openings, Target hire date (MM/DD/YYYY). Never a pay range. (2) Body: exactly these sections, with these names, in this order, each heading written as "## **Name**": ${list}. Leave a section out only if the sources say nothing for it. (3) Don't add ${wrapNames().length ? wrapNames().join(', ') + ', ' : ''}a notice, a "how we hire" section, benefits or legal text: the ATS and the app add those. No em dashes. Write warmly and concretely, in the second person. Then, on its own line, ===CHANGES=== followed by bullets: "Drafted new: no original job description" first, then each section you left out or kept thin because the sources don't cover it (a gap to fill with the hiring manager), and any fact you took from only one source that should be confirmed.`;
+}
+function secEditor(secs, where) {
+  return `<div class="stack secedit"><b>Job description sections</b><p class="small mute">The standard set is filled in. Rename, reorder, remove or add sections; the job description is drafted with exactly these.</p>
+  <ol class="seclist">${secs.map((n, i) => `<li class="row"><input type="text" data-sec="${i}" value="${esc(n)}" aria-label="Section ${i + 1} name" style="flex:1 1 200px"><button class="ghost" data-secup="${i}" aria-label="Move ${esc(n)} up" ${i ? '' : 'disabled'}>↑</button><button class="ghost" data-secdn="${i}" aria-label="Move ${esc(n)} down" ${i < secs.length - 1 ? '' : 'disabled'}>↓</button><button class="ghost" data-secdel="${i}" aria-label="Remove ${esc(n)}">Remove</button></li>`).join('')}</ol>
+  <div class="row"><button class="ghost" id="secAdd-${where}">Add a section</button><button class="ghost" id="secStd-${where}">Reset to the standard sections</button>${where === 'job' && S.docs.jd ? `<button class="pri" id="secRedraft">Redraft the job description with these sections</button>` : ''}</div></div>`;
+}
+function bindSecEditor(where) {
+  const get = () => [...(where === 'home' ? (S.local.secs || stdSections()) : (S.job?.jdSections?.length ? S.job.jdSections : stdSections()))];
+  const save = async arr => { if (where === 'home') { keepHome(); S.local.secs = arr; renderHome(); } else { await patchJob({ jdSections: arr }); render(); } };
+  document.querySelectorAll('.secedit [data-sec]').forEach(inp => inp.onchange = () => { const a = get(); a[+inp.dataset.sec] = inp.value.trim() || a[+inp.dataset.sec]; if (where === 'home') S.local.secs = a; else patchJob({ jdSections: a }); });
+  document.querySelectorAll('.secedit [data-secup]').forEach(b => b.onclick = () => { const a = get(), i = +b.dataset.secup; [a[i - 1], a[i]] = [a[i], a[i - 1]]; save(a); });
+  document.querySelectorAll('.secedit [data-secdn]').forEach(b => b.onclick = () => { const a = get(), i = +b.dataset.secdn; [a[i + 1], a[i]] = [a[i], a[i + 1]]; save(a); });
+  document.querySelectorAll('.secedit [data-secdel]').forEach(b => b.onclick = () => { const a = get(); a.splice(+b.dataset.secdel, 1); save(a); });
+  const add = $('#secAdd-' + where); if (add) add.onclick = () => save([...get(), 'New section']);
+  const std = $('#secStd-' + where); if (std) std.onclick = () => save(stdSections());
+  const rd = $('#secRedraft'); if (rd) rd.onclick = () => busy('Redrafting the job description', () => genDoc('jd', ['intake-rules', 'jd-rules'], ['brief', 'icp'], newJdTask(), 'Drafting the job description…'));
 }
 
 /* ---------- job view ---------- */
@@ -679,13 +726,13 @@ function renderJob() {
 
 function paneSource(p, j, isBusy) {
   const src = j.source || {};
-  const where = src.kind === 'gdrive' ? 'Google Drive' : src.kind === 'notion' ? 'Notion' : src.kind === 'upload' ? 'an uploaded file' : 'pasted text';
-  p.innerHTML = `<div class="panel stack"><h2>Job description in</h2><p>Read from ${esc(where)}${src.name ? ': ' + esc(src.name) : ''}${src.url?.startsWith('https://') ? ` (<a href="${esc(src.url)}" target="_blank" rel="noopener">open</a>)` : ''}.</p>
+  const where = src.kind === 'none' ? '' : src.kind === 'gdrive' ? 'Google Drive' : src.kind === 'notion' ? 'Notion' : src.kind === 'upload' ? 'an uploaded file' : 'pasted text';
+  p.innerHTML = `<div class="panel stack"><h2>Job description in</h2>${j.noJd ? '<p>No job description yet. The intake runs on the supporting documents below, and a new job description is drafted from them with the sections listed below.</p>' : `<p>Read from ${esc(where)}${src.name ? ': ' + esc(src.name) : ''}${src.url?.startsWith('https://') ? ` (<a href="${esc(src.url)}" target="_blank" rel="noopener">open</a>)` : ''}.</p>`}
   ${!j.questions && !isBusy ? `<div class="row"><button class="pri" id="analyze">Analyze the job description</button></div>` : ''}
   </div><div class="panel">${supBox('job')}${j.questions && supList().length && !isBusy ? `<div class="row" style="margin-top:12px"><button class="ghost" id="reanalyze">Run the analysis again with these documents</button><span class="small mute">Updates the questions and the gate items that aren't confirmed yet.</span></div>` : ''}</div>
-  <div class="doc"><header><h3>Original job description</h3></header><div class="docbody" id="orig"></div></div>`;
-  mdInto($('#orig'), S.docs.original?.md || '', true);
-  bindSup('job');
+  ${j.noJd ? `<div class="panel">${secEditor(j.jdSections?.length ? j.jdSections : stdSections(), 'job')}</div>` : '<div class="doc"><header><h3>Original job description</h3></header><div class="docbody" id="orig"></div></div>'}`;
+  if (!j.noJd) mdInto($('#orig'), S.docs.original?.md || '', true);
+  bindSup('job'); if (j.noJd) bindSecEditor('job');
   const a = $('#analyze'); if (a) a.onclick = runAnalysis;
   const ra = $('#reanalyze'); if (ra) ra.onclick = runAnalysis;
 }
@@ -789,7 +836,7 @@ async function buildSpec() {
     await loadSkills();
     await genDoc('brief', ['job-requirement-analysis', 'intake-rules'], [], 'Write the Role Brief in the job-requirement-analysis output format. Include a "Logistics" section listing location, work model, travel and visa sponsorship exactly as confirmed in the gate. Treat confirmed gate items and intake answers as Confirmed by the hiring team, and items marked gap as Unknown and listed as accepted gaps. Add a "Spec" section with: level and IC or manager, opening status, 90-day deliverables, must-be-elite skills (max 2), merely-fine skills, calibration hire and calibration pass. If calibration resumes are given, add a "Calibration patterns" section: what the calibration hires have in common (skills, scope, kinds of companies, evidence of the must-be-elite skills) and what separates the calibration passes, with no names or personal details. Then, on its own line, ===CHANGES=== followed by 3 to 6 bullets naming the key assumptions or open items.', 'Writing the Role Brief…');
     await genDoc('icp', ['icp-builder', 'intake-rules'], ['brief'], 'Build the ICP rubric in the icp-builder output format from the Role Brief. If calibration resumes are given, use the calibration hires as evidence of what scores well and the passes as what falls short: turn patterns shared across them into observable criteria and scoring anchors, and add a short "Calibration check" note saying how the calibration hires would score (they should pass) and why the passes would not. Never name the people or copy personal details. The must-be-elite skills are Must-have gates; the ranked must-haves from the gate keep their order. Start with a "## Knockout checks" table (pass or fail, not scored) for Location (where they must live, time zones, work model), Travel and Visa sponsorship, worded exactly as the confirmed gate values; mark any gate item that is a gap as Unconfirmed. Never score or rank on these. Then, on its own line, ===CHANGES=== followed by 3 to 6 bullets on the main judgment calls you made.', 'Building the ICP rubric…');
-    await genDoc('jd', ['intake-rules', 'jd-rules'], ['brief', 'icp'], `Enhance the original job description, following "How to enhance a job description" in the JD template. It is an enhancement, not a rewrite: keep every section of <original_job_description> with its original name, in its original order, and every sentence with its original wording. ${wrapNames().length ? `Leave out only the company sections the ATS adds to every posting (${wrapNames().join(', ')}): the app shows them in the posting preview.` : ''} Do not rewrite anything for style. Change a sentence only where a locked gate item or intake answer corrected a fact in it (for example a conflicting travel number or the coding languages), and then change only that fact. Then: (1) Header: a bold title, then only these lines, in this order, each a short value on its own paragraph, and only when we have the information (no placeholders): Location, Employment type, Work model, Travel, Department, Team, Reports to, Level, Visa sponsorship, Number of openings, Target hire date (MM/DD/YYYY). Merge the original's header lines into these (for example Seniority becomes Level and Location Type becomes Work model) so nothing appears twice; keep the original's values, short, with details such as events or travel moved to the matching line. Values come from the locked gate where it has them. Never add a pay range. (2) Add only what is missing, using only facts from the original, intake and supporting documents: a one or two sentence hook at the top of the first role section, a Location section after it if the original has none (labeled lines Location, Work model, Travel and Visa sponsorship, each its own paragraph, never one run-on paragraph), a "You'll love this role if you" section after the responsibilities if missing, the time split, team size and schedule details from the intake, which backgrounds count and an apply-anyway line if missing, and goals as 30/60/90 from the 30/60/90-day goals gate item if the original doesn't already have them (if it does, keep them where they are and add only what's missing). (3) Reorganize only lightly, and only to put the must-be-elite skills first in the requirements list; never move whole sections. (4) Don't add a pay range, a notice, a "how we hire" section, or benefits or legal text: the app adds the standard footer. Name added sections in the original's heading style. No em dashes in added text. Never invent facts, numbers or perks. Then, on its own line, ===CHANGES=== followed by bullets on the core job description only: every addition, every sentence changed because of a gate (quote the original), and anything moved. Don't list header lines one by one.`, 'Updating the job description…');
+    await genDoc('jd', ['intake-rules', 'jd-rules'], ['brief', 'icp'], S.job?.noJd ? newJdTask() : `Enhance the original job description, following "How to enhance a job description" in the JD template. It is an enhancement, not a rewrite: keep every section of <original_job_description> with its original name, in its original order, and every sentence with its original wording. ${wrapNames().length ? `Leave out only the company sections the ATS adds to every posting (${wrapNames().join(', ')}): the app shows them in the posting preview.` : ''} Do not rewrite anything for style. Change a sentence only where a locked gate item or intake answer corrected a fact in it (for example a conflicting travel number or the coding languages), and then change only that fact. Then: (1) Header: a bold title, then only these lines, in this order, each a short value on its own paragraph, and only when we have the information (no placeholders): Location, Employment type, Work model, Travel, Department, Team, Reports to, Level, Visa sponsorship, Number of openings, Target hire date (MM/DD/YYYY). Merge the original's header lines into these (for example Seniority becomes Level and Location Type becomes Work model) so nothing appears twice; keep the original's values, short, with details such as events or travel moved to the matching line. Values come from the locked gate where it has them. Never add a pay range. (2) Add only what is missing, using only facts from the original, intake and supporting documents: a one or two sentence hook at the top of the first role section, a Location section after it if the original has none (labeled lines Location, Work model, Travel and Visa sponsorship, each its own paragraph, never one run-on paragraph), a "You'll love this role if you" section after the responsibilities if missing, the time split, team size and schedule details from the intake, which backgrounds count and an apply-anyway line if missing, and goals as 30/60/90 from the 30/60/90-day goals gate item if the original doesn't already have them (if it does, keep them where they are and add only what's missing). (3) Reorganize only lightly, and only to put the must-be-elite skills first in the requirements list; never move whole sections. (4) Don't add a pay range, a notice, a "how we hire" section, or benefits or legal text: the app adds the standard footer. Name added sections in the original's heading style. No em dashes in added text. Never invent facts, numbers or perks. Then, on its own line, ===CHANGES=== followed by bullets on the core job description only: every addition, every sentence changed because of a gate (quote the original), and anything moved. Don't list header lines one by one.`, 'Updating the job description…');
     await log('Drafted the Role Brief, ICP and job description');
   });
 }
@@ -892,6 +939,7 @@ function jdSections(md) {
 }
 function changesBox() {
   const o = S.docs.original?.md, n = S.docs.jd?.md;
+  if (S.job?.noJd && n) { const notes = (S.job?.docs?.jd?.changes || []).filter(x => x && !/^drafted new/i.test(x)); return `<div class="docfoot"><div class="changes"><b>Drafted new</b><p class="small">There's no original job description to compare against: this one was drafted from the intake and the supporting documents.</p>${notes.length ? `<b>Gaps and facts to confirm</b><ul>${notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></div>`; }
   const c = jdCompleteness();
   if (!o || !n || !c) return '';
   const structured = /^#{2,6}\s/m.test(o);
@@ -1032,9 +1080,10 @@ function paneLoop(p, j, isBusy) {
   bindDocs(p); const m = $('#mk'); if (m) m.onclick = buildLoop;
 }
 function paneJd(p) {
-  p.innerHTML = `<div class="panel"><h2>Updated job description</h2><p>The original job description, kept in full, with only what the intake changed or added, and the standard footer from Company settings. Every change is listed under the draft.</p></div>${docCard('jd', { empty: 'Drafted with the ICP.' })}
-  <div class="doc"><header><h3>Original, for comparison</h3></header><div class="docbody" id="orig"></div></div>`;
-  bindDocs(p); mdInto($('#orig'), S.docs.original?.md || '', true);
+  const nj = !!S.job?.noJd;
+  p.innerHTML = `<div class="panel"><h2>${nj ? 'New job description' : 'Updated job description'}</h2><p>${nj ? 'This role had no job description, so this one is drafted new from the intake and the supporting documents, with the sections below. Sections the sources don\'t cover are left out and listed under the draft as gaps.' : 'The original job description, kept in full, with only what the intake changed or added, and the standard footer from Company settings. Every change is listed under the draft.'}</p></div>${docCard('jd', { empty: 'Drafted with the ICP.' })}
+  ${nj ? `<div class="panel">${secEditor(S.job.jdSections?.length ? S.job.jdSections : stdSections(), 'job')}</div>` : '<div class="doc"><header><h3>Original, for comparison</h3></header><div class="docbody" id="orig"></div></div>'}`;
+  bindDocs(p); if (!nj) mdInto($('#orig'), S.docs.original?.md || '', true); else bindSecEditor('job');
 }
 function paneMarket(p) {
   p.innerHTML = `<div class="panel"><h2>Market map</h2><p>The sourcing plan, built from the approved spec. Target companies are suggestions to verify against partner and customer agreements before sourcing.</p></div>${docCard('sourcing', { empty: 'Drafted when the ICP is approved.' })}`;

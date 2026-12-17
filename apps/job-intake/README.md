@@ -32,7 +32,7 @@ You need a Claude plan that includes artifacts, and a Claude session that can bo
 5. **Fill in Company settings.** Click **Company settings** in the page header and add:
    - your company name and the name of your ATS;
    - the page's own claude.ai link, so "Copy link for the hiring manager" can copy a link to each job;
-   - your leveling scale, pay posting rule, interview plan templates and any attributes every interview loop must cover;
+   - your leveling scale, pay posting rule, interview plan templates, any attributes every interview loop must cover, and the default sections for job descriptions drafted from scratch;
    - your company context (public facts Claude may use), the text your ATS adds around every posting, and the footer added to every job description (benefits, hiring policies, equal opportunity). Have Legal review the footer.
 
    Settings are saved in the page's database, not in this repository, so your company details stay private to your artifact. Anyone who can edit the page can change them.
@@ -60,12 +60,12 @@ Text that still contains `[FILL IN` is treated as empty, so placeholder text nev
 
 ## How it works
 
-1. **Job description in.** From a Google Docs, Drive or Notion link (read with the user's own connector), an uploaded PDF, Word, text or Markdown file, or pasted text. Up to six supporting documents (past search notes, meeting transcripts) can be added too.
+1. **Job description in.** From a Google Docs, Drive or Notion link (read with the user's own connector), an uploaded PDF, Word, text or Markdown file, or pasted text. Up to six supporting documents (past search notes, meeting transcripts) can be added too. No job description yet? Tick **No job description**, give the job title and upload what you have (an intake call transcript, notes). The intake runs on those documents, and a new job description is drafted with the sections you choose: rename, reorder, remove or add them for each job, and redraft any time. The default sections come from Company settings.
 2. **Intake questions.** Claude runs the 18-dimension Job Requirement Analysis and asks only about what the job description and documents leave open.
 3. **Intake gate.** Pay, location, work model, travel, visa sponsorship, ranked must-haves, application window, interview process, level, goals, must-be-elite skills, calibration hires and passes, interview plan, offer bar and kill number. Each item is confirmed or accepted as a gap before the gate locks. Calibration resumes can be uploaded here; they shape the ICP but are never named in it and are never saved to Drive or Notion.
 4. **Spec.** Role brief and ICP rubric. Feedback on the ICP also updates the job description.
 5. **Loop.** Evaluation rubric (1 to 4 scale) and one interview guide per stage.
-6. **Job description.** The original, kept sentence for sentence, with only what the intake corrected or added, plus the footer from Company settings. The app checks every original sentence is still there and lists what changed.
+6. **Job description.** The original, kept sentence for sentence, with only what the intake corrected or added, plus the footer from Company settings. The app checks every original sentence is still there and lists what changed. A new job description (no original) instead lists the gaps and facts to confirm with the hiring manager.
 7. **Market map.** The sourcing plan, with Boolean and X-ray searches, target companies and the kill number.
 8. **Save and post.** Saves each document to a Google Drive folder or a Notion page for the job (saving again updates the same documents), and gives copy-ready interview guides to paste into your ATS.
 
