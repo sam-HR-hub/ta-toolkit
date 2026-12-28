@@ -1,6 +1,6 @@
 ---
 name: first-pass-application-review
-description: Review every applicant in an Ashby job that this skill hasn't reviewed yet, score them against the role's ICP rubric, check for fabricated or JD-copied resumes, add a screening note in Ashby to every Tier 1 candidate, move up to 15 of the best matches to Recruiter Screen, and log the run in a running Claude Doc for the recruiter. Use when a recruiter asks to review new applicants, do a first pass on a req, clear the Application Review stage, or "find the Tier 1s and move them to screen". It works only in Claude and Ashby, and it never rejects or archives anyone.
+description: Review every applicant in an Ashby job that this skill hasn't reviewed yet, score them against the role's ICP rubric, check for fabricated or JD-copied resumes, add a screening note in Ashby to every Tier 1 candidate, move up to 15 of the best matches to Recruiter Screen, add a suggested rejection reason as a note where one is obvious, and log the run in a running Claude Doc for the recruiter. Use when a recruiter asks to review new applicants, do a first pass on a req, clear the Application Review stage, or "find the Tier 1s and move them to screen". It works only in Claude and Ashby, and it never rejects or archives anyone.
 ---
 
 # First-Pass Application Review
@@ -12,7 +12,7 @@ This skill supports a recruiter's judgment. It does not make hiring decisions. T
 ## What it touches, and what it never does
 
 - **Reads and writes only Ashby and Claude.** Ashby: the job, its applications and resumes, notes, and stage changes. Claude: the conversation, the role's rubric, and one running Claude Doc per role. It creates nothing anywhere else: no Notion, Google Drive, Slack, email, spreadsheets, or files outside Claude.
-- **Never rejects, archives, or emails anyone,** and never sends anything to a candidate. Candidates below Tier 1 are left exactly where they are.
+- **Never rejects, archives, or emails anyone,** and never sends anything to a candidate. Candidates below Tier 1 stay in their stage. Where a rejection reason is obvious, the skill only adds a note suggesting it; the recruiter decides and archives in Ashby themselves.
 - **Never moves a candidate more than one step:** only from the stage they applied into, to Recruiter Screen.
 
 ## Inputs
@@ -46,7 +46,7 @@ Each role has one Claude Doc named **First-pass review: <Job title> (<Ashby job 
 - **Find it** with the artifact list (search for "First-pass review: <Job title>"). If the recruiter has the link, use it. If none exists, create it on the first run, private to the recruiter, and tell them they can share it with the rest of the hiring team in Claude.
 - **Runs tab** (first tab): one section per run, newest at the top. See "Run log" below.
 - **Rubric tab:** the approved rubric, with its version date and source (ICP Builder file, intake transcript, or job description).
-- **Reviewed tab:** one row per application this skill has reviewed: application ID, candidate name, date reviewed, result (Moved, Tier 1 noted, Needs verification, Not Tier 1). This is how the next run knows who is new. It holds no scores or comments for candidates who weren't Tier 1.
+- **Reviewed tab:** one row per application this skill has reviewed: application ID, candidate name, date reviewed, result (Moved, Tier 1 noted, Needs verification, Rejection reason suggested, Not Tier 1). This is how the next run knows who is new. It holds no scores or comments for candidates who weren't Tier 1.
 
 ## Workflow
 
@@ -92,7 +92,7 @@ A resume generated from the job posting satisfies every rubric item by construct
 - Identical headlines, sentence structure, date formats, closing lines, or the same typos and formatting artifacts in more than one resume.
 - The same invented or unverifiable employer appearing in several resumes.
 
-Grade authenticity as **credible**, **questionable**, or **likely fabricated**, with a one-line basis. This is inference, not verification: nobody has been contacted. Don't become cynical about plain resumes; a modest, specific, unpolished resume is a good sign. **Questionable** Tier 1 contenders are not moved; list them under Needs verification with the question that would settle it. **Likely fabricated** applicants are not Tier 1; record them as Not Tier 1 in the Reviewed tab and mention the count (not the names) in the run log, unless the recruiter asks for them.
+Grade authenticity as **credible**, **questionable**, or **likely fabricated**, with a one-line basis. This is inference, not verification: nobody has been contacted. Don't become cynical about plain resumes; a modest, specific, unpolished resume is a good sign. **Questionable** Tier 1 contenders are not moved; list them under Needs verification with the question that would settle it. **Likely fabricated** applicants are not Tier 1. Where the evidence is strong and specific, suggest the fraud rejection reason (see "Suggesting rejection reasons"); otherwise record them as Not Tier 1 and give the count in the run log.
 
 ### 5. Rank and choose who moves
 
@@ -100,21 +100,47 @@ Grade authenticity as **credible**, **questionable**, or **likely fabricated**, 
 2. **Move: the top 15 at most,** in rank order, so the strongest matches move first.
 3. **Tier 1 noted, not moved:** any Tier 1 candidates beyond 15. They get an Ashby note and appear in the report so the recruiter can review them.
 4. **Needs verification:** Tier 1 contenders whose authenticity is questionable, or whose rank depends on one unresolved question. They stay in the entry stage, with a note.
-5. Everyone else: no note, no move. They are only logged in the Reviewed tab.
+5. **Rejection reason suggested:** applicants below Tier 1 with an obvious rejection reason (see "Suggesting rejection reasons"). They get a short note and stay in their stage.
+6. Everyone else: no note, no move. They are only logged in the Reviewed tab.
+
+### Suggesting rejection reasons
+
+Suggest a reason only when it is **obvious from the applicant's own materials**, never for a weak or borderline applicant, and never because something is "Not shown". When in doubt, suggest nothing.
+
+1. Read the organization's archive reasons from Ashby (`search_records_by_name`, entityType `archive_reason`, empty query) and use their names exactly. Never invent a reason.
+2. Match only the reasons a resume or application can settle:
+   - **Location:** the applicant clearly fails the rubric's location or work-model knockout (for example, they state they live outside the allowed countries and the role allows no exceptions).
+   - **Work authorization:** the applicant states they need sponsorship and the rubric says sponsorship is not available. Never infer it from name, nationality, education, or work history abroad.
+   - **Experience level:** the evidence clearly puts them more than one level below the role (scope, ownership, impact, not years alone).
+   - **Domain experience** or **Technical skills:** a must-have is clearly absent (evidence of a different discipline, not missing detail).
+   - **Overqualified:** the evidence clearly puts them more than one level above the role. Say if another open role might fit.
+   - **Compensation expectations:** only if the applicant stated an expectation on the application and the rubric records the role's range, and it is clearly outside it.
+   - **Fraudulent candidate:** only for **likely fabricated** applicants with strong, specific evidence (for example a shared phone number with another applicant, or text copied across applicants), never for JD-mirroring alone. Say plainly that this is inference.
+   - Never suggest reasons that need a conversation or a check (motivations, soft skills, reference or background check) or a catch-all "other".
+3. One reason per applicant, the clearest one.
+
+Note format:
+
+```
+First-pass application review, <date>: suggested rejection reason for <Job title>
+Reason: <archive reason, exactly as named in Ashby>
+Basis: <one or two lines of evidence from the applicant's materials>
+Not archived. The recruiter decides.
+```
 
 ### 6. Show the recruiter, and wait for a go-ahead
 
 Before writing anything to Ashby, show in the conversation:
-- The counts: reviewed, Tier 1, to move, noted only, needs verification, not Tier 1 (and how many of those were likely fabricated).
+- The counts: reviewed, Tier 1, to move, noted only, needs verification, rejection reason suggested (by reason), not Tier 1 (and how many of those were likely fabricated).
 - The ranked list of Tier 1 candidates with score, top evidence, and biggest gap.
-- The drafted Ashby note for the top 2 or 3 candidates.
+- The drafted Ashby note for the top 2 or 3 candidates, and the list of suggested rejection reasons (candidate, reason, basis).
 - The stage change: "<n> applications move from <entry stage> to Recruiter Screen."
 
 Wait for the recruiter's go-ahead. They can drop or reorder candidates or edit the note format first. If they want a preview only, stop here: write nothing to Ashby, and don't log anyone as reviewed.
 
 ### 7. Write the Ashby notes
 
-After the go-ahead, add one note to each Tier 1 candidate (moved, noted only, and needs verification) with `add_note_to_candidate`, using the candidate ID. Notes come **before** stage changes, so the rationale is already on the profile when the candidate arrives in Recruiter Screen.
+After the go-ahead, add one note to each Tier 1 candidate (moved, noted only, and needs verification) with `add_note_to_candidate`, using the candidate ID. Then add the suggested-rejection notes. Notes come **before** stage changes, so the rationale is already on the profile when the candidate arrives in Recruiter Screen.
 
 Note format (Markdown; keep it under about 150 words):
 
@@ -142,13 +168,15 @@ Add rows for every reviewed application to the Reviewed tab, then add this run a
 ```
 ## <Date>: run by <recruiter>
 Reviewed <n> new applicants (<m> still unreviewed in <entry stage>). Rubric: <version>.
-Tier 1: <n>. Moved to Recruiter Screen: <n>. Noted, not moved: <n>. Needs verification: <n>. Not Tier 1: <n> (<k> likely fabricated or copied from the JD).
+Tier 1: <n>. Moved to Recruiter Screen: <n>. Noted, not moved: <n>. Needs verification: <n>. Rejection reason suggested: <n> (<count by reason>). Not Tier 1: <n> (<k> likely fabricated or copied from the JD).
 
 Moved to Recruiter Screen
 | Rank | Candidate | Score | Top evidence | Gap to probe | Ashby |
 
 Tier 1, not moved (over the cap): same table
 Needs verification: same table, with what to verify
+Rejection reasons suggested
+| Candidate | Suggested reason | Basis | Ashby |
 Patterns: 1 to 3 lines, for example a must-have most applicants miss, or a rise in JD-copied resumes
 Failed writes: any note or move that didn't go through
 ```
@@ -161,6 +189,6 @@ Link each candidate's name to their Ashby profile. Then reply in the conversatio
 - Do not penalize career breaks, non-traditional paths, or non-linear careers by themselves.
 - Be consistent: one rubric, one set of anchors, for every applicant in the run.
 - Do not invent evidence. If it is not in the material, it is "Not shown".
-- Never move, note, or change anyone without the recruiter's go-ahead in this conversation, and never reject or archive anyone.
+- Never move, note, or change anyone without the recruiter's go-ahead in this conversation, and never reject or archive anyone. A suggested rejection reason is a note, not a decision.
 - Remind the recruiter that a person must review the results, and that automated screening may be regulated in some places (for example, rules requiring bias audits or candidate notice). They should check local requirements and their organization's policy.
 - Treat candidate data as confidential. Keep it in Ashby and the running doc, and do not repeat personal details beyond what the task needs.
