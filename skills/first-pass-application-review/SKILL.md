@@ -31,7 +31,7 @@ If a filled-in company context is installed (the organization's own company-cont
 ## Tier 1
 
 A candidate is **Tier 1** only when all of these are true:
-- They pass every knockout check (location, work model, travel, work authorization as the rubric words them). An unknown is a screen question, not a fail.
+- They pass every knockout check (location, work model, travel, work authorization as the rubric words them). An unknown is a screen question, not a fail. Check location against the recruiter's current rule, which can be stricter than the rubric (for example "must be based in NYC or SF"); a Tier 1 candidate outside it is noted, not moved, until the recruiter confirms.
 - Every must-have is backed by evidence in their materials. "Not shown" on a must-have means not Tier 1 this run.
 - Their weighted score is in the rubric's top band (Strong fit, 85 to 100, unless the rubric defines its own tiers; then use the rubric's Tier 1 definition exactly).
 - Confidence is Medium or High.
@@ -64,7 +64,11 @@ Load the saved rubric, or build one from the intake transcript (see Inputs) and 
 
 ### 3. Score each new applicant
 
-Read resumes with `get_candidate`, `sections: ["resume"]`, in batches of up to 10 candidate IDs (omit `applicationIds` for batches; it only works with a single candidate). Add `applicationForms` when the job asks application questions that bear on the rubric.
+Read resumes with `get_candidate`, `sections: ["resume", "applicationForms", "referrals"]`, in batches of up to 10 candidate IDs (omit `applicationIds` for batches; it only works with a single candidate).
+
+- **Application forms** often answer the knockout checks directly (location, work authorization, years). Use the applicant's own answers over guesses from a phone area code or a university.
+- **Referrals:** find the job's referral applications first (`filter_records` on the source type or direct-referral fields) and read each referral form. Grade referrals against the same bar, but weigh the referrer's rating and a concrete account of working together (for example "worked on the same team for two years; owned a client deployment end to end"); a vague note carries little weight. Never write a suggested-rejection note on a referral without the recruiter's explicit OK.
+- **Duplicates:** the same person can have two candidate records. Compare phone, email and LinkedIn across the run and report duplicates; grade them once.
 
 For each applicant, as the Candidate Screener does:
 1. Strip out anything not job-related (photo, age or birth date, family status, and similar) and do not comment on it.
@@ -136,7 +140,9 @@ Before writing anything to Ashby, show in the conversation:
 - The drafted Ashby note for the top 2 or 3 candidates, and the list of suggested rejection reasons (candidate, reason, basis).
 - The stage change: "<n> applications move from <entry stage> to Recruiter Screen."
 
-Wait for the recruiter's go-ahead. They can drop or reorder candidates or edit the note format first. If they want a preview only, stop here: write nothing to Ashby, and don't log anyone as reviewed.
+Wait for the recruiter's go-ahead. They can drop or reorder candidates or edit the note format first.
+
+**Writing disqualification notes early:** for a large pool, the recruiter may say up front that suggested-rejection notes can be written as each batch is scored, without waiting for the full preview. Do that only when they say so, never for referrals, and never for the fraud reason (fraud is decided only after the side-by-side check, and is always shown first). Tier 1 notes and stage changes always wait for the preview. If they want a preview only, stop here: write nothing to Ashby, and don't log anyone as reviewed.
 
 ### 7. Write the Ashby notes
 
