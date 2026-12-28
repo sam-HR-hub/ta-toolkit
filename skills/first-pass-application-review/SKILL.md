@@ -14,6 +14,7 @@ This skill supports a recruiter's judgment. It does not make hiring decisions. T
 - **Reads and writes only Ashby and Claude.** Ashby: the job, its applications and resumes, notes, and stage changes. Claude: the conversation, the role's rubric, and one running Claude Doc per role. It creates nothing anywhere else: no Notion, Google Drive, Slack, email, spreadsheets, or files outside Claude.
 - **Never rejects, archives, or emails anyone,** and never sends anything to a candidate. Candidates below Tier 1 stay in their stage. Where a rejection reason is obvious, the skill only adds a note suggesting it; the recruiter decides and archives in Ashby themselves.
 - **Never moves a candidate more than one step:** only from the stage they applied into, to Recruiter Screen.
+- **Leaves archived applications alone.** It never reopens, notes, or moves an archived application, even when the candidate looks strong. If one seems worth a look, it can mention it to the recruiter, and that's all.
 
 ## Inputs
 
@@ -67,7 +68,7 @@ Load the saved rubric, or build one from the intake transcript (see Inputs) and 
 Read resumes with `get_candidate`, `sections: ["resume", "applicationForms", "referrals"]`, in batches of up to 10 candidate IDs (omit `applicationIds` for batches; it only works with a single candidate).
 
 - **Application forms** often answer the knockout checks directly (location, work authorization, years). Use the applicant's own answers over guesses from a phone area code or a university.
-- **Referrals:** find the job's referral applications first (`filter_records` on the source type or direct-referral fields) and read each referral form. Grade referrals against the same bar, but weigh the referrer's rating and a concrete account of working together (for example "worked on the same team for two years; owned a client deployment end to end"); a vague note carries little weight. Never write a suggested-rejection note on a referral without the recruiter's explicit OK.
+- **Referrals:** find the job's referral applications first (`filter_records` on the source type or direct-referral fields) and read each referral form. Grade referrals against the same bar, but weigh the referrer's rating and a concrete account of working together (for example "worked on the same team for two years; owned a client deployment end to end"); a vague note carries little weight. Never write a suggested-rejection note on a referral without the recruiter's explicit OK. **Bring every referral to the recruiter's attention** in the preview and the run log, whatever its tier, in its own section: referrer, rating, what the form says, and your read.
 - **Duplicates:** the same person can have two candidate records. Compare phone, email and LinkedIn across the run and report duplicates; grade them once.
 
 For each applicant, as the Candidate Screener does:
@@ -137,6 +138,7 @@ Not archived. The recruiter decides.
 Before writing anything to Ashby, show in the conversation:
 - The counts: reviewed, Tier 1, to move, noted only, needs verification, rejection reason suggested (by reason), not Tier 1 (and how many of those were likely fabricated).
 - The ranked list of Tier 1 candidates with score, top evidence, and biggest gap.
+- Every referral, in its own section, with the referrer's rating and form notes next to your grade.
 - The drafted Ashby note for the top 2 or 3 candidates, and the list of suggested rejection reasons (candidate, reason, basis).
 - The stage change: "<n> applications move from <entry stage> to Recruiter Screen."
 
