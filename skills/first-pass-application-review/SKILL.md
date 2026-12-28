@@ -26,9 +26,12 @@ This skill supports a recruiter's judgment. It does not make hiring decisions. T
 
    A rubric that this skill builds or changes must be **shown to the recruiter and approved before any scoring**. Scoring hundreds of resumes against the wrong bar is the most expensive mistake available. Once approved, save it in the Rubric tab of the running doc, and score every later run against that saved version unless the recruiter updates it.
 3. **The role's review details.** This skill holds nothing about any one role. Get the role-specific details for each run: the rubric or ICP, benchmark profiles (the backgrounds that count), must-haves and knockouts, location and work-model rules, the level, and any calibration notes from earlier runs.
-   - **Run inside a Claude Project for the position:** read the Project's files and instructions first (for example the rubric, intake notes, job description, benchmark profiles, and location rules), and use what is there. Ask only about what is missing or unclear.
-   - **Run anywhere else:** ask the recruiter at the start of each run, in one short message, for these details (or a rubric, intake notes, or job description that holds them), and check them against the saved Rubric tab of the running doc if there is one.
-   - Say which source you used. Anything the recruiter says in the conversation overrides the files.
+   Look first where the information already lives, and only then ask:
+   - **The position's Claude Project**, when the skill runs inside one: its files and instructions (for example the rubric, intake notes, job description, benchmark profiles, and location rules).
+   - **This role's running Claude Doc:** the approved rubric and calibration notes in its Rubric tab, from earlier runs.
+   - **Ashby:** the job description, the intake form linked to the job, and an AI Notetaker transcript of the intake meeting, if there is one.
+   - **The recruiter:** ask, in one short message at the start of the run, only for what none of these hold or what looks out of date. Outside a Project with no earlier runs, that usually means asking for the rubric or intake notes each time.
+   - Say which sources you used. Anything the recruiter says in the conversation overrides them.
 4. **The recruiter's name**, for the run log. Use the name of the person running the skill.
 
 If a filled-in company context is installed (the organization's own company-context skill or plugin), apply its leveling framework, values, and ATS rules. Anything the recruiter says in the conversation overrides it.
