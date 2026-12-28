@@ -21,6 +21,8 @@ Plus **Cross-Role Match**, which works alongside the Candidate Screener. It scor
 
 Plus **Hiring Manager Sync**, which prepares a recruiting scorecard (pipeline by stage, time between stages, late scorecards, feedback quality and calibration signals) and a hiring manager sync agenda for one or more roles. It can set up a day-before prep reminder and a day-after transcript reminder, and keeps a running log of decisions and action items.
 
+Plus **Candidate Insights**, which mines interview and screen conversations for what candidates say excites them, worries them, and competes with the offer, and groups it into themes with anonymized quotes and pitch guidance. Run it for all interviews, a department, a role, a hiring manager, or a stage, over all time or a date range, or set it up as a quarterly report. It works best with an interview-intelligence connector such as Metaview, or with uploaded transcripts and notes, and hands its Pitch Insights to the Job Seller and Outreach Writer.
+
 Plus an optional skill: **Company Context**, a blank template for one organization's standards (see below).
 
 You do not need to name a skill. Describe what you want ("Help me prep for an intake meeting for a Senior Data Engineer") and Claude picks the right one.
@@ -53,12 +55,14 @@ roles/
 └── senior-data-engineer-req123/
     ├── role-brief.md     # saved by Job Requirement Analysis
     ├── icp-rubric.md     # saved by ICP Builder
-    └── interview-kit.md  # saved by Interview Kit
+    ├── interview-kit.md  # saved by Interview Kit
+    └── pitch-insights.md # saved by Candidate Insights (one-role runs)
 ```
 
 - **Claude Code or Cowork:** the skills save these files in your working folder and load them automatically. For example, the Candidate Screener finds the role's `icp-rubric.md` and scores everyone against the same saved version. If a file already exists, Claude shows what changed and asks before replacing it.
 - **Claude.ai chat (no file access):** Claude offers the brief or rubric as a download, or as text to copy. Keep it somewhere shared (a team drive or a Claude Project's files) and upload or paste it when you use the next skill.
 - **Notion or Google Docs:** if you've connected Notion, Google Drive, or Google Docs to Claude, every skill offers to save its output there too (role briefs, rubrics, job ads, sourcing plans, briefings, outreach, interview kits, debrief reports). Claude asks where to save and never shares anything without your go-ahead. Skills can also read a role's brief and rubric back from there when you point to them.
+- Candidate Insights reports for a whole department or the organization are saved in `insights/` (for example `insights/engineering-2026-q4.md`). They hold no candidate names, only themes and anonymized quotes.
 - Interview debriefs are about one candidate, so they are never saved in `roles/`. The Interview Debrief skill offers a private Notion page or Google Doc, or a download, instead.
 - Keep the `roles/` folder somewhere the team can reach, such as a shared drive. It holds no candidate data, but it does hold your organization's role details, so do not put it in the public toolkit.
 
@@ -117,6 +121,7 @@ ta-toolkit/
 │   ├── interview-debrief/SKILL.md
 │   ├── cross-role-match/SKILL.md  # flags candidates who clear another open role's bar
 │   ├── hiring-manager-sync/SKILL.md  # weekly scorecard and HM sync agenda
+│   ├── candidate-insights/SKILL.md   # pitch themes mined from interview conversations
 │   └── company-context/SKILL.md   # blank template, fill in a private copy
 ├── README.md                # this file
 ├── EDITING.md               # how to change or add a skill
