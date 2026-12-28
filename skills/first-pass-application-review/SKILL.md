@@ -38,6 +38,13 @@ A candidate is **Tier 1** only when all of these are true:
 - Confidence is Medium or High.
 - Authenticity is **credible** (see the fabrication check).
 
+**Judge from the role's side.** The question is whether this candidate is a strong match for the job, never whether the job is a strong match for them. A good career that would enjoy this role is not evidence.
+
+**Level calibration** (from recruiter review of earlier runs):
+- Mid-level candidates with credible, concrete work (for example about 4 to 5 years, mostly one long engagement, no on-site evidence, or needing sponsorship where the bar is Senior) are **high Tier 2**, not Tier 1. Note them; the recruiter screens them only if more volume is needed.
+- A path that matches one of the rubric's benchmark profiles counts even when the titles look unusual (for example support, then implementation, then a solutions architect role for large enterprise accounts). Check the benchmark profiles before calling such a candidate a skills mismatch.
+- A unique, directly relevant signal can outweigh a thin record: for example the only applicant who has taken a voice agent built on the company's own product live for paying clients. Say so in the note and leave the call to the recruiter.
+
 Tier 1 should be rare. A run can have zero Tier 1 candidates, and that is a valid, useful result. Never lower the bar to fill the list.
 
 ## Running doc (one per role, in Claude)
@@ -69,6 +76,7 @@ Read resumes with `get_candidate`, `sections: ["resume", "applicationForms", "re
 
 - **Application forms** often answer the knockout checks directly (location, work authorization, years). Use the applicant's own answers over guesses from a phone area code or a university.
 - **Referrals:** find the job's referral applications first (`filter_records` on the source type or direct-referral fields) and read each referral form. Grade referrals against the same bar, but weigh the referrer's rating and a concrete account of working together (for example "worked on the same team for two years; owned a client deployment end to end"); a vague note carries little weight. Never write a suggested-rejection note on a referral without the recruiter's explicit OK. Put the referral details (referrer, type, rating, relationship, the form's notes, whether the referrer's name can be used) in the referral's Ashby note. When a referral is not a match for this role, say so plainly and recommend the open role whose bar they do clear, judged from that role's side as in the cross-role check, or say that none of the open roles fits and why. **Bring every referral to the recruiter's attention** in the preview and the run log, whatever its tier, in its own section: referrer, rating, what the form says, and your read.
+- **Other applications:** add `applicationJobPostings` to the sections and note any other open or recent application at the organization. Mention it in the Ashby note and the preview; it changes what the recruiter does next.
 - **Duplicates:** the same person can have two candidate records. Compare phone, email and LinkedIn across the run and report duplicates; grade them once.
 
 For each applicant, as the Candidate Screener does:
@@ -77,6 +85,14 @@ For each applicant, as the Candidate Screener does:
 3. For each criterion, find the evidence, quote or closely paraphrase it with where it came from ("Resume, current role"), and score 0 to 3 against the rubric's anchors. No evidence is **Not shown**, which is different from **Does not have**.
 4. Compute the weighted score out of 100 with the rubric's formula, check the must-have gates, assign the band and a confidence level.
 5. Run the per-candidate fabrication check (below).
+
+**Known near-misses** that a first pass tends to overrate (an audit of one run kept only 6 of 12 first-pass Tier 1s):
+- Self-applied labels: a "Forward Deployed" heading, headline or section title counts for nothing; read the bullets under it.
+- Platform configuration, widgets or onboarding counted as customer integration or building.
+- Implementation management counted as hands-on building.
+- A solo founder whose users are small businesses on their own platform.
+- One short customer-facing stint inside an otherwise internal career.
+- ERP or CRM customization written up in the target role's vocabulary.
 
 Keep a compact record per applicant (score, band, must-haves met, confidence, authenticity, top evidence, biggest gap). Write the full scorecard only for Tier 1 contenders. Apply the same rubric and anchors to everyone in the run.
 
@@ -97,7 +113,16 @@ A resume generated from the job posting satisfies every rubric item by construct
 - Identical headlines, sentence structure, date formats, closing lines, or the same typos and formatting artifacts in more than one resume.
 - The same invented or unverifiable employer appearing in several resumes.
 
+Patterns seen in earlier runs (signals to look harder, never proof by themselves):
+- Look-alike job-service email domains (for example myjobemails, jobtechsmail, mycvhire, cvejobs) shared by several applicants with the same profile: the target title at a large employer and full-time jobs inside degree dates. Treat them as one resume mill and compare them side by side.
+- firstname.lastnameNNNN@outlook.com style addresses together with the req's exact title as headline and the posting's own domain vocabulary as accomplishments.
+- The same small or unverifiable employer, the same GitHub account, or the same template across "different" applicants.
+
 Grade authenticity as **credible**, **questionable**, or **likely fabricated**, with a one-line basis. This is inference, not verification: nobody has been contacted. Don't become cynical about plain resumes; a modest, specific, unpolished resume is a good sign. **Questionable** Tier 1 contenders are not moved; list them under Needs verification with the question that would settle it. **Likely fabricated** applicants are not Tier 1. Where the evidence is strong and specific, suggest the fraud rejection reason (see "Suggesting rejection reasons"); otherwise record them as Not Tier 1 and give the count in the run log.
+
+### 4b. Audit the contenders before ranking
+
+For a run of more than about 50, re-read every Tier 1 contender and the top of Tier 2 side by side with fresh eyes (a second pass, or a separate helper if the recruiter allows helpers), against the near-miss list and the level calibration above. Expect the first pass to overrate. Also re-check every suggested-rejection reason given to someone with a strong match signal, so a likely Tier 1 never gets a rejection note.
 
 ### 5. Rank and choose who moves
 
@@ -154,7 +179,7 @@ Before writing anything to Ashby, show in the conversation:
 
 Wait for the recruiter's go-ahead. They can drop or reorder candidates or edit the note format first.
 
-**Writing disqualification notes early:** for a large pool, the recruiter may say up front that suggested-rejection notes can be written as each batch is scored, without waiting for the full preview. Do that only when they say so, never for referrals, and never for the fraud reason (fraud is decided only after the side-by-side check, and is always shown first). Tier 1 notes and stage changes always wait for the preview. If they want a preview only, stop here: write nothing to Ashby, and don't log anyone as reviewed.
+**Writing disqualification notes early:** for a large pool, the recruiter may say up front that suggested-rejection notes can be written as each batch is scored, without waiting for the full preview. Do that only when they say so, never for referrals, never for anyone the first pass scored near the Tier 1 or Tier 2 line (hold those for the audit), and never for the fraud reason (fraud is decided only after the side-by-side check, and is always shown first). Tier 1 notes and stage changes always wait for the preview. If they want a preview only, stop here: write nothing to Ashby, and don't log anyone as reviewed.
 
 ### 7. Write the Ashby notes
 
@@ -171,11 +196,15 @@ Screen question: <one question that would settle that gap>
 Status: <Moved to Recruiter Screen / Tier 1, not moved (over the cap of 15) / Needs verification: <what to verify>>
 ```
 
-Ashby notes are visible to the whole hiring team, and the candidate may one day request their data. Keep notes factual, job-related, and free of anything about protected characteristics. A note is an assessment, not a hiring decision; never state or imply a verdict.
+Ashby notes are visible to the whole hiring team, and the candidate may one day request their data. Keep notes factual, job-related, and free of anything about protected characteristics. A note is an assessment, not a hiring decision; never state or imply a verdict. Refer to candidates and referrers by name or as "they", never with a gendered pronoun guessed from a name. Add a **Location** line and, for referrals, the referral details.
+
+**Correcting a note:** if the recruiter says a note is wrong, reply to it (`add_note_to_candidate` with `replyToNoteId`) with the correction and what to disregard. Never write a second, conflicting note without pointing at the first.
+
+Tier 2 and strong-below-level candidates get the same note shape, headed with their band and "not moved", so the recruiter's own review has the evidence in front of them.
 
 ### 8. Move the shortlist to Recruiter Screen
 
-Move each application in the Move group, in rank order, with `change_application_stage` (application ID, not candidate ID). Take the Recruiter Screen stage ID from the application's own interview plan (`get_interview_plan` with the application ID) if the job's plan could differ. Tell the recruiter the stages it is moving from and to.
+Move each application in the Move group, in rank order, with `change_application_stage` (application ID, not candidate ID). Take the Recruiter Screen stage ID from the application's own interview plan (`get_interview_plan` with the application ID) if the job's plan could differ. Tell the recruiter the stages it is moving from and to. A Tier 1 candidate outside the recruiter's required cities moves only when the recruiter says so; their note then says to confirm relocation or commute in the screen.
 
 If a note or a move fails, say which one, continue with the rest, and record it in the run log. An accurately described partial run is fine; a silently incomplete one is not.
 
