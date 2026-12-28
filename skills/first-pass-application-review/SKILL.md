@@ -173,7 +173,7 @@ Not archived. The recruiter decides.
 
 Before writing anything to Ashby, show in the conversation:
 - The counts: reviewed, Tier 1, to move, noted only, needs verification, rejection reason suggested (by reason), not Tier 1 (and how many of those were likely fabricated).
-- The ranked list of Tier 1 candidates with score, top evidence, and biggest gap.
+- The ranked list of Tier 1 candidates with score, visa sponsorship answer, location, top evidence, and biggest gap. Flag anyone who requires sponsorship.
 - Every referral, in its own section, with the referrer's rating and form notes next to your grade. For referrals that aren't a match, the role you'd recommend instead, if any.
 - Cross-role flags: candidate, other role, flag type, must-haves met.
 - The drafted Ashby note for the top 2 or 3 candidates, and the list of suggested rejection reasons (candidate, reason, basis).
@@ -191,6 +191,8 @@ Note format (Markdown; keep it under about 150 words):
 
 ```
 First-pass application review, <date>: Tier 1, rank <n> of <m> for <Job title>
+Visa sponsorship: <Requires sponsorship / No sponsorship needed / Not answered on the form>
+Location: <from the application form or resume>
 Score: <x>/100 (<band>), confidence <High/Medium>. Must-haves: <n> of <n> evidenced.
 Evidence: <2 to 3 short, specific points with where they came from>
 Gap to probe: <the single biggest open question>
@@ -198,7 +200,7 @@ Screen question: <one question that would settle that gap>
 Status: <Moved to Recruiter Screen / Tier 1, not moved (over the cap of 15) / Needs verification: <what to verify>>
 ```
 
-Ashby notes are visible to the whole hiring team, and the candidate may one day request their data. Keep notes factual, job-related, and free of anything about protected characteristics. A note is an assessment, not a hiring decision; never state or imply a verdict. Refer to candidates and referrers by name or as "they", never with a gendered pronoun guessed from a name. Add a **Location** line, a **Visa sponsorship** line taken from the application form (Requires sponsorship / No sponsorship needed / Not answered on the form), and, for referrals, the referral details.
+Ashby notes are visible to the whole hiring team, and the candidate may one day request their data. Keep notes factual, job-related, and free of anything about protected characteristics. A note is an assessment, not a hiring decision; never state or imply a verdict. Refer to candidates and referrers by name or as "they", never with a gendered pronoun guessed from a name. Put the **Visa sponsorship** line (from the application form: Requires sponsorship / No sponsorship needed / Not answered on the form) and the **Location** line right under the heading of every note, Tier 1, Tier 2 and below-level alike, because most roles can't offer sponsorship and the recruiter needs it at a glance. For referrals, add the referral details.
 
 **Correcting a note:** if the recruiter says a note is wrong, reply to it (`add_note_to_candidate` with `replyToNoteId`) with the correction and what to disregard. Never write a second, conflicting note without pointing at the first.
 
@@ -220,7 +222,7 @@ Reviewed <n> new applicants (<m> still unreviewed in <entry stage>). Rubric: <ve
 Tier 1: <n>. Moved to Recruiter Screen: <n>. Noted, not moved: <n>. Needs verification: <n>. Rejection reason suggested: <n> (<count by reason>). Not Tier 1: <n> (<k> likely fabricated or copied from the JD).
 
 Moved to Recruiter Screen
-| Rank | Candidate | Score | Top evidence | Gap to probe | Ashby |
+| Rank | Candidate | Score | Visa sponsorship | Location | Top evidence | Gap to probe | Ashby |
 
 Tier 1, not moved (over the cap): same table
 Needs verification: same table, with what to verify

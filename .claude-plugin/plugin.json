@@ -1,6 +1,6 @@
 {
   "name": "ta-toolkit",
-  "version": "0.11.2",
+  "version": "0.11.3",
   "description": "A generic talent acquisition toolkit: role intake, gated intake, ideal candidate profile rubric, job selling, sourcing strategy, candidate screening, first-pass application review in Ashby, cross-role matching, outreach writing, interview kits, interview debriefs, hiring manager sync prep, and candidate insights mined from interview conversations.",
   "author": {
     "name": "TA Toolkit maintainers"
