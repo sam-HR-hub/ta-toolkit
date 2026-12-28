@@ -50,6 +50,8 @@ Structure:
 
 Use plain language, second person ("you"), short paragraphs, and active voice. Keep it under 600 words unless asked otherwise.
 
+**Updating an existing job description instead of writing a new ad.** When the organization asks for an update (for example through the gated-intake JD gate), keep the original's sections, names, order and wording (an enhancement, never a rewrite), and add only the selling elements above that are missing: the hook under the header, goals laid out as 30, 60 and 90 days plus a "beyond day 90" line, a realistic job preview (time split, schedule, travel, team and its size), which backgrounds count, the apply-anyway and accommodation lines, and how the hiring process works. List every original sentence you changed or removed. The 600-word limit does not apply to an update.
+
 ## Step 4: Outreach hooks
 
 Write 5 to 8 one-line hooks, each tied to a different selling point and tagged with who it suits best. For example:

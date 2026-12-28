@@ -69,6 +69,15 @@ Share only what your organization allows recruiters to use. Note which ranges ma
 - How our job ads and outreach should sound: [FILL IN]
 - Words or phrases to use or avoid: [FILL IN]
 - Standard job ad sections, equal opportunity statement, and accommodation statement (approved wording): [FILL IN]
+- Standard job description template, if every JD should look the same in the ATS: header fields (for example title, location, employment type, work model, travel, department, team, reports to, level, visa sponsorship, number of openings, target hire date), section names in order (for example The Opportunity, What You'll Do, You'll Love This Role If You, What We Look For, It'd Be Great If You Had, Your First 90 Days), formatting rules, whether pay goes in the JD or is added in the ATS at posting, and the exact text the ATS adds before and after every posting (company overview, values, notices, EEO), so the JD doesn't repeat it: [FILL IN]
+- Standard JD footer, the same on every posting (approved wording, reviewed by Legal): [FILL IN]
+  - Benefits summary: [FILL IN]
+  - Accommodation statement and contact: [FILL IN]
+  - Fair chance statement, if you run background checks (for example California Fair Chance Act, San Francisco and Los Angeles County ordinances; some require role-specific wording): [FILL IN]
+  - E-Verify participation notice and links to the Participation and Right to Work posters, if you use E-Verify: [FILL IN]
+  - Applicant privacy notice link (for example for California applicants): [FILL IN]
+  - Application window line wording, for "ongoing basis" and for a close date (the date comes from the intake gate; some states require it, for example Colorado, including remote roles): [FILL IN]
+  - Equal opportunity statement (last): [FILL IN]
 
 ## 8. Sourcing preferences
 - Preferred channels, job boards, communities, and partners: [FILL IN]
