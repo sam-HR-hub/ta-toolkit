@@ -68,7 +68,7 @@ Load the saved rubric, or build one from the intake transcript (see Inputs) and 
 Read resumes with `get_candidate`, `sections: ["resume", "applicationForms", "referrals"]`, in batches of up to 10 candidate IDs (omit `applicationIds` for batches; it only works with a single candidate).
 
 - **Application forms** often answer the knockout checks directly (location, work authorization, years). Use the applicant's own answers over guesses from a phone area code or a university.
-- **Referrals:** find the job's referral applications first (`filter_records` on the source type or direct-referral fields) and read each referral form. Grade referrals against the same bar, but weigh the referrer's rating and a concrete account of working together (for example "worked on the same team for two years; owned a client deployment end to end"); a vague note carries little weight. Never write a suggested-rejection note on a referral without the recruiter's explicit OK. **Bring every referral to the recruiter's attention** in the preview and the run log, whatever its tier, in its own section: referrer, rating, what the form says, and your read.
+- **Referrals:** find the job's referral applications first (`filter_records` on the source type or direct-referral fields) and read each referral form. Grade referrals against the same bar, but weigh the referrer's rating and a concrete account of working together (for example "worked on the same team for two years; owned a client deployment end to end"); a vague note carries little weight. Never write a suggested-rejection note on a referral without the recruiter's explicit OK. Put the referral details (referrer, type, rating, relationship, the form's notes, whether the referrer's name can be used) in the referral's Ashby note. When a referral is not a match for this role, say so plainly and recommend the open role whose bar they do clear, judged from that role's side as in the cross-role check, or say that none of the open roles fits and why. **Bring every referral to the recruiter's attention** in the preview and the run log, whatever its tier, in its own section: referrer, rating, what the form says, and your read.
 - **Duplicates:** the same person can have two candidate records. Compare phone, email and LinkedIn across the run and report duplicates; grade them once.
 
 For each applicant, as the Candidate Screener does:
@@ -108,6 +108,15 @@ Grade authenticity as **credible**, **questionable**, or **likely fabricated**, 
 5. **Rejection reason suggested:** applicants below Tier 1 with an obvious rejection reason (see "Suggesting rejection reasons"). They get a short note and stay in their stage.
 6. Everyone else: no note, no move. They are only logged in the Reviewed tab.
 
+### Check other open roles (cross-role match)
+
+After ranking, run the `cross-role-match` skill on Tier 1, Tier 2 (if the rubric has one), strong-below-level candidates and every referral. Everyone else is skipped, because a weak applicant for this role is rarely a strong one for another.
+
+- Build the open-roles index once per run: open jobs from Ashby (`filter_records`, objectType `job`, status Open), minus this job, then the job posting text for the roles in a related function. Note which postings are drafts.
+- **Judge from the other role's side.** The question is whether that role's hiring manager would be glad to get this resume because the candidate clearly meets that role's own must-haves at its level, never which role suits the candidate. Keyword overlap or a nearby title is not a match. When unsure, don't flag. Most candidates get no flag.
+- Check the candidate's other applications first; don't flag a role they already applied to or were recently declined for.
+- A flag goes in the preview, and after the go-ahead into its own Ashby note: `Cross-role check, <date>: may also fit <Job title> (<flag type>)`, with that role's must-haves met, one risk, and "Not added to that job. For the recruiter to raise with that role's recruiter." Never add the candidate to another job, and never move or archive the home-role application because of a flag.
+
 ### Suggesting rejection reasons
 
 Suggest a reason only when it is **obvious from the applicant's own materials**, never for a weak or borderline applicant, and never because something is "Not shown". When in doubt, suggest nothing.
@@ -138,7 +147,8 @@ Not archived. The recruiter decides.
 Before writing anything to Ashby, show in the conversation:
 - The counts: reviewed, Tier 1, to move, noted only, needs verification, rejection reason suggested (by reason), not Tier 1 (and how many of those were likely fabricated).
 - The ranked list of Tier 1 candidates with score, top evidence, and biggest gap.
-- Every referral, in its own section, with the referrer's rating and form notes next to your grade.
+- Every referral, in its own section, with the referrer's rating and form notes next to your grade. For referrals that aren't a match, the role you'd recommend instead, if any.
+- Cross-role flags: candidate, other role, flag type, must-haves met.
 - The drafted Ashby note for the top 2 or 3 candidates, and the list of suggested rejection reasons (candidate, reason, basis).
 - The stage change: "<n> applications move from <entry stage> to Recruiter Screen."
 
