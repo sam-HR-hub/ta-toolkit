@@ -25,6 +25,8 @@ Plus **Hiring Manager Sync**, which prepares a recruiting scorecard (pipeline by
 
 Plus **Candidate Insights**, which mines interview and screen conversations for what candidates say excites them, worries them, and competes with the offer, and groups it into themes with anonymized quotes and pitch guidance. Run it for all interviews, a department, a role, a hiring manager, or a stage, over all time or a date range, or set it up as a quarterly report. It works best with an interview-intelligence connector such as Metaview, or with uploaded transcripts and notes, and hands its Pitch Insights to the Job Seller and Outreach Writer.
 
+Plus **First-Pass Application Review**, which does the last part of the review step in Ashby. It scores every applicant it hasn't reviewed yet against the role's ICP rubric (or one built from the intake transcript), checks for fabricated or JD-copied resumes, adds a screening note to each Tier 1 candidate, moves up to 15 of the best matches to Recruiter Screen after the recruiter approves, and logs each run in a running Claude Doc for the role. It works only in Claude and Ashby, and never rejects or archives anyone.
+
 Plus an optional skill: **Company Context**, a blank template for one organization's standards (see below).
 
 You do not need to name a skill. Describe what you want ("Help me prep for an intake meeting for a Senior Data Engineer") and Claude picks the right one.
@@ -127,6 +129,7 @@ ta-toolkit/
 │   ├── interview-kit/SKILL.md
 │   ├── interview-debrief/SKILL.md
 │   ├── cross-role-match/SKILL.md  # flags candidates who clear another open role's bar
+│   ├── first-pass-application-review/SKILL.md  # Ashby: note Tier 1s, move top 15 to Recruiter Screen
 │   ├── hiring-manager-sync/SKILL.md  # weekly scorecard and HM sync agenda
 │   ├── candidate-insights/SKILL.md   # pitch themes mined from interview conversations
 │   └── company-context/SKILL.md   # blank template, fill in a private copy
