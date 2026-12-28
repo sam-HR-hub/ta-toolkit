@@ -9,7 +9,7 @@ Help recruiters sell a role honestly. Find the real reasons a strong candidate w
 
 ## Inputs
 
-Any of: a job description, a Role Brief, notes about the team or product, the hiring manager's pitch, or public information about the employer the user shares. If the material is thin, ask up to 3 questions, such as:
+Any of: a job description, a Role Brief, Pitch Insights from the Candidate Insights skill (what candidates say attracts and worries them), notes about the team or product, the hiring manager's pitch, or public information about the employer the user shares. If the material is thin, ask up to 3 questions, such as:
 - What will this person build, fix, or own that they could not elsewhere?
 - What is the team like, and who would they learn from?
 - What has changed recently (funding, growth, new product, new leader) that makes now a good time?
@@ -71,8 +71,9 @@ These feed the Outreach Writer skill.
 **Where role files live.** Every role gets its own folder, `roles/<job-slug>/`, in the user's working folder. The job slug is the job title in lowercase with hyphens, plus the requisition ID if there is one (for example `roles/senior-data-engineer-req123/`). Inside it:
 - `role-brief.md`: from Job Requirement Analysis
 - `icp-rubric.md`: from ICP Builder
+- `pitch-insights.md`: from Candidate Insights
 
-**Finding a role's files.** At the start, check for the role's `role-brief.md` (its selling points feed this skill): look for `roles/` in the user's working folder.
+**Finding a role's files.** At the start, check for the role's `role-brief.md` (its selling points feed this skill) and `pitch-insights.md` (rank selling points by what candidates actually respond to, and answer their top concerns in the ad): look for `roles/` in the user's working folder.
 - If the user names a role, open the matching folder. If several folders could match, list them and ask which one.
 - If there is no `roles/` folder, or you cannot read files in this environment (for example a chat without file access), ask the user to paste or upload the file, or continue from what they give you.
 - If the user keeps role files in Notion or Google Docs and a connector is available, read them from there when the user points to them.
