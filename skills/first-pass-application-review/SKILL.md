@@ -43,6 +43,8 @@ A candidate is **Tier 1** only when all of these are true:
 **Level calibration** (from recruiter review of earlier runs):
 - Mid-level candidates with credible, concrete work (for example about 4 to 5 years, mostly one long engagement, no on-site evidence, or needing sponsorship where the bar is Senior) are **high Tier 2**, not Tier 1. Note them; the recruiter screens them only if more volume is needed.
 - A path that matches one of the rubric's benchmark profiles counts even when the titles look unusual (for example support, then implementation, then a solutions architect role for large enterprise accounts). Check the benchmark profiles before calling such a candidate a skills mismatch.
+- **Years mean full-time work**, counted as the rubric says (usually after the degree, or since full-time work began when there is no degree). Never count only the years spent in an engineering title: a support or customer-success leader who built automations for years is not "1.8 years" because their founder role started recently.
+- **Before calling a non-traditional path Not a fit, compare it with every benchmark profile in the rubric.** Support or escalation leads who built the fixes, implementation people who became builders, and founders who build for paying clients are the paths the rubric names on purpose.
 - A unique, directly relevant signal can outweigh a thin record: for example the only applicant who has taken a voice agent built on the company's own product live for paying clients. Say so in the note and leave the call to the recruiter.
 
 Tier 1 should be rare. A run can have zero Tier 1 candidates, and that is a valid, useful result. Never lower the bar to fill the list.
@@ -122,7 +124,7 @@ Grade authenticity as **credible**, **questionable**, or **likely fabricated**, 
 
 ### 4b. Audit the contenders before ranking
 
-For a run of more than about 50, re-read every Tier 1 contender and the top of Tier 2 side by side with fresh eyes (a second pass, or a separate helper if the recruiter allows helpers), against the near-miss list and the level calibration above. Expect the first pass to overrate. Also re-check every suggested-rejection reason given to someone with a strong match signal, so a likely Tier 1 never gets a rejection note.
+For a run of more than about 50, re-read every Tier 1 contender, the top of Tier 2, and **every Not a fit who got neither a suggested rejection reason nor a note** (especially any the first pass called borderline) side by side with fresh eyes (a second pass, or a separate helper if the recruiter allows helpers), against the near-miss list and the level calibration above. Expect the first pass to overrate. Also re-check every suggested-rejection reason given to someone with a strong match signal, so a likely Tier 1 never gets a rejection note.
 
 ### 5. Rank and choose who moves
 
@@ -131,7 +133,7 @@ For a run of more than about 50, re-read every Tier 1 contender and the top of T
 3. **Tier 1 noted, not moved:** any Tier 1 candidates beyond 15. They get an Ashby note and appear in the report so the recruiter can review them.
 4. **Needs verification:** Tier 1 contenders whose authenticity is questionable, or whose rank depends on one unresolved question. They stay in the entry stage, with a note.
 5. **Rejection reason suggested:** applicants below Tier 1 with an obvious rejection reason (see "Suggesting rejection reasons"). They get a short note and stay in their stage.
-6. Everyone else: no note, no move. They are only logged in the Reviewed tab.
+6. Everyone else: no note, no move. They are logged in the Reviewed tab, and the run log lists anyone the first pass called borderline, so no one drops out of sight without a reason.
 
 ### Check other open roles (cross-role match)
 
