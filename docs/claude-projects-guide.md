@@ -270,7 +270,7 @@ Separate Projects per skill are great for testing and training. For day-to-day r
 **Instructions to paste:**
 ```
 This Project is for one open role: [job title, team, location].
-Use the TA Toolkit skills in order as the work needs them: job-requirement-analysis, icp-builder, job-seller, sourcing-strategy, candidate-screener, outreach-writer, interview-kit, interview-debrief. Use candidate-insights to see what candidates for this role say attracts and worries them, and feed it into job-seller and outreach-writer. When screening, also use cross-role-match to check whether a candidate clearly clears the bar for another open role. If a skill isn't available, follow its SKILL.md in this Project's files.
+Use the TA Toolkit skills in order as the work needs them: job-requirement-analysis, icp-builder, job-seller, sourcing-strategy, candidate-screener, outreach-writer, interview-kit, interview-debrief. Use candidate-insights to see what candidates for this role say attracts and worries them, and feed it into job-seller and outreach-writer. To clear new applicants in Ashby, use first-pass-application-review. When screening, also use cross-role-match to check whether a candidate clearly clears the bar for another open role. If a skill isn't available, follow its SKILL.md in this Project's files.
 If a company context file is in this Project, apply it to every step.
 Always use the latest role-brief.md and icp-rubric.md in this Project's files, and tell me which version you used. When you produce a new Role Brief or rubric, give it to me as a file so I can replace the old one here.
 Candidate scoring supports my judgment; it never decides. Follow the fair-hiring guardrails in each skill.
