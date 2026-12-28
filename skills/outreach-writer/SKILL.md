@@ -9,7 +9,7 @@ Write short, personal outreach that gets replies. Uses the role's selling points
 
 ## Inputs
 
-1. **The role**: a Role Brief, a job ad, or the Job Seller hooks. At minimum: title, one or two selling points, location or work model, and pay range if it can be shared.
+1. **The role**: a Role Brief, a job ad, or the Job Seller hooks. If Pitch Insights from the Candidate Insights skill are available, lead with the motivators candidates mention most and use their words. At minimum: title, one or two selling points, location or work model, and pay range if it can be shared.
 2. **The candidate** (for personalized messages): profile highlights, recent work, posts, projects, or talks. If no candidate details are given, write a template with clearly marked `[personalization]` slots.
 3. **Channel(s)**: LinkedIn (connection note or InMail), email, X, or all.
 4. **Sender voice**: recruiter or hiring manager, and tone (warm, direct, casual, formal). Default: warm and direct, from the recruiter.
@@ -67,8 +67,9 @@ For each candidate or template:
 **Where role files live.** Every role gets its own folder, `roles/<job-slug>/`, in the user's working folder. The job slug is the job title in lowercase with hyphens, plus the requisition ID if there is one (for example `roles/senior-data-engineer-req123/`). Inside it:
 - `role-brief.md`: from Job Requirement Analysis
 - `icp-rubric.md`: from ICP Builder
+- `pitch-insights.md`: from Candidate Insights
 
-**Finding a role's files.** At the start, check for the role's `role-brief.md` for selling points, location, and pay range: look for `roles/` in the user's working folder.
+**Finding a role's files.** At the start, check for the role's `role-brief.md` for selling points, location, and pay range, and `pitch-insights.md` for what candidates respond to: look for `roles/` in the user's working folder.
 - If the user names a role, open the matching folder. If several folders could match, list them and ask which one.
 - If there is no `roles/` folder, or you cannot read files in this environment (for example a chat without file access), ask the user to paste or upload the file, or continue from what they give you.
 - If the user keeps role files in Notion or Google Docs and a connector is available, read them from there when the user points to them.

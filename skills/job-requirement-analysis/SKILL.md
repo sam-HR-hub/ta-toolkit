@@ -9,7 +9,7 @@ Turn a job description, intake notes, or a conversation with the recruiter into 
 
 ## What to ask for
 
-Start with whatever the user has: a job description, a req, intake call notes, a transcript, or just a title and a few sentences. Do not ask for everything up front. Fill in what you can from the material, then ask only about the gaps that matter most (at most 5 questions per round).
+Start with whatever the user has: a job description, a req, intake call notes, a transcript, or just a title and a few sentences. Do not ask for everything up front. Fill in what you can from the material, then ask only about the gaps that matter most (at most 5 questions per round). Each question asks about one thing only (for example, who the role reports to and the 30/60/90-day goals are two questions, never one). Never ask the same thing twice: if a topic is already answered, or is covered by another step such as a Gated Intake gate, reuse that answer instead of asking again.
 
 ## The 18 dimensions
 

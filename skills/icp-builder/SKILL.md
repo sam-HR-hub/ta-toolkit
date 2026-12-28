@@ -23,7 +23,8 @@ Turn a job description or a Role Brief (from the Job Requirement Analysis skill)
 3. **Assign weights.** Weights across Important and Nice-to-have add up to 100. Must-haves are pass / fail gates and also carry points so strong evidence is rewarded. A typical split is Must-have 40, Important 45, Nice-to-have 15. Adjust if the user asks.
 4. **Write scoring anchors.** For each criterion, describe what a 0, 1, 2, and 3 look like, so two recruiters would score the same candidate the same way.
 5. **List evidence signals.** For each criterion, note where proof would show up (job titles, project descriptions, portfolio, certifications, publications, open-source work) and what keywords suggest it.
-6. **Sanity check.** Flag criteria that are vague, overlap, use years of experience as a stand-in for skill, or could screen people out for reasons that are not job-related.
+6. **Add knockout checks for logistics.** Location (where the person may live, time zones or overlap hours, work model), travel (percentage and kind), and visa sponsorship (available, not available, or the exception path) are pass / fail checks, not scored criteria. Take them from the Role Brief or the intake gate, word them exactly as confirmed there, and mark any that are not confirmed as **Unconfirmed: ask the hiring manager**. They screen on what the job requires, never on nationality, citizenship beyond the legal requirement, or where someone is from.
+7. **Sanity check.** Flag criteria that are vague, overlap, use years of experience as a stand-in for skill, or could screen people out for reasons that are not job-related.
 
 ## Output format
 
@@ -33,6 +34,13 @@ Version: <date> | Based on: <Role Brief / job description>
 
 ## Scoring scale
 0 = no evidence | 1 = some or indirect evidence | 2 = clear evidence | 3 = strong, repeated, or exceptional evidence
+
+## Knockout checks (pass / fail, not scored)
+| Check | Requirement | Source |
+|-------|-------------|--------|
+| Location | <where the person must live, time zones, work model> | <Role Brief / intake gate> |
+| Travel | <percentage and kind> | ... |
+| Visa sponsorship | <available / not available / exception path> | ... |
 
 ## Must-have (gates, total weight: 40)
 | ID | Criterion | Weight | 0 | 1 | 2 | 3 | Evidence signals |
@@ -50,6 +58,7 @@ Version: <date> | Based on: <Role Brief / job description>
 ## How to compute a score
 Weighted score = sum of (criterion score / 3 x weight). Maximum 100.
 Any Must-have scored 0 = "Does not meet requirements", regardless of total.
+A failed knockout check = "Does not meet requirements" before scoring. An unknown (for example sponsorship need not stated) is a question for the screen, not a fail.
 
 ## Fit bands
 85 to 100: Strong fit | 70 to 84: Good fit | 55 to 69: Possible fit, needs a closer look | below 55: Not a fit for this role

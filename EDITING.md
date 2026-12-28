@@ -26,6 +26,7 @@ description: One or two sentences on what the skill does and when to use it.
 | Change the follow-up cadence | Edit the "Follow-up sequence" table in `skills/outreach-writer/SKILL.md`. |
 | Change the interview guide layout or the "Don't ask" list | Edit the "Output format" and "Guardrails" sections in `skills/interview-kit/SKILL.md`. |
 | Change the debrief checks, the composite score, or the report layout | Edit the "How to prepare the debrief" and "Output format" sections in `skills/interview-debrief/SKILL.md`. It uses the rubric's weights and formula from `skills/icp-builder/SKILL.md`, so keep them in step. |
+| Change what Candidate Insights extracts, its default period, or the small-sample limits | Edit Step 3 (data points), Step 1 (default period), and Step 4 (small numbers) in `skills/candidate-insights/SKILL.md`. If you rename the "Pitch Insights" block, update `skills/job-seller/SKILL.md` and `skills/outreach-writer/SKILL.md` too. |
 | Add a sourcing channel | Add a line to the "Channel checklist" in `skills/sourcing-strategy/SKILL.md`. |
 | Add your own organization's details | Fill in a private copy of `skills/company-context/SKILL.md` (see the README). Keep the shared toolkit generic. |
 | Change where role files are saved, or their names | Edit the "Role files (saving and loading)" section in each skill, and keep the folder and file names the same in all of them. |
