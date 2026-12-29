@@ -25,14 +25,21 @@ This skill supports a recruiter's judgment. It does not make hiring decisions. T
    - If there is neither, offer to build a rubric from the job description with the ICP Builder, and say a rubric built without the hiring manager is weaker.
 
    A rubric that this skill builds or changes must be **shown to the recruiter and approved before any scoring**. Scoring hundreds of resumes against the wrong bar is the most expensive mistake available. Once approved, save it in the Rubric tab of the running doc, and score every later run against that saved version unless the recruiter updates it.
-3. **The recruiter's name**, for the run log. Use the name of the person running the skill.
+3. **The role's review details.** This skill holds nothing about any one role. Get the role-specific details for each run: the rubric or ICP, benchmark profiles (the backgrounds that count), must-haves and knockouts, location and work-model rules, the level, and any calibration notes from earlier runs.
+   Look first where the information already lives, and only then ask:
+   - **The position's Claude Project**, when the skill runs inside one: its files and instructions (for example the rubric, intake notes, job description, benchmark profiles, and location rules).
+   - **This role's running Claude Doc:** the approved rubric and calibration notes in its Rubric tab, from earlier runs.
+   - **Ashby:** the job description, the intake form linked to the job, and an AI Notetaker transcript of the intake meeting, if there is one.
+   - **The recruiter:** ask, in one short message at the start of the run, only for what none of these hold or what looks out of date. Outside a Project with no earlier runs, that usually means asking for the rubric or intake notes each time.
+   - Say which sources you used. Anything the recruiter says in the conversation overrides them.
+4. **The recruiter's name**, for the run log. Use the name of the person running the skill.
 
 If a filled-in company context is installed (the organization's own company-context skill or plugin), apply its leveling framework, values, and ATS rules. Anything the recruiter says in the conversation overrides it.
 
 ## Tier 1
 
 A candidate is **Tier 1** only when all of these are true:
-- They pass every knockout check (location, work model, travel, work authorization as the rubric words them). An unknown is a screen question, not a fail. Check location against the recruiter's current rule, which can be stricter than the rubric (for example "must be based in NYC or SF"); a Tier 1 candidate outside it is noted, not moved, until the recruiter confirms.
+- They pass every knockout check (location, work model, travel, work authorization as the rubric words them). An unknown is a screen question, not a fail. Check location against the recruiter's current rule, which can be stricter than the rubric (for example "must be based in one of two named cities"); a Tier 1 candidate outside it is noted, not moved, until the recruiter confirms.
 - Every must-have is backed by evidence in their materials. "Not shown" on a must-have means not Tier 1 this run.
 - Their weighted score is in the rubric's top band (Strong fit, 85 to 100, unless the rubric defines its own tiers; then use the rubric's Tier 1 definition exactly).
 - Confidence is Medium or High.
@@ -40,12 +47,13 @@ A candidate is **Tier 1** only when all of these are true:
 
 **Judge from the role's side.** The question is whether this candidate is a strong match for the job, never whether the job is a strong match for them. A good career that would enjoy this role is not evidence.
 
-**Level calibration** (from recruiter review of earlier runs):
-- Mid-level candidates with credible, concrete work (for example about 4 to 5 years, mostly one long engagement, no on-site evidence, or needing sponsorship where the bar is Senior) are **high Tier 2**, not Tier 1. Note them; the recruiter screens them only if more volume is needed.
-- A path that matches one of the rubric's benchmark profiles counts even when the titles look unusual (for example support, then implementation, then a solutions architect role for large enterprise accounts). Check the benchmark profiles before calling such a candidate a skills mismatch.
-- **Years mean full-time work**, counted as the rubric says (usually after the degree, or since full-time work began when there is no degree). Never count only the years spent in an engineering title: a support or customer-success leader who built automations for years is not "1.8 years" because their founder role started recently.
-- **Before calling a non-traditional path Not a fit, compare it with every benchmark profile in the rubric.** Support or escalation leads who built the fixes, implementation people who became builders, and founders who build for paying clients are the paths the rubric names on purpose.
-- A unique, directly relevant signal can outweigh a thin record: for example the only applicant who has taken a voice agent built on the company's own product live for paying clients. Say so in the note and leave the call to the recruiter.
+**Level calibration** (applies to any role; the role's own rubric supplies the level, benchmark profiles, and must-haves):
+- Candidates one level below the bar with credible, concrete work (for example fewer years or less scope than the rubric's level asks, mostly one long engagement, or missing a knockout the rubric treats as firm) are **high Tier 2**, not Tier 1. Note them; the recruiter screens them only if more volume is needed.
+- A path that matches one of the rubric's benchmark profiles counts even when the titles look unusual (for example a career that moved from an adjacent function into this one). Check the benchmark profiles before calling such a candidate a skills mismatch.
+- **Years mean full-time work**, counted as the rubric says (usually after the degree, or since full-time work began when there is no degree). Never count only the years spent under the target job title: someone who did the core work of this role for years under a different title has those years, even if their current title is recent.
+- **Before calling a non-traditional path Not a fit, compare it with every benchmark profile in the rubric.** Adjacent-function moves, career changers who did the work before they had the title, and founders who did the work for paying customers are often the paths a rubric names on purpose.
+- A unique, directly relevant signal can outweigh a thin record: for example the only applicant with hands-on experience of the company's own product, market, or customers. Say so in the note and leave the call to the recruiter.
+- If the role's rubric or the recruiter has calibration notes of their own (for example from reviewing an earlier run for this role), apply them. Keep role-specific calibration in the role's rubric, not in this skill.
 
 Tier 1 should be rare. A run can have zero Tier 1 candidates, and that is a valid, useful result. Never lower the bar to fill the list.
 
@@ -88,13 +96,13 @@ For each applicant, as the Candidate Screener does:
 4. Compute the weighted score out of 100 with the rubric's formula, check the must-have gates, assign the band and a confidence level.
 5. Run the per-candidate fabrication check (below).
 
-**Known near-misses** that a first pass tends to overrate (an audit of one run kept only 6 of 12 first-pass Tier 1s):
-- Self-applied labels: a "Forward Deployed" heading, headline or section title counts for nothing; read the bullets under it.
-- Platform configuration, widgets or onboarding counted as customer integration or building.
-- Implementation management counted as hands-on building.
-- A solo founder whose users are small businesses on their own platform.
-- One short customer-facing stint inside an otherwise internal career.
-- ERP or CRM customization written up in the target role's vocabulary.
+**Known near-misses** that a first pass tends to overrate (in audits, the second pass usually drops a large share of first-pass Tier 1s):
+- Self-applied labels: a heading, headline or section title that uses the target role's name counts for nothing; read the bullets under it.
+- Adjacent work written up in the target role's vocabulary (for example configuring or administering a tool described as building it, or coordinating work described as doing it hands-on).
+- Managing or overseeing the work counted as doing the work, when the role needs a hands-on doer.
+- Founder or freelance experience where the customers, scale, or scope don't match what the rubric asks for.
+- One short stint of the relevant work inside an otherwise unrelated career.
+- Add any near-misses from the role's own rubric or the recruiter's calibration notes.
 
 Keep a compact record per applicant (score, band, must-haves met, confidence, authenticity, top evidence, biggest gap). Write the full scorecard only for Tier 1 contenders. Apply the same rubric and anchors to everyone in the run.
 
