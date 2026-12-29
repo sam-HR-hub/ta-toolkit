@@ -129,7 +129,7 @@ ta-toolkit/
 │   ├── interview-kit/SKILL.md
 │   ├── interview-debrief/SKILL.md
 │   ├── cross-role-match/SKILL.md  # flags candidates who clear another open role's bar
-│   ├── first-pass-application-review/SKILL.md  # Ashby: note Tier 1s, move top 15 to Recruiter Screen
+│   ├── first-pass-application-review/SKILL.md  # Ashby: note every applicant, move top 15 to Recruiter Screen
 │   ├── hiring-manager-sync/SKILL.md  # weekly scorecard and HM sync agenda
 │   ├── candidate-insights/SKILL.md   # pitch themes mined from interview conversations
 │   └── company-context/SKILL.md   # blank template, fill in a private copy

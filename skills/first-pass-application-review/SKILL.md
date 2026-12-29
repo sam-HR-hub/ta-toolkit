@@ -1,6 +1,6 @@
 ---
 name: first-pass-application-review
-description: Review every applicant in an Ashby job that this skill hasn't reviewed yet, score them against the role's ICP rubric, check for fabricated or JD-copied resumes, add a screening note in Ashby to every Tier 1 candidate, move up to 15 of the best matches to Recruiter Screen, add a suggested rejection reason as a note where one is obvious, and log the run in a running Claude Doc for the recruiter. Use when a recruiter asks to review new applicants, do a first pass on a req, clear the Application Review stage, or "find the Tier 1s and move them to screen". It works only in Claude and Ashby, and it never rejects or archives anyone.
+description: Review every applicant in an Ashby job that this skill hasn't reviewed yet, score them against the role's ICP rubric, check for fabricated or JD-copied resumes, add a note in Ashby to every applicant it reviews (screening notes for Tier 1s, a basis and the closest exact archive reason for the rest), move up to 15 of the best matches to Recruiter Screen, and log the run in a running Claude Doc for the recruiter. Use when a recruiter asks to review new applicants, do a first pass on a req, clear the Application Review stage, or "find the Tier 1s and move them to screen". It works only in Claude and Ashby, and it never rejects or archives anyone.
 ---
 
 # First-Pass Application Review
@@ -25,14 +25,21 @@ This skill supports a recruiter's judgment. It does not make hiring decisions. T
    - If there is neither, offer to build a rubric from the job description with the ICP Builder, and say a rubric built without the hiring manager is weaker.
 
    A rubric that this skill builds or changes must be **shown to the recruiter and approved before any scoring**. Scoring hundreds of resumes against the wrong bar is the most expensive mistake available. Once approved, save it in the Rubric tab of the running doc, and score every later run against that saved version unless the recruiter updates it.
-3. **The recruiter's name**, for the run log. Use the name of the person running the skill.
+3. **The role's review details.** This skill holds nothing about any one role. Get the role-specific details for each run: the rubric or ICP, benchmark profiles (the backgrounds that count), must-haves and knockouts, location and work-model rules, the level, and any calibration notes from earlier runs.
+   Look first where the information already lives, and only then ask:
+   - **The position's Claude Project**, when the skill runs inside one: its files and instructions (for example the rubric, intake notes, job description, benchmark profiles, and location rules).
+   - **This role's running Claude Doc:** the approved rubric and calibration notes in its Rubric tab, from earlier runs.
+   - **Ashby:** the job description, the intake form linked to the job, and an AI Notetaker transcript of the intake meeting, if there is one.
+   - **The recruiter:** ask, in one short message at the start of the run, only for what none of these hold or what looks out of date. Outside a Project with no earlier runs, that usually means asking for the rubric or intake notes each time.
+   - Say which sources you used. Anything the recruiter says in the conversation overrides them.
+4. **The recruiter's name**, for the run log. Use the name of the person running the skill.
 
 If a filled-in company context is installed (the organization's own company-context skill or plugin), apply its leveling framework, values, and ATS rules. Anything the recruiter says in the conversation overrides it.
 
 ## Tier 1
 
 A candidate is **Tier 1** only when all of these are true:
-- They pass every knockout check (location, work model, travel, work authorization as the rubric words them). An unknown is a screen question, not a fail. Check location against the recruiter's current rule, which can be stricter than the rubric (for example "must be based in NYC or SF"); a Tier 1 candidate outside it is noted, not moved, until the recruiter confirms.
+- They pass every knockout check (location, work model, travel, work authorization as the rubric words them). An unknown is a screen question, not a fail. Check location against the recruiter's current rule, which can be stricter than the rubric (for example "must be based in one of two named cities"); a Tier 1 candidate outside it is noted, not moved, until the recruiter confirms.
 - Every must-have is backed by evidence in their materials. "Not shown" on a must-have means not Tier 1 this run.
 - Their weighted score is in the rubric's top band (Strong fit, 85 to 100, unless the rubric defines its own tiers; then use the rubric's Tier 1 definition exactly).
 - Confidence is Medium or High.
@@ -40,12 +47,13 @@ A candidate is **Tier 1** only when all of these are true:
 
 **Judge from the role's side.** The question is whether this candidate is a strong match for the job, never whether the job is a strong match for them. A good career that would enjoy this role is not evidence.
 
-**Level calibration** (from recruiter review of earlier runs):
-- Mid-level candidates with credible, concrete work (for example about 4 to 5 years, mostly one long engagement, no on-site evidence, or needing sponsorship where the bar is Senior) are **high Tier 2**, not Tier 1. Note them; the recruiter screens them only if more volume is needed.
-- A path that matches one of the rubric's benchmark profiles counts even when the titles look unusual (for example support, then implementation, then a solutions architect role for large enterprise accounts). Check the benchmark profiles before calling such a candidate a skills mismatch.
-- **Years mean full-time work**, counted as the rubric says (usually after the degree, or since full-time work began when there is no degree). Never count only the years spent in an engineering title: a support or customer-success leader who built automations for years is not "1.8 years" because their founder role started recently.
-- **Before calling a non-traditional path Not a fit, compare it with every benchmark profile in the rubric.** Support or escalation leads who built the fixes, implementation people who became builders, and founders who build for paying clients are the paths the rubric names on purpose.
-- A unique, directly relevant signal can outweigh a thin record: for example the only applicant who has taken a voice agent built on the company's own product live for paying clients. Say so in the note and leave the call to the recruiter.
+**Level calibration** (applies to any role; the role's own rubric supplies the level, benchmark profiles, and must-haves):
+- Candidates one level below the bar with credible, concrete work (for example fewer years or less scope than the rubric's level asks, mostly one long engagement, or missing a knockout the rubric treats as firm) are **high Tier 2**, not Tier 1. Note them; the recruiter screens them only if more volume is needed.
+- A path that matches one of the rubric's benchmark profiles counts even when the titles look unusual (for example a career that moved from an adjacent function into this one). Check the benchmark profiles before calling such a candidate a skills mismatch.
+- **Years mean full-time work**, counted as the rubric says (usually after the degree, or since full-time work began when there is no degree). Never count only the years spent under the target job title: someone who did the core work of this role for years under a different title has those years, even if their current title is recent.
+- **Before calling a non-traditional path Not a fit, compare it with every benchmark profile in the rubric.** Adjacent-function moves, career changers who did the work before they had the title, and founders who did the work for paying customers are often the paths a rubric names on purpose.
+- A unique, directly relevant signal can outweigh a thin record: for example the only applicant with hands-on experience of the company's own product, market, or customers. Say so in the note and leave the call to the recruiter.
+- If the role's rubric or the recruiter has calibration notes of their own (for example from reviewing an earlier run for this role), apply them. Keep role-specific calibration in the role's rubric, not in this skill.
 
 Tier 1 should be rare. A run can have zero Tier 1 candidates, and that is a valid, useful result. Never lower the bar to fill the list.
 
@@ -88,13 +96,13 @@ For each applicant, as the Candidate Screener does:
 4. Compute the weighted score out of 100 with the rubric's formula, check the must-have gates, assign the band and a confidence level.
 5. Run the per-candidate fabrication check (below).
 
-**Known near-misses** that a first pass tends to overrate (an audit of one run kept only 6 of 12 first-pass Tier 1s):
-- Self-applied labels: a "Forward Deployed" heading, headline or section title counts for nothing; read the bullets under it.
-- Platform configuration, widgets or onboarding counted as customer integration or building.
-- Implementation management counted as hands-on building.
-- A solo founder whose users are small businesses on their own platform.
-- One short customer-facing stint inside an otherwise internal career.
-- ERP or CRM customization written up in the target role's vocabulary.
+**Known near-misses** that a first pass tends to overrate (in audits, the second pass usually drops a large share of first-pass Tier 1s):
+- Self-applied labels: a heading, headline or section title that uses the target role's name counts for nothing; read the bullets under it.
+- Adjacent work written up in the target role's vocabulary (for example configuring or administering a tool described as building it, or coordinating work described as doing it hands-on).
+- Managing or overseeing the work counted as doing the work, when the role needs a hands-on doer.
+- Founder or freelance experience where the customers, scale, or scope don't match what the rubric asks for.
+- One short stint of the relevant work inside an otherwise unrelated career.
+- Add any near-misses from the role's own rubric or the recruiter's calibration notes.
 
 Keep a compact record per applicant (score, band, must-haves met, confidence, authenticity, top evidence, biggest gap). Write the full scorecard only for Tier 1 contenders. Apply the same rubric and anchors to everyone in the run.
 
@@ -133,7 +141,7 @@ For a run of more than about 50, re-read every Tier 1 contender, the top of Tier
 3. **Tier 1 noted, not moved:** any Tier 1 candidates beyond 15. They get an Ashby note and appear in the report so the recruiter can review them.
 4. **Needs verification:** Tier 1 contenders whose authenticity is questionable, or whose rank depends on one unresolved question. They stay in the entry stage, with a note.
 5. **Rejection reason suggested:** applicants below Tier 1 with an obvious rejection reason (see "Suggesting rejection reasons"). They get a short note and stay in their stage.
-6. Everyone else: no note, no move. They are logged in the Reviewed tab, and the run log lists anyone the first pass called borderline, so no one drops out of sight without a reason.
+6. **Everyone else gets a Not-a-fit note,** no move. **Every reviewed applicant gets exactly one review note**, because the recruiter reviews the stage in Ashby and an applicant with no note looks unreviewed. The Not-a-fit note carries the one-line basis, the closest rejection reason from the list below if one fits (otherwise "none obvious; the recruiter decides"), and the visa and location lines. Write these notes **after the audit (4b)**, so an applicant the audit downgrades from Tier 2 still gets one. They are also logged in the Reviewed tab, and the run log lists anyone the first pass called borderline.
 
 ### Check other open roles (cross-role match)
 
@@ -148,16 +156,21 @@ After ranking, run the `cross-role-match` skill on Tier 1, Tier 2 (if the rubric
 
 Suggest a reason only when it is **obvious from the applicant's own materials**, never for a weak or borderline applicant, and never because something is "Not shown". When in doubt, suggest nothing.
 
-1. Read the organization's archive reasons from Ashby (`search_records_by_name`, entityType `archive_reason`, empty query) and use their names exactly. Never invent a reason.
-2. Match only the reasons a resume or application can settle:
-   - **Location:** the applicant clearly fails the rubric's location or work-model knockout (for example, they state they live outside the allowed countries and the role allows no exceptions).
-   - **Work authorization:** the applicant states they need sponsorship and the rubric says sponsorship is not available. Never infer it from name, nationality, education, or work history abroad.
-   - **Experience level:** the evidence clearly puts them more than one level below the role (scope, ownership, impact, not years alone).
-   - **Domain experience** or **Technical skills:** a must-have is clearly absent (evidence of a different discipline, not missing detail).
-   - **Overqualified:** the evidence clearly puts them more than one level above the role. Say if another open role might fit.
-   - **Compensation expectations:** only if the applicant stated an expectation on the application and the rubric records the role's range, and it is clearly outside it.
-   - **Fraudulent candidate:** only for **likely fabricated** applicants with strong, specific evidence (for example a shared phone number with another applicant, or text copied across applicants), never for JD-mirroring alone. Say plainly that this is inference.
-   - Never suggest reasons that need a conversation or a check (motivations, soft skills, reference or background check) or a catch-all "other".
+1. Read the organization's archive reasons from Ashby (`search_records_by_name`, entityType `archive_reason`, empty query) and use their names exactly, character for character. Never invent or reword a reason. Deepgram's list, as of December 2026, is below; if the live list differs, the live list wins and the run log says so.
+
+   | Archive reason (exact) | Suggest it when |
+   |---|---|
+   | Not a Match - Location | The applicant clearly fails the rubric's location or work-model knockout (for example, they state they live outside the allowed cities or countries and the role allows no exceptions). |
+   | Lacks Work Authorization | The applicant **states on the application form** that they need sponsorship and the rubric says sponsorship is not available. Never infer it from name, nationality, education, or work history abroad. |
+   | Not a Match - Experience Level | The evidence clearly puts them more than one level below the role (scope, ownership, impact, not years alone). |
+   | Not a Match - Domain Experience | A domain must-have is clearly absent (evidence of a different field, not missing detail). |
+   | Not a Match - Technical Skills | A technical must-have is clearly absent (evidence of a different discipline, not missing detail). |
+   | Overqualified | The evidence clearly puts them more than one level above the role. Say if another open role might fit. |
+   | Not a Match - Compensation Expectations | Only if the applicant stated an expectation on the application, the rubric records the role's range, and it is clearly outside it. |
+   | Fraudulent Candidate | Only for **likely fabricated** applicants with strong, specific evidence (for example a shared phone number with another applicant, or text copied across applicants), never for JD-mirroring alone. Say plainly that this is inference, and add the "Check for fraud" line. |
+   | Not a Match - Motivations, Not a Match - Soft Skills, Not a Match - Reference or Background Check, Not a Match - Other | **Never suggested.** They need a conversation, a check, or the recruiter's own judgment. |
+
+2. Match only the reasons a resume or application can settle (the table's last row is never one of them).
 3. One reason per applicant, the clearest one.
 
 Note format:
@@ -185,7 +198,20 @@ Wait for the recruiter's go-ahead. They can drop or reorder candidates or edit t
 
 ### 7. Write the Ashby notes
 
-After the go-ahead, add one note to each Tier 1 candidate (moved, noted only, and needs verification) with `add_note_to_candidate`, using the candidate ID. Then add the suggested-rejection notes. Notes come **before** stage changes, so the rationale is already on the profile when the candidate arrives in Recruiter Screen.
+After the go-ahead, add one note to each Tier 1 candidate (moved, noted only, and needs verification) with `add_note_to_candidate`, using the candidate ID. Then the Tier 2 and strong-below-level notes, the suggested-rejection notes, and a Not-a-fit note for everyone left (format below). Notes come **before** stage changes, so the rationale is already on the profile when the candidate arrives in Recruiter Screen.
+
+**Check the count before you finish:** the number of review notes written this run (including early disqualification notes) must equal the number of applicants reviewed, less any skipped because they were archived mid-run. List any applicant without a note and write theirs before logging the run.
+
+Not-a-fit note format (for anyone with no suggested rejection reason, and anyone the audit downgraded after an early note was skipped):
+
+```
+First-pass application review, <date>: Not a fit, <Job title>
+Visa sponsorship: <Requires sponsorship / No sponsorship needed / Not answered on the form>
+Location: <from the application form or resume>
+Basis: <one line: the knockout or Weak gate, with the evidence>
+Suggested rejection reason: <exact archive reason> (<basis>), or "none obvious; the recruiter decides."
+Not archived. The recruiter decides.
+```
 
 Note format (Markdown; keep it under about 150 words):
 
