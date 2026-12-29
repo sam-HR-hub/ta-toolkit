@@ -1,6 +1,6 @@
 ---
 name: first-pass-application-review
-description: Review every applicant in an Ashby job that this skill hasn't reviewed yet, score them against the role's ICP rubric, check for fabricated or JD-copied resumes, add a screening note in Ashby to every Tier 1 candidate, move up to 15 of the best matches to Recruiter Screen, add a suggested rejection reason as a note where one is obvious, and log the run in a running Claude Doc for the recruiter. Use when a recruiter asks to review new applicants, do a first pass on a req, clear the Application Review stage, or "find the Tier 1s and move them to screen". It works only in Claude and Ashby, and it never rejects or archives anyone.
+description: Review every applicant in an Ashby job that this skill hasn't reviewed yet, score them against the role's ICP rubric, check for fabricated or JD-copied resumes, add a note in Ashby to every applicant it reviews (screening notes for Tier 1s, a basis and the closest exact archive reason for the rest), move up to 15 of the best matches to Recruiter Screen, and log the run in a running Claude Doc for the recruiter. Use when a recruiter asks to review new applicants, do a first pass on a req, clear the Application Review stage, or "find the Tier 1s and move them to screen". It works only in Claude and Ashby, and it never rejects or archives anyone.
 ---
 
 # First-Pass Application Review
@@ -133,7 +133,7 @@ For a run of more than about 50, re-read every Tier 1 contender, the top of Tier
 3. **Tier 1 noted, not moved:** any Tier 1 candidates beyond 15. They get an Ashby note and appear in the report so the recruiter can review them.
 4. **Needs verification:** Tier 1 contenders whose authenticity is questionable, or whose rank depends on one unresolved question. They stay in the entry stage, with a note.
 5. **Rejection reason suggested:** applicants below Tier 1 with an obvious rejection reason (see "Suggesting rejection reasons"). They get a short note and stay in their stage.
-6. Everyone else: no note, no move. They are logged in the Reviewed tab, and the run log lists anyone the first pass called borderline, so no one drops out of sight without a reason.
+6. **Everyone else gets a Not-a-fit note,** no move. **Every reviewed applicant gets exactly one review note**, because the recruiter reviews the stage in Ashby and an applicant with no note looks unreviewed. The Not-a-fit note carries the one-line basis, the closest rejection reason from the list below if one fits (otherwise "none obvious; the recruiter decides"), and the visa and location lines. Write these notes **after the audit (4b)**, so an applicant the audit downgrades from Tier 2 still gets one. They are also logged in the Reviewed tab, and the run log lists anyone the first pass called borderline.
 
 ### Check other open roles (cross-role match)
 
@@ -148,16 +148,21 @@ After ranking, run the `cross-role-match` skill on Tier 1, Tier 2 (if the rubric
 
 Suggest a reason only when it is **obvious from the applicant's own materials**, never for a weak or borderline applicant, and never because something is "Not shown". When in doubt, suggest nothing.
 
-1. Read the organization's archive reasons from Ashby (`search_records_by_name`, entityType `archive_reason`, empty query) and use their names exactly. Never invent a reason.
-2. Match only the reasons a resume or application can settle:
-   - **Location:** the applicant clearly fails the rubric's location or work-model knockout (for example, they state they live outside the allowed countries and the role allows no exceptions).
-   - **Work authorization:** the applicant states they need sponsorship and the rubric says sponsorship is not available. Never infer it from name, nationality, education, or work history abroad.
-   - **Experience level:** the evidence clearly puts them more than one level below the role (scope, ownership, impact, not years alone).
-   - **Domain experience** or **Technical skills:** a must-have is clearly absent (evidence of a different discipline, not missing detail).
-   - **Overqualified:** the evidence clearly puts them more than one level above the role. Say if another open role might fit.
-   - **Compensation expectations:** only if the applicant stated an expectation on the application and the rubric records the role's range, and it is clearly outside it.
-   - **Fraudulent candidate:** only for **likely fabricated** applicants with strong, specific evidence (for example a shared phone number with another applicant, or text copied across applicants), never for JD-mirroring alone. Say plainly that this is inference.
-   - Never suggest reasons that need a conversation or a check (motivations, soft skills, reference or background check) or a catch-all "other".
+1. Read the organization's archive reasons from Ashby (`search_records_by_name`, entityType `archive_reason`, empty query) and use their names exactly, character for character. Never invent or reword a reason. Deepgram's list, as of December 2026, is below; if the live list differs, the live list wins and the run log says so.
+
+   | Archive reason (exact) | Suggest it when |
+   |---|---|
+   | Not a Match - Location | The applicant clearly fails the rubric's location or work-model knockout (for example, they state they live outside the allowed cities or countries and the role allows no exceptions). |
+   | Lacks Work Authorization | The applicant **states on the application form** that they need sponsorship and the rubric says sponsorship is not available. Never infer it from name, nationality, education, or work history abroad. |
+   | Not a Match - Experience Level | The evidence clearly puts them more than one level below the role (scope, ownership, impact, not years alone). |
+   | Not a Match - Domain Experience | A domain must-have is clearly absent (evidence of a different field, not missing detail). |
+   | Not a Match - Technical Skills | A technical must-have is clearly absent (evidence of a different discipline, not missing detail). |
+   | Overqualified | The evidence clearly puts them more than one level above the role. Say if another open role might fit. |
+   | Not a Match - Compensation Expectations | Only if the applicant stated an expectation on the application, the rubric records the role's range, and it is clearly outside it. |
+   | Fraudulent Candidate | Only for **likely fabricated** applicants with strong, specific evidence (for example a shared phone number with another applicant, or text copied across applicants), never for JD-mirroring alone. Say plainly that this is inference, and add the "Check for fraud" line. |
+   | Not a Match - Motivations, Not a Match - Soft Skills, Not a Match - Reference or Background Check, Not a Match - Other | **Never suggested.** They need a conversation, a check, or the recruiter's own judgment. |
+
+2. Match only the reasons a resume or application can settle (the table's last row is never one of them).
 3. One reason per applicant, the clearest one.
 
 Note format:
@@ -185,7 +190,20 @@ Wait for the recruiter's go-ahead. They can drop or reorder candidates or edit t
 
 ### 7. Write the Ashby notes
 
-After the go-ahead, add one note to each Tier 1 candidate (moved, noted only, and needs verification) with `add_note_to_candidate`, using the candidate ID. Then add the suggested-rejection notes. Notes come **before** stage changes, so the rationale is already on the profile when the candidate arrives in Recruiter Screen.
+After the go-ahead, add one note to each Tier 1 candidate (moved, noted only, and needs verification) with `add_note_to_candidate`, using the candidate ID. Then the Tier 2 and strong-below-level notes, the suggested-rejection notes, and a Not-a-fit note for everyone left (format below). Notes come **before** stage changes, so the rationale is already on the profile when the candidate arrives in Recruiter Screen.
+
+**Check the count before you finish:** the number of review notes written this run (including early disqualification notes) must equal the number of applicants reviewed, less any skipped because they were archived mid-run. List any applicant without a note and write theirs before logging the run.
+
+Not-a-fit note format (for anyone with no suggested rejection reason, and anyone the audit downgraded after an early note was skipped):
+
+```
+First-pass application review, <date>: Not a fit, <Job title>
+Visa sponsorship: <Requires sponsorship / No sponsorship needed / Not answered on the form>
+Location: <from the application form or resume>
+Basis: <one line: the knockout or Weak gate, with the evidence>
+Suggested rejection reason: <exact archive reason> (<basis>), or "none obvious; the recruiter decides."
+Not archived. The recruiter decides.
+```
 
 Note format (Markdown; keep it under about 150 words):
 
