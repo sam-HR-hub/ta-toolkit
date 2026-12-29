@@ -1,0 +1,13 @@
+{
+  "db": {},
+  "mcp": {
+    "servers": [
+      { "server": "Google Drive", "tools": ["read_file_content", "search_files", "create_file"] },
+      { "server": "Google Docs", "tools": ["read_doc", "update_doc"] },
+      { "server": "Notion", "tools": ["notion-fetch", "notion-create-pages", "notion-update-page"] },
+      { "server": "Ashby", "tools": ["search_records_by_name", "get_interview_plan"] }
+    ]
+  },
+  "sample": {},
+  "user": { "scopes": ["profile"] }
+}
