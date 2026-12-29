@@ -35,6 +35,8 @@ You do not need to name a skill. Describe what you want ("Help me prep for an in
 
 - **[Job Intake](apps/job-intake/)**: a shared web page where a recruiter and a hiring manager run an intake together, from job description to approved role brief, ICP, rubric, interview kits, updated job description and sourcing plan, saved to Google Drive or Notion. It runs as a Claude artifact (it needs Claude's runtime for AI, connectors and storage), so you publish your own copy from Claude. See its README for the steps.
 
+- **[Job Calibration](apps/job-calibration/)**: the latest version of the same calibration workspace, with a Company setup page so any organization can use it. Live copy: [Job Calibration (TA Toolkit)](https://claude.ai/artifact/9nBw9wfuBS3mR8TXixE66F) (private to its owner; publish your own copy from the folder to use it elsewhere).
+
 ## How to install
 
 **Claude Code or Cowork (whole toolkit at once)**
@@ -133,6 +135,9 @@ ta-toolkit/
 │   ├── hiring-manager-sync/SKILL.md  # weekly scorecard and HM sync agenda
 │   ├── candidate-insights/SKILL.md   # pitch themes mined from interview conversations
 │   └── company-context/SKILL.md   # blank template, fill in a private copy
+├── apps/
+│   ├── job-calibration/     # calibration workspace (Claude artifact), latest
+│   └── job-intake/          # earlier generic version
 ├── README.md                # this file
 ├── EDITING.md               # how to change or add a skill
 └── docs/claude-projects-guide.md  # Project setup and starter prompts
